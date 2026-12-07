@@ -3,124 +3,262 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>PayrollPro — HR & Payroll Manager</title>
+<title>PayrollPro — Secure HR & Payroll Manager</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #0f172a; --panel: #1e293b; --card: #ffffff;
     --primary: #2563eb; --primary-hover: #1d4ed8;
     --success: #10b981; --danger: #ef4444; --warning: #f59e0b;
     --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
   }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: var(--text); line-height: 1.5; }
-  header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; padding: 20px 24px; box-shadow: 0 4px 12px rgba(0,0,0,.1); position: sticky; top: 0; z-index: 100; }
-  header h1 { font-size: 22px; font-weight: 700; letter-spacing: -.5px;}
-  header p { opacity: .85; font-size: 13px; margin-top: 2px;}
+
+  /* ---------- LOGIN SCREEN ---------- */
+  #loginScreen {
+    position: fixed; inset: 0; z-index: 9999;
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #06b6d4 100%);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    overflow-y: auto;
+  }
+  .login-card {
+    background: white; border-radius: 16px; padding: 40px 32px;
+    width: 100%; max-width: 420px;
+    box-shadow: 0 25px 60px rgba(0,0,0,.35);
+    animation: slideUp .4s ease-out;
+  }
+  @keyframes slideUp { from { opacity:0; transform: translateY(20px);} to {opacity:1;transform:none;} }
+  .login-logo { font-size: 42px; text-align: center; margin-bottom: 8px; }
+  .login-card h1 { text-align: center; font-size: 22px; margin-bottom: 4px; }
+  .login-card .subtitle { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+  .login-card .form-group { margin-bottom: 16px; }
+  .login-card label { display:block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
+  .login-card input {
+    width: 100%; padding: 12px 14px; border: 1px solid var(--border);
+    border-radius: 8px; font-size: 15px; outline: none; transition: all .15s;
+  }
+  .login-card input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+  .login-btn {
+    width: 100%; padding: 13px; background: var(--primary); color: white;
+    border: none; border-radius: 8px; font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: background .15s; margin-top: 8px;
+  }
+  .login-btn:hover { background: var(--primary-hover); }
+  .login-error {
+    display: none; background: #fee2e2; color: #991b1b; padding: 10px 14px;
+    border-radius: 8px; font-size: 13px; margin-bottom: 14px; font-weight: 500;
+  }
+  .login-error.show { display: block; }
+  .login-help { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+  .login-help code { background:#f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+
+  /* ---------- MAIN APP (hidden until login) ---------- */
+  #appShell { display: none; }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white; padding: 16px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.1);
+    position: sticky; top: 0; z-index: 100;
+  }
+  header h1 { font-size: 20px; font-weight: 700; }
+  header p { opacity: .85; font-size: 12px; }
+  .user-badge { display: flex; align-items: center; gap: 12px; }
+  .user-info { text-align: right; font-size: 13px; }
+  .user-info strong { display: block; }
+  .user-info span { opacity: .85; font-size: 11px; }
+  .logout-btn {
+    background: rgba(255,255,255,.2); color: white; border: 1px solid rgba(255,255,255,.3);
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+  }
+  .logout-btn:hover { background: rgba(255,255,255,.3); }
+
   .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
   .tabs { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
-  .tab { padding: 10px 18px; border-radius: 8px; border: 1px solid var(--border); background: white; cursor: pointer; font-weight: 600; font-size: 14px; transition: all .15s; }
+  .tab {
+    padding: 10px 18px; border-radius: 8px; border: 1px solid var(--border);
+    background: white; cursor: pointer; font-weight: 600; font-size: 14px; transition: all .15s;
+  }
   .tab:hover { background: #f8fafc; }
   .tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+  .tab.hidden-role { display: none; }
+
   .grid { display: grid; gap: 16px; }
   .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); }
   .grid-2 { grid-template-columns: repeat(auto-fit, minmax(400px,1fr)); }
-  .card { background: var(--card); border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.06); border: 1px solid var(--border); }
+  .card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.06); border: 1px solid var(--border); }
   .stat-label { font-size: 13px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .5px;}
   .stat-value { font-size: 28px; font-weight: 700; margin-top: 6px; }
   .stat-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .stat-card.red .stat-value { color: var(--danger); }
   .stat-card.green .stat-value { color: var(--success); }
-  h2 { font-size: 18px; margin-bottom: 14px; color: var(--text); }
+  h2 { font-size: 18px; margin-bottom: 14px; }
+
   .table-wrap { overflow-x: auto; border-radius: 12px; background: white; border: 1px solid var(--border); }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th { background: #f8fafc; text-align: left; padding: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: .5px; }
   td { padding: 12px; border-top: 1px solid var(--border); }
   tr:hover td { background: #f8fafc; }
-  input, select { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; outline: none; transition: border-color .15s; }
+
+  input, select { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; outline: none; }
   input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
   label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
+
   button { padding: 10px 18px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; font-size: 14px; transition: all .15s; }
   .btn-primary { background: var(--primary); color: white; }
   .btn-primary:hover { background: var(--primary-hover); }
   .btn-secondary { background: #e2e8f0; color: var(--text); }
-  .btn-secondary:hover { background: #cbd5e1; }
   .btn-danger { background: var(--danger); color: white; }
-  .btn-danger:hover { background: #dc2626; }
   .btn-sm { padding: 6px 12px; font-size: 12px; }
+
   .toolbar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
   .toolbar > div { flex: 1; min-width: 180px; }
+
   .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
   .badge-ok { background: #d1fae5; color: #065f46; }
   .badge-low { background: #fee2e2; color: #991b1b; }
   .badge-warn { background: #fef3c7; color: #92400e; }
+
   .alert-row { padding: 12px 16px; background: #fef2f2; border-left: 4px solid var(--danger); border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
   .chart-wrap { position: relative; height: 300px; }
+
   .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.6); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
   .modal-bg.show { display: flex; }
   .modal { background: white; border-radius: 12px; padding: 24px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; }
   .modal h3 { margin-bottom: 16px; }
   .form-group { margin-bottom: 14px; }
+
   .hidden { display: none !important; }
   .muted { color: var(--muted); font-size: 12px; }
   .flex { display: flex; gap: 10px; }
-  @media (max-width: 600px) { .stat-value { font-size: 22px; } th, td { padding: 8px; font-size: 12px; } }
+  .denied { color: var(--danger); font-weight: 600; }
+
+  @media (max-width: 600px) {
+    .stat-value { font-size: 22px; }
+    th, td { padding: 8px; font-size: 12px; }
+    .user-info { display: none; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>💰 PayrollPro — HR & Payroll Manager</h1>
-  <p>Real-time attendance tracking · Auto-calculated payroll · Low attendance alerts</p>
-</header>
-<div class="container">
-  <div class="tabs" id="tabs">
-    <button class="tab active" data-tab="dashboard">📊 Dashboard</button>
-    <button class="tab" data-tab="employees">👥 Employees</button>
-    <button class="tab" data-tab="attendance">📅 Attendance</button>
-    <button class="tab" data-tab="payroll">💵 Payroll</button>
-    <button class="tab" data-tab="alerts">🚨 Alerts</button>
-  </div>
-  <div id="tab-dashboard">
-    <div class="grid grid-4" style="margin-bottom:20px;">
-      <div class="card stat-card"><div class="stat-label">Total Employees</div><div class="stat-value" id="kpi-total">0</div><div class="stat-sub">Active workforce</div></div>
-      <div class="card stat-card green"><div class="stat-label">Monthly Payroll</div><div class="stat-value" id="kpi-payroll">₦0</div><div class="stat-sub" id="kpi-payroll-month">—</div></div>
-      <div class="card stat-card"><div class="stat-label">Avg Attendance</div><div class="stat-value" id="kpi-avg-att">0%</div><div class="stat-sub" id="kpi-att-month">—</div></div>
-      <div class="card stat-card red"><div class="stat-label">Low Attendance</div><div class="stat-value" id="kpi-low">0</div><div class="stat-sub">Below 75% this month</div></div>
-    </div>
-    <div class="grid grid-2">
-      <div class="card"><h2>Attendance Trend (Jan–Dec)</h2><div class="chart-wrap"><canvas id="chartTrend"></canvas></div></div>
-      <div class="card"><h2>Payroll by Department</h2><div class="chart-wrap"><canvas id="chartDept"></canvas></div></div>
-      <div class="card"><h2>Attendance Distribution (Current Month)</h2><div class="chart-wrap"><canvas id="chartDist"></canvas></div></div>
-      <div class="card"><h2>Top 5 Low Attendance Employees</h2><div id="lowList" class="muted">Loading…</div></div>
-    </div>
-  </div>
-  <div id="tab-employees" class="hidden">
-    <div class="toolbar">
-      <div><input id="empSearch" placeholder="🔍 Search by name, ID, department…"/></div>
-      <div style="max-width:200px;"><select id="empDeptFilter"><option value="">All Departments</option></select></div>
-      <button class="btn-primary" onclick="openEmpModal()">+ Add Employee</button>
-    </div>
-    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Position</th><th>Base Salary</th><th>Status</th><th>Actions</th></tr></thead><tbody id="empTable"></tbody></table></div>
-  </div>
-  <div id="tab-attendance" class="hidden">
-    <div class="toolbar">
-      <div><input id="attSearch" placeholder="🔍 Search employee…"/></div>
-      <div style="max-width:180px;"><select id="attMonth"></select></div>
-      <button class="btn-primary" onclick="openAttModal()">+ Record Attendance</button>
-    </div>
-    <div class="table-wrap"><table><thead><tr><th>EmpID</th><th>Name</th><th>Month</th><th>Days in Month</th><th>Present</th><th>Absent</th><th>SL</th><th>TO</th><th>Rate</th><th>Actions</th></tr></thead><tbody id="attTable"></tbody></table></div>
-  </div>
-  <div id="tab-payroll" class="hidden">
-    <div class="toolbar">
-      <div><input id="paySearch" placeholder="🔍 Search employee…"/></div>
-      <div style="max-width:180px;"><select id="payMonth"></select></div>
-    </div>
-    <div class="table-wrap"><table><thead><tr><th>EmpID</th><th>Name</th><th>Base</th><th>Absent</th><th>Deduction</th><th>Gross</th><th>Tax 15%</th><th>Pension 8%</th><th>NHF 2.5%</th><th>Net Pay</th></tr></thead><tbody id="payTable"></tbody></table></div>
-  </div>
-  <div id="tab-alerts" class="hidden">
-    <div class="card"><h2>🚨 Low Attendance Alerts (&lt; 75%)</h2><p class="muted" style="margin-bottom:16px;">Auto-flagged from current month's attendance data.</p><div id="alertsList"></div></div>
+
+<!-- ============= LOGIN SCREEN ============= -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">💰</div>
+    <h1>PayrollPro</h1>
+    <p class="subtitle">Secure HR & Payroll Management</p>
+
+    <div class="login-error" id="loginError"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="loginUser">Username</label>
+        <input id="loginUser" autocomplete="username" placeholder="e.g. admin" required />
+      </div>
+      <div class="form-group">
+        <label for="loginPass">Password</label>
+        <input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••" required />
+      </div>
+      <button type="submit" class="login-btn">Sign In →</button>
+    </form>
+
+    <p class="login-help">
+      Demo credentials:<br/>
+      <code>admin</code> / <code>Admin@2024</code> · <code>manager.eng</code> / <code>Mgr@2024</code> · <code>emp001</code> / <code>Emp@2024</code>
+    </p>
   </div>
 </div>
+
+<!-- ============= MAIN APP ============= -->
+<div id="appShell">
+  <header>
+    <div>
+      <h1>💰 PayrollPro</h1>
+      <p>Real-time attendance · Auto payroll · Role-based access</p>
+    </div>
+    <div class="user-badge">
+      <div class="user-info">
+        <strong id="currentUserName">—</strong>
+        <span id="currentUserRole">—</span>
+      </div>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="dashboard" data-roles="admin,hr,payroll,manager,employee">📊 Dashboard</button>
+      <button class="tab" data-tab="employees" data-roles="admin,hr">👥 Employees</button>
+      <button class="tab" data-tab="attendance" data-roles="admin,hr,manager">📅 Attendance</button>
+      <button class="tab" data-tab="payroll" data-roles="admin,payroll,manager,employee">💵 Payroll</button>
+      <button class="tab" data-tab="alerts" data-roles="admin,hr,manager">🚨 Alerts</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="tab-dashboard">
+      <div class="grid grid-4" style="margin-bottom:20px;">
+        <div class="card stat-card"><div class="stat-label">Total Employees</div><div class="stat-value" id="kpi-total">0</div><div class="stat-sub">In your view</div></div>
+        <div class="card stat-card green"><div class="stat-label">Monthly Payroll</div><div class="stat-value" id="kpi-payroll">₦0</div><div class="stat-sub" id="kpi-payroll-month">—</div></div>
+        <div class="card stat-card"><div class="stat-label">Avg Attendance</div><div class="stat-value" id="kpi-avg-att">0%</div><div class="stat-sub" id="kpi-att-month">—</div></div>
+        <div class="card stat-card red"><div class="stat-label">Low Attendance</div><div class="stat-value" id="kpi-low">0</div><div class="stat-sub">Below 75% this month</div></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card"><h2>Attendance Trend (Jan–Dec)</h2><div class="chart-wrap"><canvas id="chartTrend"></canvas></div></div>
+        <div class="card"><h2>Payroll by Department</h2><div class="chart-wrap"><canvas id="chartDept"></canvas></div></div>
+        <div class="card"><h2>Attendance Distribution (Current Month)</h2><div class="chart-wrap"><canvas id="chartDist"></canvas></div></div>
+        <div class="card"><h2>Top 5 Low Attendance Employees</h2><div id="lowList" class="muted">Loading…</div></div>
+      </div>
+    </div>
+
+    <!-- EMPLOYEES -->
+    <div id="tab-employees" class="hidden">
+      <div class="toolbar">
+        <div><input id="empSearch" placeholder="🔍 Search by name, ID, department…"/></div>
+        <div style="max-width:200px;"><select id="empDeptFilter"><option value="">All Departments</option></select></div>
+        <button class="btn-primary" onclick="openEmpModal()">+ Add Employee</button>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Position</th><th>Base Salary</th><th>Status</th><th>Actions</th></tr></thead><tbody id="empTable"></tbody></table>
+      </div>
+    </div>
+
+    <!-- ATTENDANCE -->
+    <div id="tab-attendance" class="hidden">
+      <div class="toolbar">
+        <div><input id="attSearch" placeholder="🔍 Search employee…"/></div>
+        <div style="max-width:180px;"><select id="attMonth"></select></div>
+        <button class="btn-primary" onclick="openAttModal()">+ Record Attendance</button>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>EmpID</th><th>Name</th><th>Month</th><th>Days in Month</th><th>Present</th><th>Absent</th><th>SL</th><th>TO</th><th>Rate</th><th>Actions</th></tr></thead><tbody id="attTable"></tbody></table>
+      </div>
+    </div>
+
+    <!-- PAYROLL -->
+    <div id="tab-payroll" class="hidden">
+      <div class="toolbar">
+        <div><input id="paySearch" placeholder="🔍 Search employee…"/></div>
+        <div style="max-width:180px;"><select id="payMonth"></select></div>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>EmpID</th><th>Name</th><th>Base</th><th>Absent</th><th>Deduction</th><th>Gross</th><th>Tax 15%</th><th>Pension 8%</th><th>NHF 2.5%</th><th>Net Pay</th></tr></thead><tbody id="payTable"></tbody></table>
+      </div>
+    </div>
+
+    <!-- ALERTS -->
+    <div id="tab-alerts" class="hidden">
+      <div class="card">
+        <h2>🚨 Low Attendance Alerts (&lt; 75%)</h2>
+        <p class="muted" style="margin-bottom:16px;">Auto-flagged from current month's attendance data.</p>
+        <div id="alertsList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Employee Modal -->
 <div class="modal-bg" id="empModal"><div class="modal"><h3 id="empModalTitle">Add Employee</h3><form id="empForm"><input type="hidden" id="empIndex" />
   <div class="form-group"><label>Name</label><input id="empName" required /></div>
   <div class="form-group"><label>Department</label><select id="empDept" required><option>Engineering</option><option>Sales</option><option>Finance</option><option>HR</option><option>Operations</option><option>Marketing</option></select></div>
@@ -129,6 +267,8 @@
   <div class="form-group"><label>Status</label><select id="empStatus"><option>Active</option><option>Inactive</option></select></div>
   <div class="flex" style="margin-top:16px;"><button type="submit" class="btn-primary">Save</button><button type="button" class="btn-secondary" onclick="closeModal('empModal')">Cancel</button></div>
 </form></div></div>
+
+<!-- Attendance Modal -->
 <div class="modal-bg" id="attModal"><div class="modal"><h3>Record Attendance</h3><form id="attForm">
   <div class="form-group"><label>Employee</label><select id="attEmp" required></select></div>
   <div class="form-group"><label>Month</label><select id="attMonthSel" required></select></div>
@@ -138,49 +278,423 @@
   <div class="form-group"><label>Time Off (TO)</label><input id="attTO" type="number" min="0" value="0" /></div>
   <div class="flex" style="margin-top:16px;"><button type="submit" class="btn-primary">Save</button><button type="button" class="btn-secondary" onclick="closeModal('attModal')">Cancel</button></div>
 </form></div></div>
+
 <script>
+/* ============ USER ACCOUNTS ============ */
+/* ⚠️ DEMO ONLY. Change these before sharing. See "Real Security" section. */
+const USERS = [
+  { username: 'admin',           password: 'Admin@2024', name: 'System Administrator', role: 'admin',   dept: null,          empId: null },
+  { username: 'hr.manager',      password: 'HRM@2024',   name: 'Grace Bamidele',       role: 'hr',      dept: null,          empId: 'EMP008' },
+  { username: 'payroll.officer', password: 'Pay@2024',   name: 'Chioma Nnamdi',        role: 'payroll', dept: null,          empId: 'EMP002' },
+  { username: 'manager.eng',     password: 'Mgr@2024',   name: 'Engineering Lead',     role: 'manager', dept: 'Engineering', empId: 'EMP006' },
+  { username: 'emp001',          password: 'Emp@2024',   name: 'Emeka Oni',            role: 'employee',dept: 'Sales',       empId: 'EMP001' }
+];
+
+/* ============ STATE ============ */
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONTH_DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
 const DEPARTMENTS = ['Engineering','Sales','Finance','HR','Operations','Marketing'];
 const CURRENT_MONTH = new Date().getMonth();
 let state = { employees: [], attendance: [], charts: {} };
+let currentUser = null;
+let loginAttempts = 0;
+let lockoutUntil = 0;
+
+/* ============ SEED DATA ============ */
 const FIRST = ['Ada','John','Mary','Chidi','Fatima','Tunde','Grace','Emeka','Aisha','Kola','Ngozi','Segun','Blessing','Yusuf','Chioma','Femi','Zainab','Ade','Ibrahim','Amaka','Olumide','Halima','Chinedu','Funke','Bola','Musa','Kemi','Obinna','Amina','Taiwo','Ifeoma','Kunle','Rita','Danjuma','Sade','Nkem','Sola','Bisi','Uche','Hauwa','Tolu','Ada','Michael','Joy','Ali','Peace','Victor','Ruth','Peter','Esther'];
 const LAST = ['Okafor','Bello','Adeyemi','Eze','Yusuf','Adebayo','Ibe','Lawal','Umeh','Balogun','Chukwu','Oni','Sule','Ibrahim','Okonkwo','Adeleke','Mohammed','Nwosu','Ojo','Iqbal','Obi','Salami','Nnamdi','Afolabi','Abubakar','Akinyemi','Eze','Ogun','Bamidele','Usman'];
 const POSITIONS = { Engineering:['Software Engineer','Senior Engineer','DevOps Engineer','QA Engineer'], Sales:['Sales Rep','Account Manager','Sales Lead'], Finance:['Accountant','Financial Analyst','Payroll Specialist'], HR:['HR Officer','Recruiter','HR Manager'], Operations:['Operations Officer','Logistics Coordinator'], Marketing:['Marketing Specialist','Content Lead','SEO Analyst'] };
 function seededRandom(seed) { let x = Math.sin(seed) * 10000; return x - Math.floor(x); }
 function seedEmployees() { const arr = []; for (let i = 1; i <= 50; i++) { const dept = DEPARTMENTS[i % DEPARTMENTS.length]; const posArr = POSITIONS[dept]; const first = FIRST[(i*7) % FIRST.length]; const last = LAST[(i*11) % LAST.length]; const salary = 180000 + Math.floor(seededRandom(i*13) * 420000 / 1000) * 1000; arr.push({ id: 'EMP' + String(i).padStart(3,'0'), name: first + ' ' + last, dept, position: posArr[i % posArr.length], salary, status: 'Active' }); } return arr; }
 function seedAttendance(emps) { const arr = []; emps.forEach((e, idx) => { for (let m = 0; m < 12; m++) { const days = MONTH_DAYS[m]; const r = seededRandom(idx*97 + m*13 + 5); let abs = Math.floor(r * 5); if (r > 0.92) abs += 4; let sk = Math.floor(seededRandom(idx*31+m*7) * 3); let to = Math.floor(seededRandom(idx*17+m*3) * 2); let p = Math.max(0, days - abs - sk - to); arr.push({ empId: e.id, month: m, P: p, ABS: abs, SK: sk, TO: to }); } }); return arr; }
-function init() { state.employees = seedEmployees(); state.attendance = seedAttendance(state.employees); populateSelectors(); render(); setupTabs(); }
-function populateSelectors() { const mOpts = MONTHS.map((m,i)=>`<option value="${i}">${m} 2024</option>`).join(''); ['attMonth','payMonth'].forEach(id => { const el = document.getElementById(id); el.innerHTML = mOpts; el.value = CURRENT_MONTH; }); document.getElementById('attEmp').innerHTML = state.employees.map(e=>`<option value="${e.id}">${e.id} — ${e.name}</option>`).join(''); document.getElementById('attMonthSel').innerHTML = mOpts; const deptSel = document.getElementById('empDeptFilter'); deptSel.innerHTML = '<option value="">All Departments</option>' + DEPARTMENTS.map(d=>`<option>${d}</option>`).join(''); }
-function setupTabs() { document.querySelectorAll('.tab').forEach(t => { t.onclick = () => { document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); t.classList.add('active'); ['dashboard','employees','attendance','payroll','alerts'].forEach(id => { document.getElementById('tab-'+id).classList.add('hidden'); }); document.getElementById('tab-'+t.dataset.tab).classList.remove('hidden'); }; }); }
+
+/* ============ AUTH ============ */
+function showError(msg) {
+  const el = document.getElementById('loginError');
+  el.textContent = msg; el.classList.add('show');
+}
+function clearError() { document.getElementById('loginError').classList.remove('show'); }
+
+document.getElementById('loginForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  clearError();
+
+  // Lockout check
+  const now = Date.now();
+  if (now < lockoutUntil) {
+    const secs = Math.ceil((lockoutUntil - now) / 1000);
+    showError(`Too many failed attempts. Try again in ${secs}s.`);
+    return;
+  }
+
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+
+  const user = USERS.find(x => x.username === u && x.password === p);
+  if (!user) {
+    loginAttempts++;
+    if (loginAttempts >= 5) {
+      lockoutUntil = Date.now() + 60000;
+      loginAttempts = 0;
+      showError('Too many failed attempts. Locked for 60 seconds.');
+    } else {
+      showError(`Invalid credentials. ${5 - loginAttempts} attempts left.`);
+    }
+    return;
+  }
+
+  // Success
+  loginAttempts = 0;
+  currentUser = user;
+  sessionStorage.setItem('payrollUser', JSON.stringify(user));
+  enterApp();
+});
+
+function logout() {
+  currentUser = null;
+  sessionStorage.removeItem('payrollUser');
+  location.reload();
+}
+
+function enterApp() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appShell').style.display = 'block';
+
+  document.getElementById('currentUserName').textContent = currentUser.name;
+  const roleLabels = { admin:'Administrator', hr:'HR Manager', payroll:'Payroll Officer', manager:'Dept Manager ('+ (currentUser.dept||'') +')', employee:'Employee' };
+  document.getElementById('currentUserRole').textContent = roleLabels[currentUser.role] || currentUser.role;
+
+  // Hide tabs not allowed for this role
+  document.querySelectorAll('.tab').forEach(t => {
+    const allowed = (t.dataset.roles || '').split(',');
+    if (!allowed.includes(currentUser.role)) t.classList.add('hidden-role');
+  });
+
+  // Activate first visible tab
+  const firstVisible = [...document.querySelectorAll('.tab:not(.hidden-role)')][0];
+  if (firstVisible) firstVisible.click();
+
+  populateSelectors();
+  render();
+}
+
+/* ============ ROLE-BASED DATA FILTERING ============ */
+function scopedEmployees() {
+  if (!currentUser) return [];
+  const all = state.employees;
+  switch (currentUser.role) {
+    case 'admin':
+    case 'hr':
+    case 'payroll':
+      return all;
+    case 'manager':
+      return all.filter(e => e.dept === currentUser.dept);
+    case 'employee':
+      return all.filter(e => e.id === currentUser.empId);
+    default:
+      return [];
+  }
+}
+function canEdit() {
+  return currentUser && (currentUser.role === 'admin' || currentUser.role === 'hr');
+}
+function canEditAttendance() {
+  return currentUser && (currentUser.role === 'admin' || currentUser.role === 'hr' || currentUser.role === 'manager');
+}
+
+/* ============ INIT ============ */
+function init() {
+  state.employees = seedEmployees();
+  state.attendance = seedAttendance(state.employees);
+
+  // Session restore
+  const saved = sessionStorage.getItem('payrollUser');
+  if (saved) {
+    try { currentUser = JSON.parse(saved); enterApp(); } catch(e) {}
+  }
+
+  setupTabs();
+}
+
+function populateSelectors() {
+  const mOpts = MONTHS.map((m,i)=>`<option value="${i}">${m} 2024</option>`).join('');
+  ['attMonth','payMonth'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = mOpts; el.value = CURRENT_MONTH;
+  });
+  const attEmp = document.getElementById('attEmp');
+  if (attEmp) attEmp.innerHTML = scopedEmployees().map(e=>`<option value="${e.id}">${e.id} — ${e.name}</option>`).join('');
+  const attMonthSel = document.getElementById('attMonthSel');
+  if (attMonthSel) attMonthSel.innerHTML = mOpts;
+  const deptSel = document.getElementById('empDeptFilter');
+  if (deptSel) {
+    if (currentUser.role === 'manager') {
+      deptSel.innerHTML = `<option>${currentUser.dept}</option>`;
+      deptSel.disabled = true;
+    } else {
+      deptSel.innerHTML = '<option value="">All Departments</option>' + DEPARTMENTS.map(d=>`<option>${d}</option>`).join('');
+      deptSel.disabled = false;
+    }
+  }
+}
+
+function setupTabs() {
+  document.querySelectorAll('.tab').forEach(t => {
+    t.onclick = () => {
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      ['dashboard','employees','attendance','payroll','alerts'].forEach(id => {
+        const el = document.getElementById('tab-'+id);
+        if (el) el.classList.add('hidden');
+      });
+      const target = document.getElementById('tab-'+t.dataset.tab);
+      if (target) target.classList.remove('hidden');
+    };
+  });
+}
+
+/* ============ HELPERS ============ */
 function getEmp(id) { return state.employees.find(e=>e.id===id); }
 function getAtt(empId, month) { return state.attendance.find(a=>a.empId===empId && a.month===month); }
-function calcPayroll(emp, month) { const att = getAtt(emp.id, month); const days = MONTH_DAYS[month]; const absent = att ? att.ABS : 0; const ded = emp.salary * (absent / days); const gross = emp.salary - ded; const tax = gross * 0.15; const pension = gross * 0.08; const nhf = gross * 0.025; const net = gross - tax - pension - nhf; return { days, absent, ded, gross, tax, pension, nhf, net }; }
+function calcPayroll(emp, month) {
+  const att = getAtt(emp.id, month);
+  const days = MONTH_DAYS[month];
+  const absent = att ? att.ABS : 0;
+  const ded = emp.salary * (absent / days);
+  const gross = emp.salary - ded;
+  const tax = gross * 0.15;
+  const pension = gross * 0.08;
+  const nhf = gross * 0.025;
+  const net = gross - tax - pension - nhf;
+  return { days, absent, ded, gross, tax, pension, nhf, net };
+}
 function formatNaira(n) { return '₦' + Math.round(n).toLocaleString(); }
-function render() { renderDashboard(); renderEmployees(); renderAttendance(); renderPayroll(); renderAlerts(); }
-function renderDashboard() { const totalEmp = state.employees.length; document.getElementById('kpi-total').textContent = totalEmp; let monthPayroll = 0; state.employees.forEach(e => { monthPayroll += calcPayroll(e, CURRENT_MONTH).net; }); document.getElementById('kpi-payroll').textContent = formatNaira(monthPayroll); document.getElementById('kpi-payroll-month').textContent = MONTHS[CURRENT_MONTH] + ' 2024 (net total)'; let sumRate = 0, lowCount = 0; state.employees.forEach(e => { const a = getAtt(e.id, CURRENT_MONTH); if (a) { const total = a.P + a.ABS; const rate = total ? (a.P/total*100) : 0; sumRate += rate; if (rate < 75) lowCount++; } }); const avg = totalEmp ? (sumRate/totalEmp) : 0; document.getElementById('kpi-avg-att').textContent = avg.toFixed(1) + '%'; document.getElementById('kpi-att-month').textContent = MONTHS[CURRENT_MONTH] + ' 2024'; document.getElementById('kpi-low').textContent = lowCount; const monthlyAvg = MONTHS.map((_,m) => { let s=0, c=0; state.employees.forEach(e=>{ const a = getAtt(e.id,m); if (a) { const t=a.P+a.ABS; if(t){s+=a.P/t*100; c++;} } }); return c ? +(s/c).toFixed(1) : 0; }); drawChart('chartTrend','line',MONTHS, [{label:'Avg Attendance %',data:monthlyAvg,borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.1)',fill:true,tension:.3}]); const deptPay = {}; DEPARTMENTS.forEach(d=>deptPay[d]=0); state.employees.forEach(e => { deptPay[e.dept] += calcPayroll(e, CURRENT_MONTH).net; }); drawChart('chartDept','doughnut',Object.keys(deptPay), [{ data: Object.values(deptPay), backgroundColor:['#2563eb','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4'] }]); let totP=0,totABS=0,totSK=0,totTO=0; state.employees.forEach(e=>{ const a = getAtt(e.id, CURRENT_MONTH); if(a){totP+=a.P;totABS+=a.ABS;totSK+=a.SK;totTO+=a.TO;} }); drawChart('chartDist','bar',['Present','Absent','Sick Leave','Time Off'],[{ data:[totP,totABS,totSK,totTO], backgroundColor:['#10b981','#ef4444','#f59e0b','#8b5cf6'] }], {indexAxis:'y'}); const ranked = state.employees.map(e=>{ const a = getAtt(e.id, CURRENT_MONTH); const t = a ? a.P+a.ABS : 1; const rate = a ? (a.P/t*100) : 0; return {emp:e, rate}; }).sort((a,b)=>a.rate-b.rate).slice(0,5); document.getElementById('lowList').innerHTML = ranked.map(r=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e2e8f0;"><div><strong>${r.emp.name}</strong><div class="muted">${r.emp.dept}</div></div><span class="badge ${r.rate<75?'badge-low':'badge-ok'}">${r.rate.toFixed(1)}%</span></div>`).join(''); }
-function drawChart(id, type, labels, datasets, extra={}) { const ctx = document.getElementById(id); if (!ctx) return; if (state.charts[id]) state.charts[id].destroy(); state.charts[id] = new Chart(ctx, { type, data: { labels, datasets }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: type==='doughnut' || type==='line' && datasets.length>1 } }, scales: type==='doughnut' ? {} : { x: { grid: { display:false } }, y: { beginAtZero:true } }, ...extra } }); }
-function renderEmployees() { const q = (document.getElementById('empSearch').value || '').toLowerCase(); const d = document.getElementById('empDeptFilter').value; const filtered = state.employees.filter(e => (!q || e.name.toLowerCase().includes(q) || e.id.toLowerCase().includes(q) || e.dept.toLowerCase().includes(q)) && (!d || e.dept === d)); document.getElementById('empTable').innerHTML = filtered.map(e=>`<tr><td><strong>${e.id}</strong></td><td>${e.name}</td><td>${e.dept}</td><td>${e.position}</td><td>${formatNaira(e.salary)}</td><td><span class="badge ${e.status==='Active'?'badge-ok':'badge-warn'}">${e.status}</span></td><td><button class="btn-sm btn-secondary" onclick="editEmp('${e.id}')">Edit</button> <button class="btn-sm btn-danger" onclick="deleteEmp('${e.id}')">Del</button></td></tr>`).join('') || '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:24px;">No employees match your filters.</td></tr>'; }
-function renderAttendance() { const q = (document.getElementById('attSearch').value || '').toLowerCase(); const m = +document.getElementById('attMonth').value; const rows = state.employees.filter(e => !q || e.name.toLowerCase().includes(q) || e.id.toLowerCase().includes(q)).map(e => { const a = getAtt(e.id, m); if (!a) return ''; const total = a.P + a.ABS; const rate = total ? a.P/total*100 : 0; return `<tr><td><strong>${e.id}</strong></td><td>${e.name}</td><td>${MONTHS[m]}</td><td>${MONTH_DAYS[m]}</td><td>${a.P}</td><td>${a.ABS}</td><td>${a.SK}</td><td>${a.TO}</td><td><span class="badge ${rate<75?'badge-low':'badge-ok'}">${rate.toFixed(1)}%</span></td><td><button class="btn-sm btn-secondary" onclick="editAtt('${e.id}',${m})">Edit</button></td></tr>`; }).join(''); document.getElementById('attTable').innerHTML = rows; }
-function renderPayroll() { const q = (document.getElementById('paySearch').value || '').toLowerCase(); const m = +document.getElementById('payMonth').value; let totalNet = 0; const rows = state.employees.filter(e => !q || e.name.toLowerCase().includes(q) || e.id.toLowerCase().includes(q)).map(e => { const p = calcPayroll(e, m); totalNet += p.net; return `<tr><td><strong>${e.id}</strong></td><td>${e.name}</td><td>${formatNaira(e.salary)}</td><td>${p.absent}</td><td style="color:#ef4444">-${formatNaira(p.ded)}</td><td>${formatNaira(p.gross)}</td><td>${formatNaira(p.tax)}</td><td>${formatNaira(p.pension)}</td><td>${formatNaira(p.nhf)}</td><td><strong>${formatNaira(p.net)}</strong></td></tr>`; }).join(''); document.getElementById('payTable').innerHTML = rows + `<tr style="background:#f1f5f9;font-weight:700;"><td colspan="9" style="text-align:right;">TOTAL NET PAYROLL (${MONTHS[m]} 2024):</td><td>${formatNaira(totalNet)}</td></tr>`; }
-function renderAlerts() { const m = CURRENT_MONTH; const low = state.employees.map(e=>{ const a = getAtt(e.id, m); const total = a ? a.P+a.ABS : 0; const rate = total ? (a.P/total*100) : 0; return {e, a, rate}; }).filter(x => x.rate < 75).sort((a,b)=>a.rate-b.rate); if (!low.length) { document.getElementById('alertsList').innerHTML = '<p class="muted">✅ No low-attendance alerts. All employees above 75%.</p>'; return; } document.getElementById('alertsList').innerHTML = low.map(x=>`<div class="alert-row"><div><strong>${x.e.name}</strong> <span class="muted">(${x.e.id} · ${x.e.dept})</span><br/><span class="muted">${MONTHS[m]} 2024: ${x.a.P} present / ${x.a.ABS} absent</span></div><div style="text-align:right;"><span class="badge badge-low">${x.rate.toFixed(1)}% attendance</span></div></div>`).join(''); }
-function openEmpModal() { document.getElementById('empModalTitle').textContent = 'Add Employee'; document.getElementById('empForm').reset(); document.getElementById('empIndex').value = ''; document.getElementById('empModal').classList.add('show'); }
-function editEmp(id) { const e = getEmp(id); document.getElementById('empModalTitle').textContent = 'Edit Employee'; document.getElementById('empIndex').value = id; document.getElementById('empName').value = e.name; document.getElementById('empDept').value = e.dept; document.getElementById('empPos').value = e.position; document.getElementById('empSalary').value = e.salary; document.getElementById('empStatus').value = e.status; document.getElementById('empModal').classList.add('show'); }
-function deleteEmp(id) { if (!confirm('Delete this employee and all their records?')) return; state.employees = state.employees.filter(e=>e.id!==id); state.attendance = state.attendance.filter(a=>a.empId!==id); populateSelectors(); render(); }
+
+/* ============ RENDER ============ */
+function render() {
+  if (!currentUser) return;
+  renderDashboard(); renderEmployees(); renderAttendance(); renderPayroll(); renderAlerts();
+}
+
+function renderDashboard() {
+  const scoped = scopedEmployees();
+  const totalEmp = scoped.length;
+  document.getElementById('kpi-total').textContent = totalEmp;
+
+  let monthPayroll = 0;
+  scoped.forEach(e => { monthPayroll += calcPayroll(e, CURRENT_MONTH).net; });
+  document.getElementById('kpi-payroll').textContent = formatNaira(monthPayroll);
+  document.getElementById('kpi-payroll-month').textContent = MONTHS[CURRENT_MONTH] + ' 2024 (net)';
+
+  let sumRate = 0, lowCount = 0;
+  scoped.forEach(e => {
+    const a = getAtt(e.id, CURRENT_MONTH);
+    if (a) { const t = a.P+a.ABS; const r = t ? a.P/t*100 : 0; sumRate += r; if (r < 75) lowCount++; }
+  });
+  document.getElementById('kpi-avg-att').textContent = (totalEmp ? (sumRate/totalEmp) : 0).toFixed(1) + '%';
+  document.getElementById('kpi-att-month').textContent = MONTHS[CURRENT_MONTH] + ' 2024';
+  document.getElementById('kpi-low').textContent = lowCount;
+
+  const monthlyAvg = MONTHS.map((_,m) => {
+    let s=0, c=0;
+    scoped.forEach(e=>{ const a = getAtt(e.id,m); if (a) { const t=a.P+a.ABS; if(t){s+=a.P/t*100; c++;} } });
+    return c ? +(s/c).toFixed(1) : 0;
+  });
+  drawChart('chartTrend','line',MONTHS, [{label:'Avg Attendance %',data:monthlyAvg,borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.1)',fill:true,tension:.3}]);
+
+  const deptPay = {};
+  DEPARTMENTS.forEach(d=>deptPay[d]=0);
+  scoped.forEach(e => { deptPay[e.dept] += calcPayroll(e, CURRENT_MONTH).net; });
+  drawChart('chartDept','doughnut',Object.keys(deptPay), [{ data: Object.values(deptPay), backgroundColor:['#2563eb','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4'] }]);
+
+  let totP=0,totABS=0,totSK=0,totTO=0;
+  scoped.forEach(e=>{ const a = getAtt(e.id, CURRENT_MONTH); if(a){totP+=a.P;totABS+=a.ABS;totSK+=a.SK;totTO+=a.TO;} });
+  drawChart('chartDist','bar',['Present','Absent','Sick Leave','Time Off'],[{ data:[totP,totABS,totSK,totTO], backgroundColor:['#10b981','#ef4444','#f59e0b','#8b5cf6'] }], {indexAxis:'y'});
+
+  const ranked = scoped.map(e=>{
+    const a = getAtt(e.id, CURRENT_MONTH);
+    const t = a ? a.P+a.ABS : 1;
+    const rate = a ? (a.P/t*100) : 0;
+    return {emp:e, rate};
+  }).sort((a,b)=>a.rate-b.rate).slice(0,5);
+
+  document.getElementById('lowList').innerHTML = ranked.map(r=>`
+    <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div><strong>${r.emp.name}</strong><div class="muted">${r.emp.dept}</div></div>
+      <span class="badge ${r.rate<75?'badge-low':'badge-ok'}">${r.rate.toFixed(1)}%</span>
+    </div>`).join('');
+}
+
+function drawChart(id, type, labels, datasets, extra={}) {
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  if (state.charts[id]) state.charts[id].destroy();
+  state.charts[id] = new Chart(ctx, {
+    type, data: { labels, datasets },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: type==='doughnut' || (type==='line' && datasets.length>1) } },
+      scales: type==='doughnut' ? {} : { x: { grid: { display:false } }, y: { beginAtZero:true } },
+      ...extra }
+  });
+}
+
+function renderEmployees() {
+  const q = (document.getElementById('empSearch').value || '').toLowerCase();
+  const d = document.getElementById('empDeptFilter').value;
+  const filtered = scopedEmployees().filter(e =>
+    (!q || e.name.toLowerCase().includes(q) || e.id.toLowerCase().includes(q) || e.dept.toLowerCase().includes(q))
+    && (!d || e.dept === d));
+  const showActions = canEdit();
+  document.getElementById('empTable').innerHTML = filtered.map(e=>`
+    <tr>
+      <td><strong>${e.id}</strong></td><td>${e.name}</td><td>${e.dept}</td><td>${e.position}</td>
+      <td>${formatNaira(e.salary)}</td>
+      <td><span class="badge ${e.status==='Active'?'badge-ok':'badge-warn'}">${e.status}</span></td>
+      <td>${showActions ? `<button class="btn-sm btn-secondary" onclick="editEmp('${e.id}')">Edit</button> <button class="btn-sm btn-danger" onclick="deleteEmp('${e.id}')">Del</button>` : '<span class="muted">View only</span>'}</td>
+    </tr>`).join('') || '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:24px;">No employees match your filters.</td></tr>';
+}
+
+function renderAttendance() {
+  const q = (document.getElementById('attSearch').value || '').toLowerCase();
+  const m = +document.getElementById('attMonth').value;
+  const showActions = canEditAttendance();
+  const rows = scopedEmployees()
+    .filter(e => !q || e.name.toLowerCase().includes(q) || e.id.toLowerCase().includes(q))
+    .map(e => {
+      const a = getAtt(e.id, m); if (!a) return '';
+      const t = a.P + a.ABS; const rate = t ? a.P/t*100 : 0;
+      return `<tr><td><strong>${e.id}</strong></td><td>${e.name}</td><td>${MONTHS[m]}</td><td>${MONTH_DAYS[m]}</td>
+        <td>${a.P}</td><td>${a.ABS}</td><td>${a.SK}</td><td>${a.TO}</td>
+        <td><span class="badge ${rate<75?'badge-low':'badge-ok'}">${rate.toFixed(1)}%</span></td>
+        <td>${showActions ? `<button class="btn-sm btn-secondary" onclick="editAtt('${e.id}',${m})">Edit</button>` : '<span class="muted">View only</span>'}</td></tr>`;
+    }).join('');
+  document.getElementById('attTable').innerHTML = rows;
+}
+
+function renderPayroll() {
+  const q = (document.getElementById('paySearch').value || '').toLowerCase();
+  const m = +document.getElementById('payMonth').value;
+  let totalNet = 0;
+  const rows = scopedEmployees()
+    .filter(e => !q || e.name.toLowerCase().includes(q) || e.id.toLowerCase().includes(q))
+    .map(e => {
+      const p = calcPayroll(e, m); totalNet += p.net;
+      return `<tr><td><strong>${e.id}</strong></td><td>${e.name}</td>
+        <td>${formatNaira(e.salary)}</td><td>${p.absent}</td>
+        <td style="color:#ef4444">-${formatNaira(p.ded)}</td>
+        <td>${formatNaira(p.gross)}</td><td>${formatNaira(p.tax)}</td>
+        <td>${formatNaira(p.pension)}</td><td>${formatNaira(p.nhf)}</td>
+        <td><strong>${formatNaira(p.net)}</strong></td></tr>`;
+    }).join('');
+  document.getElementById('payTable').innerHTML = rows + `
+    <tr style="background:#f1f5f9;font-weight:700;">
+      <td colspan="9" style="text-align:right;">TOTAL NET PAYROLL (${MONTHS[m]} 2024):</td>
+      <td>${formatNaira(totalNet)}</td>
+    </tr>`;
+}
+
+function renderAlerts() {
+  const m = CURRENT_MONTH;
+  const low = scopedEmployees().map(e=>{
+    const a = getAtt(e.id, m); const t = a ? a.P+a.ABS : 0; const rate = t ? (a.P/t*100) : 0;
+    return {e, a, rate};
+  }).filter(x => x.rate < 75).sort((a,b)=>a.rate-b.rate);
+
+  if (!low.length) {
+    document.getElementById('alertsList').innerHTML = '<p class="muted">✅ No low-attendance alerts for your scope.</p>';
+    return;
+  }
+  document.getElementById('alertsList').innerHTML = low.map(x=>`
+    <div class="alert-row">
+      <div><strong>${x.e.name}</strong> <span class="muted">(${x.e.id} · ${x.e.dept})</span><br/>
+      <span class="muted">${MONTHS[m]} 2024: ${x.a.P} present / ${x.a.ABS} absent</span></div>
+      <div><span class="badge badge-low">${x.rate.toFixed(1)}% attendance</span></div>
+    </div>`).join('');
+}
+
+/* ============ MODALS & ACTIONS ============ */
+function openEmpModal() {
+  if (!canEdit()) return alert('You do not have permission to add employees.');
+  document.getElementById('empModalTitle').textContent = 'Add Employee';
+  document.getElementById('empForm').reset();
+  document.getElementById('empIndex').value = '';
+  document.getElementById('empModal').classList.add('show');
+}
+function editEmp(id) {
+  if (!canEdit()) return alert('You do not have permission to edit employees.');
+  const e = getEmp(id);
+  document.getElementById('empModalTitle').textContent = 'Edit Employee';
+  document.getElementById('empIndex').value = id;
+  document.getElementById('empName').value = e.name;
+  document.getElementById('empDept').value = e.dept;
+  document.getElementById('empPos').value = e.position;
+  document.getElementById('empSalary').value = e.salary;
+  document.getElementById('empStatus').value = e.status;
+  document.getElementById('empModal').classList.add('show');
+}
+function deleteEmp(id) {
+  if (!canEdit()) return alert('You do not have permission to delete employees.');
+  if (!confirm('Delete this employee and all their records?')) return;
+  state.employees = state.employees.filter(e=>e.id!==id);
+  state.attendance = state.attendance.filter(a=>a.empId!==id);
+  populateSelectors(); render();
+}
 function closeModal(id) { document.getElementById(id).classList.remove('show'); }
-function openAttModal() { document.getElementById('attForm').reset(); document.getElementById('attModal').classList.add('show'); }
-function editAtt(empId, month) { const a = getAtt(empId, month); document.getElementById('attEmp').value = empId; document.getElementById('attMonthSel').value = month; document.getElementById('attP').value = a.P; document.getElementById('attABS').value = a.ABS; document.getElementById('attSK').value = a.SK; document.getElementById('attTO').value = a.TO; document.getElementById('attModal').classList.add('show'); }
-document.getElementById('empForm').onsubmit = (ev) => { ev.preventDefault(); const id = document.getElementById('empIndex').value; const data = { name: document.getElementById('empName').value.trim(), dept: document.getElementById('empDept').value, position: document.getElementById('empPos').value.trim(), salary: +document.getElementById('empSalary').value, status: document.getElementById('empStatus').value }; if (id) { const e = getEmp(id); Object.assign(e, data); } else { const num = state.employees.length + 1; const newId = 'EMP' + String(num).padStart(3,'0'); state.employees.push({ id: newId, ...data }); for (let m=0;m<12;m++) { const days = MONTH_DAYS[m]; state.attendance.push({ empId:newId, month:m, P:days, ABS:0, SK:0, TO:0 }); } populateSelectors(); } closeModal('empModal'); render(); };
-document.getElementById('attForm').onsubmit = (ev) => { ev.preventDefault(); const empId = document.getElementById('attEmp').value; const month = +document.getElementById('attMonthSel').value; const data = { P: +document.getElementById('attP').value, ABS: +document.getElementById('attABS').value, SK: +document.getElementById('attSK').value, TO: +document.getElementById('attTO').value }; const existing = getAtt(empId, month); if (existing) Object.assign(existing, data); else state.attendance.push({ empId, month, ...data }); closeModal('attModal'); render(); };
-['empSearch','empDeptFilter'].forEach(id => document.getElementById(id).addEventListener('input', renderEmployees));
-document.getElementById('attSearch').addEventListener('input', renderAttendance);
-document.getElementById('attMonth').addEventListener('change', renderAttendance);
-document.getElementById('paySearch').addEventListener('input', renderPayroll);
-document.getElementById('payMonth').addEventListener('change', renderPayroll);
+
+function openAttModal() {
+  if (!canEditAttendance()) return alert('You do not have permission to edit attendance.');
+  document.getElementById('attForm').reset();
+  document.getElementById('attModal').classList.add('show');
+}
+function editAtt(empId, month) {
+  if (!canEditAttendance()) return alert('You do not have permission to edit attendance.');
+  const a = getAtt(empId, month);
+  document.getElementById('attEmp').value = empId;
+  document.getElementById('attMonthSel').value = month;
+  document.getElementById('attP').value = a.P;
+  document.getElementById('attABS').value = a.ABS;
+  document.getElementById('attSK').value = a.SK;
+  document.getElementById('attTO').value = a.TO;
+  document.getElementById('attModal').classList.add('show');
+}
+
+document.getElementById('empForm').onsubmit = (ev) => {
+  ev.preventDefault();
+  if (!canEdit()) return;
+  const id = document.getElementById('empIndex').value;
+  const data = { name: document.getElementById('empName').value.trim(), dept: document.getElementById('empDept').value, position: document.getElementById('empPos').value.trim(), salary: +document.getElementById('empSalary').value, status: document.getElementById('empStatus').value };
+  if (id) { Object.assign(getEmp(id), data); }
+  else {
+    const num = state.employees.length + 1;
+    const newId = 'EMP' + String(num).padStart(3,'0');
+    state.employees.push({ id: newId, ...data });
+    for (let m=0;m<12;m++) state.attendance.push({ empId:newId, month:m, P:MONTH_DAYS[m], ABS:0, SK:0, TO:0 });
+    populateSelectors();
+  }
+  closeModal('empModal'); render();
+};
+
+document.getElementById('attForm').onsubmit = (ev) => {
+  ev.preventDefault();
+  if (!canEditAttendance()) return;
+  const empId = document.getElementById('attEmp').value;
+  const month = +document.getElementById('attMonthSel').value;
+  const data = { P:+document.getElementById('attP').value, ABS:+document.getElementById('attABS').value, SK:+document.getElementById('attSK').value, TO:+document.getElementById('attTO').value };
+  const existing = getAtt(empId, month);
+  if (existing) Object.assign(existing, data);
+  else state.attendance.push({ empId, month, ...data });
+  closeModal('attModal'); render();
+};
+
+['empSearch','empDeptFilter'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('input', renderEmployees); });
+['attSearch'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('input', renderAttendance); });
+['attMonth'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('change', renderAttendance); });
+['paySearch'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('input', renderPayroll); });
+['payMonth'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('change', renderPayroll); });
+
+/* ============ BOOT ============ */
 init();
 </script>
 </body>
 </html>
-'@
-$html | Out-File -FilePath "$env:USERPROFILE\Desktop\index.html" -Encoding utf8
-Write-Host "Saved to: $env:USERPROFILE\Desktop\index.html"
