@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Ambike Financials Inc. — Payroll</title><meta name="color-scheme" content="light dark"><style>
+:root{--bg:#eaf4f0;--card:#ffffffd9;--tx:#14302b;--mu:#6b8580;--bd:#d8e8e2;--ac:#0e6b5c;--ac2:#e6f4ef;--br:#0e3b34;--gd:#f6c76b;--hero:linear-gradient(135deg,#fff 30%,#fdecd9);--rd:#d92d20;--ok:#12b76a;--wn:#f79009;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1715;--card:#13211eec;--tx:#e6f1ee;--mu:#93aaa4;--bd:#25403a;--ac:#4fc3a8;--ac2:#173029;--br:#0a2420;--hero:linear-gradient(135deg,#13211e,#2a2418);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1715;--card:#13211eec;--tx:#e6f1ee;--mu:#93aaa4;--bd:#25403a;--ac:#4fc3a8;--ac2:#173029;--br:#0a2420;--hero:linear-gradient(135deg,#13211e,#2a2418);color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.shell{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100vh}
+.sb{background:var(--card);border-right:1px solid var(--bd);padding:16px 12px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px}.brand svg{width:38px;height:38px;flex:none}.brand b{font-size:14px;display:block;line-height:1.15}.brand small{color:var(--mu);font-size:11px}
+.sb nav{display:grid;gap:6px}.sb nav button{text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:12px;color:var(--mu);font-weight:600}.sb nav button.on{background:var(--ac2);color:var(--ac)}
+.adm{margin-top:auto;display:grid;gap:8px}
+.mn{min-width:0}.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 20px 0}
+.gs{flex:1;min-width:160px;border-radius:99px}
+h2{font-size:15px;margin:0 0 10px}main{padding:16px 20px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:0 6px 22px #0e6b5c10}
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-width:980px}
+button,input,select{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px}
+button{cursor:pointer}button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}button.d{color:var(--rd);border-color:var(--rd)}button:disabled{opacity:.65;cursor:default}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}.bar input{flex:1;min-width:140px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:1750px}
+th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}th:nth-child(-n+6),td:nth-child(-n+6){text-align:left}th{color:var(--mu);font-weight:600;font-size:12px;background:var(--ac2)}
+.badge{background:color-mix(in srgb,var(--rd) 15%,transparent);color:var(--rd);border-radius:99px;padding:1px 8px;font-weight:600;font-size:12px}
+.role{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
+.av{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:11px;font-weight:700;margin-right:8px;vertical-align:middle;flex:none}.role .av{margin:0}
+table.att{min-width:1500px}table.att th,table.att td{text-align:center;padding:5px 4px;font-size:12px}table.att th:nth-child(-n+2),table.att td:nth-child(-n+2){text-align:left;padding-left:8px}
+.ac{user-select:none;min-width:34px;font-weight:600;opacity:.8}.ac.ed{cursor:pointer;opacity:1;outline:1px solid var(--ac);outline-offset:-1px}.cP{background:color-mix(in srgb,var(--ok) 18%,transparent)}.cABS{background:color-mix(in srgb,var(--rd) 22%,transparent);color:var(--rd)}.cTO{background:color-mix(in srgb,#1f6feb 20%,transparent)}.cSK{background:color-mix(in srgb,var(--wn) 25%,transparent)}
+th.td{color:var(--ac)}
+#bell{position:relative;border-radius:99px}#bc{position:absolute;top:-6px;right:-6px;background:var(--rd);color:#fff;border-radius:99px;font-size:11px;padding:0 6px;min-width:18px}
+#bp{position:fixed;top:calc(env(safe-area-inset-top,0px) + 64px);right:12px;width:min(400px,92vw);max-height:60vh;overflow:auto;z-index:20;box-shadow:0 8px 30px #0004}#bp li{margin:6px 0}#bp ul{margin:0;padding-left:18px}
+#ts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);background:#14302b;color:#fff;padding:10px 14px;border-radius:10px;z-index:30;max-width:92vw}
+.st{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.st.lock{border-color:var(--ok)}
+.r2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}.r2b{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.hero{background:var(--hero)}.hd{display:flex;align-items:center;gap:10px;font-weight:700}.big{font-size:40px;font-weight:800;letter-spacing:-1px;margin-top:6px}
+.chip{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:99px;padding:3px 12px;font-weight:600;font-size:12px}
+.stp{display:flex;align-items:center;margin:16px 0}.nd{display:grid;gap:5px;justify-items:center;font-size:12px;color:var(--mu)}.nd u{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd);background:var(--card)}
+.nd.done u{background:var(--ac);border-color:var(--ac)}.nd.cur u{border:5px solid var(--ac)}.nd.cur,.nd.done{color:var(--tx);font-weight:600}.ln{flex:1;height:3px;background:var(--bd);margin:0 6px 18px}.ln.on{background:var(--ac)}
+.wide{width:100%;padding:12px}.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.mini div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px}.mini small{display:block;color:var(--mu);font-size:11px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.cal b{font-size:11px;color:var(--mu)}.cal span{padding:7px 0;border-radius:9px;font-size:12px;background:var(--ac2);color:#14302b}.cal span.today{outline:2px solid var(--ac);outline-offset:1px;font-weight:700}
+.lgd{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--mu);margin-top:10px}.lgd i{flex:1;height:8px;border-radius:9px;background:linear-gradient(90deg,#fbe3cf,var(--ac))}.tdl{text-align:center;margin-top:8px;font-weight:600;font-size:12px}
+.pp{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.pp small{color:var(--mu);margin-left:auto}.tg{font-style:normal;font-size:11px;font-weight:700;border-radius:99px;padding:2px 10px}
+.tg.abs{background:#fde1de;color:#b42318}.tg.to{background:#e0edff;color:#1849a9}.tg.sk{background:#fde7f3;color:#c11574}
+.bigs{font-size:30px;font-weight:800}.hb{display:grid;grid-template-columns:120px 1fr 34px;gap:8px;align-items:center;margin:8px 0;font-size:12px}.hb div{background:var(--ac2);border-radius:9px;height:10px}.hb i{display:block;height:100%;background:var(--ac);border-radius:9px}.hb b{text-align:right}
+dialog{border:1px solid var(--bd);border-radius:16px;background:var(--card);color:var(--tx);width:min(560px,94vw);padding:16px}dialog::backdrop{background:#0008}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}label{display:grid;gap:3px;font-size:12px;color:var(--mu)}
+.note{color:var(--mu);font-size:12px}.row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.ur{display:flex;gap:6px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+#lg{min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(160deg,var(--br),#1d8a76)}
+.lgc{width:min(400px,100%);display:grid;gap:12px;padding:26px}.lgc .brand svg{width:48px;height:48px}.lgc .brand b{font-size:16px}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.sb{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.adm{margin:0;display:flex;flex-wrap:wrap}.r2,.r2b{grid-template-columns:1fr}.sb nav{display:flex}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#12305c"/><path d="M9 30 L20 9 L31 30 M14 23.5 H26" stroke="#e0b64a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<div id="lg" hidden><div class="card lgc"><div class="brand"><svg><use href="#logo"/></svg><div><b>Ambike Financials Inc.</b><small>Payroll &amp; Attendance</small></div></div><h2 style="margin:6px 0 0">Sign in</h2>
+<label>Email<input id="lu" type="email" autocomplete="username" autocapitalize="none"></label><label>Password<input id="lp" type="password" autocomplete="current-password"></label><p id="le" class="note" style="color:var(--rd);margin:0"></p>
+<button class="p" id="lb">Sign in</button><p class="note" style="margin:0">Your email and password are issued by your Admin.</p></div></div>
+<div id="app" hidden><div class="shell">
+<aside class="sb"><div class="brand"><svg><use href="#logo"/></svg><div><b>Ambike Financials Inc.</b><small>Payroll &amp; Attendance</small></div></div>
+<nav><button data-v="o">▦ Overview</button><button data-v="p">₦ Payroll</button><button data-v="a">🗓 Attendance</button></nav>
+<div class="adm"><button class="p" id="add" hidden>+ Add staff</button><button id="us" hidden>Users</button><button id="set" hidden>Settings</button></div></aside>
+<div class="mn"><div class="top"><input id="gs" class="gs" placeholder="Search people or staff ID…"><select id="mo" aria-label="Month"></select><button id="bell" aria-label="Notifications">🔔<span id="bc"></span></button><span class="role" id="rl"></span><button id="out">Sign out</button></div>
+<div class="card" id="bp" hidden></div><div id="ts" hidden></div>
+<main id="ms" hidden><section class="card" id="mt">Loading…</section></main>
+<main id="vo" hidden>
+<div class="r2"><section class="card hero"><div class="hd"><span class="chip">₦</span><span id="ovt"></span></div><div class="big" id="ovb"></div><p class="note" id="ovs" style="margin:2px 0 8px"></p><span class="chip" id="ovc"></span><div class="stp" id="ovp"></div><button class="p wide" id="ovr"></button><div class="mini" id="ovm"></div></section>
+<section class="card"><h2 id="calt"></h2><div class="cal" id="cal"></div><div class="lgd">Lower attendance<i></i>Higher attendance</div><div class="tdl" id="tdl"></div></section></div>
+<div class="r2b"><section class="card"><h2>Who is out today</h2><div id="out2"></div></section><section class="card"><h2>Headcount by designation</h2><div id="hc"></div></section></div>
+<div class="wrap"><section class="charts"><div class="card"><h2>Total salary by designation</h2><div id="c1"></div></div><div class="card"><h2>Salary components</h2><div id="c2"></div></div><div class="card"><h2>Total salary by month</h2><div id="c3"></div></div></section></div>
+</main>
+<main id="vp" hidden><section class="card st" id="stp"></section>
+<section class="card"><h2 id="pt">Staff payroll</h2>
+<div class="bar"><select id="dept"></select><select id="abs"><option value="">All attendance</option><option value="1">Absent only</option></select></div>
+<div class="wrap"><table><thead><tr><th>S/N</th><th>Staff ID</th><th>Full Name</th><th>Contractor</th><th>Designations</th><th>Joining Date</th><th>Days in a Month</th><th>No of Days Present</th><th>Base Fees</th><th>Other Benefits</th><th>Overtime Allowance</th><th>Public Holidays</th><th>Transport Allowance</th><th>Feeding Allowance</th><th>Leave Encashment</th><th>Total Salary</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><p class="note" id="cnt"></p></section>
+<section class="card note">Calculation: days present = P + TO + SK (ABS and unmarked days are unpaid). Base Fees, Other Benefits, Overtime and Feeding = full monthly amount × days present ÷ days in the month. Leave Encashment is paid in the month a staff member completes a year of service (from the Joining Date): 50% of the full monthly base × (14 − Time Off days taken in the cycle) ÷ 14. Only TO days count as leave, and only attendance recorded from January 2026 is available. Total Salary = the sum of the money columns. Approving a month locks it; after that only an Admin can change it, and its rates are frozen as at approval.</section></main>
+<main id="va" hidden><section class="card st" id="sta"></section><section class="card"><h2 id="at"></h2><p class="note" id="ah"></p>
+<div class="bar"><label style="display:flex;gap:6px;align-items:center">Mark all present for day <input id="bd" type="number" min="1" style="width:70px;flex:none"></label><button id="ba">Apply (blank cells only)</button></div>
+<div class="wrap"><table class="att"><thead id="ath"></thead><tbody id="atb"></tbody></table></div><p class="note" id="asum"></p></section></main>
+</div></div></div>
+<dialog id="dlg"><h2 id="dt"></h2><div class="g" id="fields"></div><p class="note" id="err" style="color:var(--rd)"></p><div class="row"><button class="d" id="del" type="button">Delete</button><button type="button" id="cx">Cancel</button><button class="p" type="button" id="sv">Save</button></div></dialog>
+<dialog id="sd"><h2>Settings (Admin)</h2><p class="note">Changes apply to open months only. Approved months keep the rates they were approved with.</p><div class="g" id="sf"></div><div class="row"><button type="button" id="sx">Close</button><button class="p" type="button" id="ss">Save</button></div></dialog>
+<dialog id="ud"><h2>Users (Admin)</h2><p class="note">To add a person, create their email and password in Supabase (Authentication → Users → Add user). They then appear here, where you set their name and role. New people start as View only.</p><div id="ul"></div><p class="note" id="um"></p><div class="row"><button type="button" id="ux">Close</button></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* PASTE YOUR SUPABASE DETAILS HERE (Project Settings > API). Use the anon / public key only, never the service_role key. */
+const SUPABASE_URL="PASTE_YOUR_PROJECT_URL",SUPABASE_KEY="PASTE_YOUR_ANON_KEY";
+const sb=window.supabase?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+const YR=2026,MN=["January","February","March","April","May","June","July","August","September","October","November","December"],D=["Junior Driver","Semi-Senior Driver","Senior Driver"],COL=["#1f6feb","#12b76a","#f79009","#d92d20","#7a5af8","#06aed4","#c11574"],CODES=["P","ABS","TO","SK"],ENC={P:"P",ABS:"B",TO:"T",SK:"K","":"-"},DEC={P:"P",B:"ABS",T:"TO",K:"SK","-":""},CN="Nelson Wealth Limited",RN={admin:"Admin",tl:"Team lead",ac:"Attendance staff",view:"View only"};
+const defS={cur:"₦",feed:75000,phRate:0,trM:"day",thr:1,cats:{"Junior Driver":{base:115000,ben:15375,ot:35000},"Semi-Senior Driver":{base:130000,ben:17250,ot:35000},"Senior Driver":{base:150000,ben:19750,ot:50000}}};
+const NOW=new Date(),ISNOW=NOW.getFullYear()===YR,CURM=ISNOW?NOW.getMonth():11,TD=ISNOW?NOW.getDate():0;
+let S={...defS},R=[],AT={},MO={},USERS={},M=CURM,V="o",ME=null,DB=1,LD={r:0,a:0};
+const ROLE=()=>ME?ME.role:"",ADMIN=()=>ROLE()==="admin";
+const $=id=>document.getElementById(id),KEY=m=>`${YR}-${String(m+1).padStart(2,"0")}`,DIM=m=>new Date(YR,m+1,0).getDate(),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const closed=m=>!!MO[KEY(m)],X=m=>{const s=(MO[KEY(m)]||{}).snap;return s?{S:s.S,R:s.R}:{S,R}},n=v=>X(M).S.cur+Math.round(v).toLocaleString("en-NG"),fd=s=>{const[a,b,c]=String(s||"").split("-").map(Number);return a?new Date(a,b-1,c).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}):"—"};
+const strOf=(m,id)=>{const s=(AT[KEY(m)]||{})[id]||"",d=DIM(m);return(s+"-".repeat(d)).slice(0,d)},attOf=(m,id)=>[...strOf(m,id)].map(c=>DEC[c]||"");
+function leave(r,m,x){if(!r.join)return{le:0};const[jy,jm,jd]=r.join.split("-").map(Number);if(jm-1!==m||jy>=YR)return{le:0};if(m===CURM&&TD&&jd>TD)return{le:0};
+ let used=0;for(let k=0;k<=m;k++){const a=attOf(k,r.id),lim=k===m?jd-1:a.length;for(let i=0;i<lim;i++)if(a[i]==="TO")used++}
+ const bal=Math.max(0,14-used),ct=x.S.cats[r.dept]||{base:0};return{le:ct.base*.5*bal/14,lb:bal,lu:used}}
+function calc(r,m=M){const x=X(m),dim=DIM(m),a=attOf(m,r.id),ab=a.filter(c=>c==="ABS").length,pr=a.filter(c=>c==="P"||c==="TO"||c==="SK").length,f=pr/dim,ct=x.S.cats[r.dept]||{base:0,ben:0,ot:0},
+ bp=ct.base*f,bn=ct.ben*f,ot=ct.ot*f,fe=x.S.feed*f,ph=(((AT[KEY(m)]||{})["ph_"+r.id])||0)*x.S.phRate,tr=x.S.trM==="day"?(r.tr||0)*pr:(r.tr||0),L=leave(r,m,x),le=L.le;
+ return{dim,ab,pr,bp,bn,ot,fe,ph,tr,le,lb:L.lb,lu:L.lu,ded:(ct.base+ct.ben+ct.ot+x.S.feed)*ab/dim,net:bp+bn+ot+ph+tr+fe+le}}
+function toast(t){const e=$("ts");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
+const fail=e=>toast("Not saved: "+((e&&e.message)||"permission or connection problem"));
+function canCell(m,d){if(ADMIN())return true;if(closed(m))return false;return ROLE()==="ac"&&m===CURM&&d+1===TD}
+function notes(){const L=[],x=X(M);x.R.forEach(r=>{const c=calc(r);if(c.ab>0&&c.ab>=x.S.thr)L.push({t:`${esc(r.name)} (${esc(r.id)}) — ${c.ab} day(s) absent in ${MN[M]}`,k:c.ab})});L.sort((a,b)=>b.k-a.k);
+ if(M===CURM&&TD&&!closed(M)){const u=x.R.filter(r=>!attOf(M,r.id)[TD-1]).length;if(u)L.unshift({t:`${u} staff have no attendance marked for ${TD} ${MN[M]}`})}
+ const le=x.R.filter(r=>calc(r).le>0).length;if(le)L.unshift({t:`${le} staff completed a year of service in ${MN[M]} (leave encashment applies)`});
+ if(ADMIN()||ROLE()==="tl"){const p=MN.filter((_,m)=>m<CURM&&!closed(m));if(p.length)L.unshift({t:`Awaiting approval: ${p.join(", ")}`})}return L}
+function renderBell(){const L=notes();$("bc").textContent=L.length;$("bc").hidden=!L.length;$("bp").innerHTML=`<h2>Notifications (${L.length})</h2>`+(L.length?`<ul>${L.slice(0,40).map(x=>`<li>${x.t}</li>`).join("")}</ul>${L.length>40?`<p class="note">+${L.length-40} more</p>`:""}`:`<p class="note">Nothing to report for ${MN[M]}.</p>`)}
+let arm=null;
+function statusBar(el){const c=MO[KEY(M)],can=ADMIN()||ROLE()==="tl";el.className="card st"+(c?" lock":"");
+ let h=`<span><b>${MN[M]} ${YR}: ${c?"Approved and locked":"Open"}</b><br><span class="note">${c?`Approved by ${esc(c.byName||"Team lead")} on ${esc((c.at||"").slice(0,10))}. Only an Admin can change it.`:"Awaiting approval by the Team lead. Approving locks attendance and payroll."}</span></span><span class="note">Signed in: <b>${esc(ME.name)}</b> (${RN[ME.role]})</span>`;
+ if(!c&&can)h+=`<button class="p" data-ap="1">${arm==="ap"?"Click again to approve and lock":"Approve month"}</button>`;if(c&&ADMIN())h+=`<button class="d" data-ap="2">${arm==="ro"?"Click again to reopen":"Reopen month"}</button>`;el.innerHTML=h}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-ap]");if(!b){if(!e.target.closest("#bp,#bell"))$("bp").hidden=true;return}
+ if(b.dataset.ap==="1"){if(arm!=="ap"){arm="ap";return renderAll()}arm=null;const{error}=await sb.from("months").insert({month:KEY(M)});if(error)fail(error);else toast(MN[M]+" approved and locked.");await loadAll()}
+ else{if(arm!=="ro"){arm="ro";return renderAll()}arm=null;const{error}=await sb.from("months").delete().eq("month",KEY(M));if(error)fail(error);else toast(MN[M]+" reopened.");await loadAll()}});
+function donut(parts,pt){const cx=260,cy=135,R1=60,R0=34,P=(a,r)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];let a0=-Math.PI/2;const sl=[];
+ parts.forEach((p,i)=>{const f=p[1]/pt;if(f<=0)return;const a1=a0+Math.min(f,.9999)*2*Math.PI;sl.push({p,i,f,a0,a1,am:(a0+a1)/2});a0=a1});
+ let g=sl.map(s=>{const o0=P(s.a0,R1),o1=P(s.a1,R1),i1=P(s.a1,R0),i0=P(s.a0,R0),lg=s.f>.5?1:0;return`<path d="M${o0}A${R1} ${R1} 0 ${lg} 1 ${o1}L${i1}A${R0} ${R0} 0 ${lg} 0 ${i0}Z" fill="${COL[s.i]}"/>`}).join("");
+ [1,-1].forEach(sd=>{const L=sl.filter(s=>(Math.cos(s.am)>=0?1:-1)===sd).sort((a,b)=>Math.sin(a.am)-Math.sin(b.am));L.forEach(s=>s.y=cy+(R1+14)*Math.sin(s.am));
+  L.forEach((s,i)=>{if(i)s.y=Math.max(s.y,L[i-1].y+28);s.y=Math.max(s.y,18)});for(let i=L.length-1;i>=0;i--){const mx=i===L.length-1?250:L[i+1].y-28;L[i].y=Math.min(L[i].y,mx)}
+  L.forEach(s=>{const st=P(s.am,R1+1),e1=[cx+sd*(R1+26),s.y],e2=[cx+sd*(R1+68),s.y],an=sd>0?"start":"end",tx=e2[0]+sd*5;
+   g+=`<polyline points="${st} ${e1} ${e2}" fill="none" stroke="currentColor" stroke-width="1" opacity=".7" marker-end="url(#ar)"/><text x="${tx}" y="${s.y-2}" font-size="11" font-weight="600" text-anchor="${an}" fill="currentColor">${s.p[0]} ${(s.f*100).toFixed(0)}%</text><text x="${tx}" y="${s.y+11}" font-size="10" text-anchor="${an}" fill="currentColor" opacity=".7">${X(M).S.cur}${(s.p[1]/1e6).toFixed(2)}m</text>`})});
+ return`<svg viewBox="0 0 520 270" width="100%" role="img" aria-label="Salary components"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>${g}</svg>`}
+const av=nm=>{const w=String(nm).split(/\s+/),i=((w[0]||"")[0]||"")+((w[1]||"")[0]||""),h=[...String(nm)].reduce((a,c)=>a+c.charCodeAt(0),0)*7%360;return`<span class="av" style="background:hsl(${h} 50% 85%);color:hsl(${h} 45% 25%)">${esc(i.toUpperCase())}</span>`};
+function renderOv(){const x=X(M),rowsAll=x.R,all=rowsAll.map(r=>({r,c:calc(r)})),sum=f=>all.reduce((a,y)=>a+f(y.c),0),tot=sum(c=>c.net),cu=x.S.cur;
+ const bd=D.map(d=>[d,all.filter(y=>y.r.dept===d).reduce((a,y)=>a+y.c.net,0)]),mx=Math.max(1,...bd.map(b=>b[1]));
+ $("c1").innerHTML=`<svg viewBox="0 0 320 210" width="100%" role="img" aria-label="Salary by designation">${bd.map((b,i)=>{const h=b[1]/mx*140,xx=26+i*95;return`<rect x="${xx}" y="${170-h}" width="52" height="${h}" rx="4" fill="${COL[i]}"><title>${b[0]}: ${n(b[1])}</title></rect><text x="${xx+26}" y="${164-h}" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">${cu}${(b[1]/1e6).toFixed(2)}m</text><text x="${xx+26}" y="188" font-size="10" text-anchor="middle" fill="currentColor">${b[0].replace(" Driver","")}</text>`}).join("")}</svg>`;
+ const parts=[["Base fees",sum(c=>c.bp)],["Other benefits",sum(c=>c.bn)],["Overtime",sum(c=>c.ot)],["Public holidays",sum(c=>c.ph)],["Transport",sum(c=>c.tr)],["Feeding",sum(c=>c.fe)],["Leave encashment",sum(c=>c.le)]],pt=parts.reduce((a,p)=>a+p[1],0);
+ $("c2").innerHTML=pt>0?donut(parts,pt):`<p class="note">No salary recorded for ${MN[M]} yet.</p>`;
+ const mt=MN.map((_,m)=>X(m).R.reduce((a,r)=>a+calc(r,m).net,0)),mm=Math.max(1,...mt);
+ $("c3").innerHTML=`<svg viewBox="0 0 360 210" width="100%" role="img" aria-label="Salary by month"><text x="4" y="12" font-size="9" fill="currentColor" opacity=".7">${cu} millions</text>${mt.map((v,m)=>{const h=v/mm*140,xx=10+m*29;return`<rect x="${xx}" y="${172-h}" width="22" height="${h}" rx="3" fill="${COL[0]}" opacity="${m===M?1:.4}"><title>${MN[m]}: ${n(v)}</title></rect><text x="${xx+11}" y="${167-h}" font-size="8" font-weight="600" text-anchor="middle" fill="currentColor">${(v/1e6).toFixed(1)}</text><text x="${xx+11}" y="188" font-size="8" text-anchor="middle" fill="currentColor">${MN[m].slice(0,3)}</text>`}).join("")}</svg>`;
+ const lk=MO[KEY(M)],can=ADMIN()||ROLE()==="tl";
+ $("ovt").textContent=`Payroll run — ${MN[M]} ${YR}`;$("ovb").textContent=n(tot);$("ovs").textContent=`Total payroll for ${MN[M]} ${YR}`+(M===CURM&&!lk?" (earned to date)":"");$("ovc").textContent=`👥 ${rowsAll.length} staff`;
+ $("ovp").innerHTML=[["Review","done"],["Approve",lk?"done":"cur"],["Locked",lk?"done":"todo"]].map((s,i)=>`${i?`<i class="ln ${s[1]!=="todo"?"on":""}"></i>`:""}<span class="nd ${s[1]}"><u></u>${s[0]}</span>`).join("");
+ const b=$("ovr");if(lk){ADMIN()?b.dataset.ap="2":b.removeAttribute("data-ap");b.textContent=ADMIN()?(arm==="ro"?"Click again to reopen":"Reopen month"):"Approved and locked ✓";b.disabled=!ADMIN()}else{can?b.dataset.ap="1":b.removeAttribute("data-ap");b.textContent=can?(arm==="ap"?"Click again to approve and lock":"Approve month →"):"Awaiting Team lead approval";b.disabled=!can}
+ $("ovm").innerHTML=[["Average salary",n(rowsAll.length?tot/rowsAll.length:0)],["Leave encashment",n(sum(c=>c.le))],["Cost of ABS days",n(sum(c=>c.ded))]].map(k=>`<div><small>${k[0]}</small><b>${k[1]}</b></div>`).join("");
+ const dim=DIM(M),first=(new Date(YR,M,1).getDay()+6)%7,st=rowsAll.map(r=>attOf(M,r.id));let h="MTWTFSS".split("").map(d=>`<b>${d}</b>`).join("")+"<span></span>".repeat(first);
+ for(let d=0;d<dim;d++){let pd=0,mk=0;st.forEach(a=>{if(a[d]){mk++;if(a[d]!=="ABS")pd++}});const rate=mk?pd/mk:null,p=rate==null?null:Math.round(Math.min(1,Math.max(0,(rate-.8)/.2))*100);
+  h+=`<span class="${M===CURM&&d+1===TD?"today":""}" style="${p==null?"":`background:color-mix(in srgb,var(--ac) ${p}%,#fbe3cf);`}${p!=null&&p>55?"color:#fff":""}" title="${p==null?"Not marked":Math.round(rate*100)+"% present"}">${d+1}</span>`}
+ $("cal").innerHTML=h;$("calt").textContent=`${MN[M]} ${YR} attendance`;$("tdl").textContent=ISNOW?"Today: "+NOW.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"}):"";
+ const di=M===CURM&&TD?TD-1:-1,out=[],tg={ABS:["Absent","abs"],TO:["Time off","to"],SK:["Sick","sk"]};if(di>=0)rowsAll.forEach(r=>{const cd=attOf(M,r.id)[di];if(tg[cd])out.push({r,cd})});
+ $("out2").innerHTML=di<0?`<p class="note">Select the current month to see who is out today.</p>`:out.length?out.slice(0,10).map(o=>`<div class="pp">${av(o.r.name)}<b>${esc(o.r.name)}</b><small>${esc(o.r.dept)}</small><em class="tg ${tg[o.cd][1]}">${tg[o.cd][0]}</em></div>`).join("")+(out.length>10?`<p class="note">+${out.length-10} more</p>`:""):`<p class="note">Nobody is marked out today, or today’s attendance is not marked yet.</p>`;
+ const cn=D.map(d=>[d,rowsAll.filter(r=>r.dept===d).length]),cm=Math.max(1,...cn.map(c=>c[1]));
+ $("hc").innerHTML=`<div><span class="bigs">${rowsAll.length}</span> <span class="note">total staff</span></div>`+cn.map(c=>`<div class="hb"><span>${c[0]}</span><div><i style="width:${c[1]/cm*100}%"></i></div><b>${c[1]}</b></div>`).join("")}
+function renderPay(){const x=X(M),rowsAll=x.R,all=rowsAll.map(r=>({r,c:calc(r)})),sum=f=>all.reduce((a,y)=>a+f(y.c),0),tot=sum(c=>c.net),cu=x.S.cur;statusBar($("stp"));
+ $("pt").textContent=`Staff payroll — ${MN[M]} ${YR}`;
+ const q=$("gs").value.toLowerCase(),d=$("dept").value,a=$("abs").value,rows=rowsAll.filter(r=>(!q||r.name.toLowerCase().includes(q)||r.id.toLowerCase().includes(q))&&(!d||r.dept===d)&&(!a||calc(r).ab>0));
+ $("cnt").textContent=`Showing ${rows.length} of ${rowsAll.length}`;
+ $("tb").innerHTML=rows.map((r,ix)=>{const c=calc(r);return`<tr><td>${ix+1}</td><td>${esc(r.id)}</td><td>${av(r.name)}${esc(r.name)}</td><td>${esc(r.contractor||CN)}</td><td>${esc(r.dept)}</td><td>${fd(r.join)}</td><td>${c.dim}</td><td>${c.pr}${c.ab?` <span class="badge">${c.ab} abs</span>`:""}</td><td>${n(c.bp)}</td><td>${n(c.bn)}</td><td>${n(c.ot)}</td><td>${n(c.ph)}</td><td>${n(c.tr)}</td><td>${n(c.fe)}</td><td>${n(c.le)}${c.le?`<br><span class="note">${c.lb}/14 days balance</span>`:""}</td><td><b>${n(c.net)}</b></td><td>${ADMIN()?`<button data-e="${esc(r.id)}">Edit</button>`:""}</td></tr>`}).join("")}
+function renderAtt(){const x=X(M),q=$("gs").value.toLowerCase(),rows=x.R.filter(r=>!q||r.name.toLowerCase().includes(q)||r.id.toLowerCase().includes(q)),dim=DIM(M);statusBar($("sta"));$("bd").max=dim;if(!$("bd").value&&M===CURM&&TD)$("bd").value=TD;
+ $("at").textContent=`Attendance sheet — ${MN[M]} ${YR}${M===CURM?" (current month)":""}`;
+ $("ah").innerHTML=(ADMIN()?"As Admin you can edit any day.":ROLE()==="ac"?"As attendance staff you can only update today’s column"+(closed(M)?", and this month is locked.":M===CURM?" (highlighted).":"; this is not the current month."):"You have view-only access.")+" Click an outlined cell to cycle blank → P → ABS → TO → SK. <b>P</b> Present · <b>ABS</b> Absent (unpaid) · <b>TO</b> Time off (paid, counts as leave) · <b>SK</b> Sick (paid).";
+ $("ath").innerHTML=`<tr><th>ID</th><th>Name</th>${Array.from({length:dim},(_,i)=>`<th class="${M===CURM&&i+1===TD?"td":""}">${i+1}<br>${"SMTWTFS"[new Date(YR,M,i+1).getDay()]}</th>`).join("")}<th>P</th><th>ABS</th><th>TO</th><th>SK</th><th>Paid</th></tr>`;
+ $("atb").innerHTML=rows.map(r=>{const a=attOf(M,r.id),k=c=>a.filter(y=>y===c).length;return`<tr><td>${esc(r.id)}</td><td>${esc(r.name)}</td>${a.map((c,i)=>`<td class="ac c${c}${canCell(M,i)?" ed":""}" data-s="${esc(r.id)}" data-d="${i}">${c||"·"}</td>`).join("")}<td>${k("P")}</td><td>${k("ABS")}</td><td>${k("TO")}</td><td>${k("SK")}</td><td><b>${k("P")+k("TO")+k("SK")}</b></td></tr>`}).join("");
+ const t=c=>x.R.reduce((s,r)=>s+attOf(M,r.id).filter(y=>y===c).length,0);$("asum").textContent=`All staff, ${MN[M]}: P ${t("P")} · ABS ${t("ABS")} · TO ${t("TO")} · SK ${t("SK")}. Blank days are unpaid until marked.`}
+function renderAll(){const logged=!!ME;$("lg").hidden=logged;$("app").hidden=!logged;if(!logged)return;const ready=DB&&LD.r&&LD.a;$("ms").hidden=!!ready;["o","p","a"].forEach(k=>$("v"+k).hidden=!ready||V!==k);document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===V));
+ $("mt").textContent=DB?"Loading payroll data…":"Could not connect to the data store.";$("rl").innerHTML=av(ME.name)+` ${esc(ME.name)} · ${RN[ME.role]}`;$("add").hidden=!ADMIN();$("us").hidden=!ADMIN();$("set").hidden=!ADMIN();
+ if(!ready)return;renderBell();V==="o"?renderOv():V==="p"?renderPay():renderAtt()}
+let rq=0;const sched=()=>{if(!rq){rq=1;requestAnimationFrame(()=>{rq=0;renderAll()})}};
+$("atb").onclick=async e=>{const c=e.target.closest("[data-s]");if(!c)return;const id=c.dataset.s,d=+c.dataset.d;if(!canCell(M,d))return toast(closed(M)?"This month is locked. Only an Admin can change it.":ROLE()==="ac"?"You can only update today’s attendance.":"You do not have permission to edit attendance.");
+ const cur=DEC[strOf(M,id)[d]]||"",i=CODES.indexOf(cur),nx=i===3?"":CODES[i+1],a=strOf(M,id).split("");a[d]=ENC[nx];const ns=a.join(""),k=KEY(M);AT[k]=AT[k]||{};AT[k][id]=ns;renderAll();const{error}=await sb.from("attendance").upsert({month:k,staff_id:id,codes:ns},{onConflict:"month,staff_id"});if(error){fail(error);loadAll()}};
+$("ba").onclick=async()=>{const d=+$("bd").value;if(d<1||d>DIM(M))return;if(!canCell(M,d-1))return toast(ROLE()==="ac"?"You can only mark today’s attendance.":"You do not have permission to edit attendance.");
+ const k=KEY(M),u={};X(M).R.forEach(r=>{const a=strOf(M,r.id).split("");if(a[d-1]==="-"){a[d-1]="P";u[r.id]=a.join("")}});if(!Object.keys(u).length)return toast("No blank cells for that day.");AT[k]={...(AT[k]||{}),...u};renderAll();
+ const{error}=await sb.from("attendance").upsert(Object.entries(u).map(([id,codes])=>({month:k,staff_id:id,codes})),{onConflict:"month,staff_id"});if(error){fail(error);loadAll()}};
+$("mo").innerHTML=MN.map((m,i)=>`<option value="${i}">${m} ${YR}</option>`).join("");$("mo").value=M;
+$("mo").onchange=()=>{M=+$("mo").value;arm=null;renderAll()};document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{V=b.dataset.v;arm=null;renderAll()});$("bell").onclick=()=>{$("bp").hidden=!$("bp").hidden};
+["gs","dept","abs"].forEach(i=>$(i).oninput=renderAll);
+const F=[["id","Staff ID","text"],["name","Full name","text"],["contractor","Contractor","text"],["dept","Designations","dept"],["join","Joining date","date"],["phD","Public holiday days this month (optional)","number"],["tr","Transport allowance (optional)","number"]];
+let cur=null,delArm=false;
+function openF(id){cur=id;delArm=false;const r=id?R.find(x=>x.id===id):{id:"S"+String(R.length+1).padStart(3,"0"),name:"",contractor:CN,dept:D[0],join:"",tr:0},v={...r,phD:((AT[KEY(M)]||{})["ph_"+r.id])||0};
+ $("dt").textContent=id?"Edit staff":"Add staff";$("del").style.display=id?"":"none";$("del").textContent="Delete";$("err").textContent="";
+ $("fields").innerHTML=F.map(([k,l,t])=>`<label>${l}${t==="dept"?`<select id="f_${k}">${D.map(d=>`<option${d===v[k]?" selected":""}>${d}</option>`).join("")}</select>`:`<input id="f_${k}" type="${t}" ${t==="number"?'min="0"':""} value="${esc(v[k]||"")}">`}</label>`).join("");$("dlg").showModal()}
+$("sv").onclick=async()=>{const v=k=>$("f_"+k).value,id=v("id").trim(),name=v("name").trim();if(!id||!name)return $("err").textContent="ID and name are required.";if(!/^[A-Za-z0-9_-]+$/.test(id))return $("err").textContent="ID may use letters, numbers, - and _ only.";if(cur&&id!==cur)return $("err").textContent="A Staff ID cannot be changed after it is created.";if(!cur&&R.some(x=>x.id===id))return $("err").textContent="That ID already exists.";
+ let r=await sb.from("staff").upsert({id,name,contractor:v("contractor").trim()||CN,dept:v("dept"),join_date:v("join")||null,transport:+v("tr")||0});if(r.error)return $("err").textContent="Not saved: "+r.error.message;
+ const ph=+v("phD")||0;if(ph||(AT[KEY(M)]||{})["ph_"+id]){r=await sb.from("attendance").upsert({month:KEY(M),staff_id:id,codes:strOf(M,id),ph_days:ph},{onConflict:"month,staff_id"});if(r.error)return $("err").textContent="Not saved: "+r.error.message}
+ $("dlg").close();await loadAll()};
+$("del").onclick=async()=>{if(!delArm){delArm=true;$("del").textContent="Click again to confirm";return}const{error}=await sb.from("staff").delete().eq("id",cur);if(error)return fail(error);$("dlg").close();await loadAll()};
+$("cx").onclick=()=>$("dlg").close();$("add").onclick=()=>openF(null);$("tb").onclick=e=>{const b=e.target.closest("[data-e]");if(b)openF(b.dataset.e)};
+function openS(){$("sf").innerHTML=`<label>Currency symbol<input id="s_cur" value="${esc(S.cur)}"></label><label>Feeding allowance / month<input id="s_feed" type="number" value="${S.feed}"></label><label>Public holiday rate / day<input id="s_phRate" type="number" value="${S.phRate}"></label><label>Transport mode<select id="s_trM"><option value="day"${S.trM==="day"?" selected":""}>Per day present</option><option value="fixed"${S.trM==="fixed"?" selected":""}>Fixed monthly</option></select></label><label>Notify at absent days ≥<input id="s_thr" type="number" min="1" value="${S.thr}"></label>${D.map((d,i)=>`<label>${d} base<input id="s_c${i}b" type="number" value="${S.cats[d].base}"></label><label>${d} other benefit<input id="s_c${i}n" type="number" value="${S.cats[d].ben}"></label><label>${d} fixed overtime<input id="s_c${i}o" type="number" value="${S.cats[d].ot}"></label>`).join("")}`;$("sd").showModal()}
+$("set").onclick=openS;$("sx").onclick=()=>$("sd").close();
+$("ss").onclick=async()=>{const N={cur:$("s_cur").value,feed:+$("s_feed").value||0,phRate:+$("s_phRate").value||0,trM:$("s_trM").value,thr:Math.max(1,+$("s_thr").value||1),cats:Object.fromEntries(D.map((d,i)=>[d,{base:+$("s_c"+i+"b").value||0,ben:+$("s_c"+i+"n").value||0,ot:+$("s_c"+i+"o").value||0}]))};const{error}=await sb.from("settings").upsert({id:1,data:N});if(error)return fail(error);$("sd").close();await loadAll()};
+async function allRows(t){let o=[],f=0;for(;;){const{data,error}=await sb.from(t).select("*").range(f,f+999);if(error)throw error;o=o.concat(data);if(data.length<1000)return o;f+=1000}}
+async function loadAll(){try{const[st,at,mo,pr,se]=await Promise.all([allRows("staff"),allRows("attendance"),allRows("months"),allRows("profiles"),allRows("settings")]);
+ if(se[0])S={...defS,...se[0].data};R=st.sort((a,b)=>a.id<b.id?-1:1).map(r=>({id:r.id,name:r.name,contractor:r.contractor,dept:r.dept,join:r.join_date||"",tr:Number(r.transport)||0}));
+ AT={};at.forEach(r=>{(AT[r.month]=AT[r.month]||{})[r.staff_id]=r.codes;if(Number(r.ph_days))AT[r.month]["ph_"+r.staff_id]=Number(r.ph_days)});
+ MO={};mo.forEach(r=>{MO[r.month]={byName:r.approved_by_name,at:r.approved_at,snap:r.snapshot}});USERS=Object.fromEntries(pr.map(p=>[p.id,p]));LD.r=LD.a=1;if($("ud").open)renderUsers();renderAll()}catch(e){$("mt").textContent="Could not load data: "+((e&&e.message)||"check your Supabase settings");$("ms").hidden=false}}
+let dbt=0;const deb=()=>{clearTimeout(dbt);dbt=setTimeout(loadAll,700)};
+function renderUsers(){const L=Object.values(USERS);$("ul").innerHTML=L.length?L.map(p=>`<div class="ur"><b>${esc(p.email||"")}</b><span><input data-pn="${p.id}" value="${esc(p.name||"")}" style="width:150px"> <select data-pr="${p.id}"${p.id===ME.key?" disabled":""}>${["ac","tl","view","admin"].map(r=>`<option value="${r}"${p.role===r?" selected":""}>${RN[r]}</option>`).join("")}</select> <button data-ps="${p.id}">Save</button></span></div>`).join(""):`<p class="note">No users yet.</p>`}
+$("us").onclick=()=>{$("um").textContent="";$("ud").showModal();renderUsers()};$("ux").onclick=()=>$("ud").close();
+$("ul").onclick=async e=>{const b=e.target.closest("[data-ps]");if(!b)return;const id=b.dataset.ps,nm=$("ul").querySelector(`[data-pn="${id}"]`).value.trim(),rl=$("ul").querySelector(`[data-pr="${id}"]`).value;const{error}=await sb.from("profiles").update({name:nm,role:rl}).eq("id",id);if(error)return fail(error);$("um").textContent="Saved.";loadAll()};
+let subbed=false;async function start(user){const{data:p,error}=await sb.from("profiles").select("*").eq("id",user.id).single();if(error||!p){await sb.auth.signOut();$("le").textContent="Your account is not set up yet. Ask your Admin.";return}
+ ME={key:p.id,name:p.name||user.email,role:p.role};$("lp").value="";renderAll();await loadAll();if(!subbed){subbed=true;sb.channel("pm").on("postgres_changes",{event:"*",schema:"public",table:"attendance"},deb).on("postgres_changes",{event:"*",schema:"public",table:"months"},deb).subscribe()}}
+$("lb").onclick=async()=>{const em=$("lu").value.trim(),pw=$("lp").value,er=$("le");er.textContent="";if(!sb)return er.textContent="The app is not connected. Check the Supabase details in the page.";if(!em||!pw)return er.textContent="Enter your email and password.";
+ const{data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)return er.textContent="Incorrect email or password.";await start(data.user)};
+$("lp").onkeydown=e=>{if(e.key==="Enter")$("lb").click()};
+$("out").onclick=async()=>{await sb.auth.signOut();ME=null;LD={r:0,a:0};$("bp").hidden=true;renderAll()};
+$("dept").innerHTML='<option value="">All designations</option>'+D.map(d=>`<option>${d}</option>`).join("");
+(async()=>{renderAll();if(!sb){$("le").textContent="The app is not connected. Check the Supabase details in the page.";return}const{data:{session}}=await sb.auth.getSession();if(session)await start(session.user)})();
+</script></body></html>
