@@ -325,27 +325,65 @@ const b64=u=>btoa(String.fromCharCode(...u)),rnd=n=>crypto.getRandomValues(new U
 async function hash(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:120000,hash:"SHA-256"},k,256)))}
 const genPw=()=>Array.from(rnd(9),b=>"abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%54]).join("");
 
-function renderUsers(){const L=Object.entries(USERS);$("ul").innerHTML=L.length?L.map(([u,d])=>`<div class="ur"><span><b>${esc(d.name)}</b> · ${esc(u)} · ${RN[d.role]||d.role}</span><span><button data-rp="${esc(u)}">New password</button> <button class="d" data-rm="${esc(u)}">${$("ul").dataset.arm===u?"Click again":"Remove"}</button></span></div>`).join(""):`<p class="note">No custom users yet.</p>`}
-$("us").onclick=()=>{$("um").textContent="";$("ud").showModal();renderUsers()};$("ux").onclick=()=>$("ud").close();$("ug").onclick=()=>$("up").value=genPw();
-$("uc").onclick=async()=>{const nm=$("un").value.trim(),u=$("uu").value.trim().toLowerCase(),pw=$("up").value;if(!nm||!/^[a-z0-9._-]{3,}$/.test(u)||pw.length<6)return $("um").textContent="Enter a name, a username (3+ letters, numbers . _ -) and a password of at least 6 characters.";if(USERS[u]||["admin","funsho.sayyid","attendant","visitor"].includes(u))return $("um").textContent="That username already exists.";
- try{const salt=b64(rnd(16));await DB.doc("users/"+u).set({name:nm,role:$("ur").value,salt,hash:await hash(pw,salt)});$("um").textContent=`Created. Give ${nm} the username “${u}” and password “${pw}”.`;$("un").value=$("uu").value=$("up").value=""}catch(er){fail(er)}};
+const BUILTIN_USERS={
+  admin:{name:"Admin",label:"admin",role:"admin",pw:"admin123"},
+  "funsho.sayyid":{name:"Funsho Sayyid",label:"funsho.sayyid",role:"tl",pw:"123456"},
+  attendant:{name:"Attendant",label:"Attendant",role:"ac",pw:"123456"},
+  visitor:{name:"Visitor",label:"visitor",role:"view",pw:"123456"}
+};
+
+function renderUsers(){
+  const builtins=Object.entries(BUILTIN_USERS).map(([u,d])=>{
+    const ov=USERS[u];
+    const name=ov?ov.name:d.name, role=ov?ov.role:d.role, label=d.label||u;
+    const isAdmin=u==="admin";
+    return `<div class="ur"><span><b>${esc(name)}</b> · ${esc(label)} · ${RN[role]||role} <span class="chp" style="margin-left:4px">System</span></span><span><button data-rp="${esc(u)}">New password</button>${isAdmin?"":` <button class="d" data-rm="${esc(u)}">${$("ul").dataset.arm===u?"Click again":"Remove"}</button>`}</span></div>`;
+  });
+  const customs=Object.entries(USERS)
+    .filter(([u,d])=>!BUILTIN_USERS[u]&&!d.disabled)
+    .map(([u,d])=>`<div class="ur"><span><b>${esc(d.name)}</b> · ${esc(u)} · ${RN[d.role]||d.role}</span><span><button data-rp="${esc(u)}">New password</button> <button class="d" data-rm="${esc(u)}">${$("ul").dataset.arm===u?"Click again":"Remove"}</button></span></div>`);
+  const activeBuiltins=builtins.filter((_,idx)=>{
+    const key=Object.keys(BUILTIN_USERS)[idx];
+    return !(USERS[key]&&USERS[key].disabled);
+  });
+  const allRows=[...activeBuiltins,...customs];
+  $("ul").innerHTML=allRows.length?allRows.join(""):`<p class="note">No users found.</p>`;
+}
+
+$("us").onclick=()=>{$("um").textContent="";$("ul").dataset.arm="";$("ud").showModal();renderUsers()};$("ux").onclick=()=>$("ud").close();$("ug").onclick=()=>$("up").value=genPw();
+$("uc").onclick=async()=>{const nm=$("un").value.trim(),u=$("uu").value.trim().toLowerCase(),pw=$("up").value;if(!nm||!/^[a-z0-9._-]{3,}$/.test(u)||pw.length<6)return $("um").textContent="Enter a name, a username (3+ letters, numbers . _ -) and a password of at least 6 characters.";
+ const existing=USERS[u];
+ if((existing&&!existing.disabled)||(BUILTIN_USERS[u]&&!(existing&&existing.disabled)))return $("um").textContent="That username already exists.";
+ try{const salt=b64(rnd(16));await DB.doc("users/"+u).set({name:nm,role:$("ur").value,salt,hash:await hash(pw,salt),disabled:false});$("um").textContent=`Created. Give ${nm} the username “${u}” and password “${pw}”.`;$("un").value=$("uu").value=$("up").value="";renderUsers()}catch(er){fail(er)}};
 
 $("ul").onclick=async e=>{const rp=e.target.closest("[data-rp]"),rm=e.target.closest("[data-rm]");
- if(rp){const u=rp.dataset.rp,pw=genPw(),salt=b64(rnd(16));try{await DB.doc("users/"+u).update({salt,hash:await hash(pw,salt)});$("um").textContent=`New password for “${u}”: “${pw}”.`}catch(er){fail(er)}}
- if(rm){const u=rm.dataset.rm;if($("ul").dataset.arm!==u){$("ul").dataset.arm=u;return renderUsers()}$("ul").dataset.arm="";try{await DB.doc("users/"+u).delete()}catch(er){fail(er)}}};
-
-const BUILTIN_USERS={
-  admin:{name:"Admin",role:"admin",pw:"admin123"},
-  "funsho.sayyid":{name:"Funsho Sayyid",role:"tl",pw:"123456"},
-  attendant:{name:"Attendant",role:"ac",pw:"123456"},
-  visitor:{name:"Visitor",role:"view",pw:"123456"}
-};
+ if(rp){const u=rp.dataset.rp,pw=genPw(),salt=b64(rnd(16));
+  try{
+    if(USERS[u]){await DB.doc("users/"+u).update({salt,hash:await hash(pw,salt),disabled:false})}
+    else if(BUILTIN_USERS[u]){await DB.doc("users/"+u).set({name:BUILTIN_USERS[u].name,role:BUILTIN_USERS[u].role,salt,hash:await hash(pw,salt),disabled:false})}
+    $("um").textContent=`New password for “${BUILTIN_USERS[u]?BUILTIN_USERS[u].label:u}”: “${pw}”.`;
+    renderUsers();
+  }catch(er){fail(er)}}
+ if(rm){const u=rm.dataset.rm;if(u==="admin")return toast("Primary admin cannot be removed.");if($("ul").dataset.arm!==u){$("ul").dataset.arm=u;return renderUsers()}$("ul").dataset.arm="";
+  try{
+    if(BUILTIN_USERS[u]){await DB.doc("users/"+u).set({name:BUILTIN_USERS[u].name,role:BUILTIN_USERS[u].role,disabled:true})}
+    else{await DB.doc("users/"+u).delete()}
+    renderUsers();
+  }catch(er){fail(er)}}};
 
 function enter(u){ME=u;try{sessionStorage.setItem("pm-user",JSON.stringify(u))}catch(e){}$("lp").value="";$("le").textContent="";route()}
 $("lb").onclick=async()=>{const rawU=$("lu").value.trim(),u=rawU.toLowerCase(),pw=$("lp").value,er=$("le");er.textContent="";if(!u||!pw)return er.textContent="Enter your username and password.";
- const matchKey=BUILTIN_USERS[rawU]?rawU:(BUILTIN_USERS[u]?u:null);
- if(matchKey&&BUILTIN_USERS[matchKey].pw===pw)return enter({key:matchKey,name:BUILTIN_USERS[matchKey].name,role:BUILTIN_USERS[matchKey].role});
- try{const s=await DB.doc("users/"+u).get(),d=s.exists&&s.data();if(!d||await hash(pw,d.salt)!==d.hash)return er.textContent="Incorrect username or password.";enter({key:u,name:d.name,role:d.role})}catch(x){er.textContent="Sign-in failed. Try again."}};
+ try{
+  const s=await DB.doc("users/"+u).get(),d=s.exists&&s.data();
+  if(d){
+    if(d.disabled)return er.textContent="This user account has been removed.";
+    if(d.hash&&await hash(pw,d.salt)===d.hash)return enter({key:u,name:d.name,role:d.role});
+    return er.textContent="Incorrect username or password.";
+  }
+  const matchKey=BUILTIN_USERS[rawU]?rawU:(BUILTIN_USERS[u]?u:null);
+  if(matchKey&&BUILTIN_USERS[matchKey].pw===pw)return enter({key:matchKey,name:BUILTIN_USERS[matchKey].name,role:BUILTIN_USERS[matchKey].role});
+  return er.textContent="Incorrect username or password.";
+ }catch(x){er.textContent="Sign-in failed. Try again."}};
 $("lp").onkeydown=e=>{if(e.key==="Enter")$("lb").click()};
 $("out").onclick=()=>{ME=null;try{sessionStorage.removeItem("pm-user")}catch(e){}$("bp").hidden=true;renderAll()};
 
