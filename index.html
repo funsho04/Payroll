@@ -76,7 +76,7 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <div id="lg"><div class="card lgc"><div class="brand"><svg><use href="#logo"/></svg><div><b>Ambike Financials Inc.</b><small>Payroll &amp; Attendance</small></div></div><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:6px 0 0">Sign in</h2><button class="tm" aria-label="Switch between light and dark mode" title="Light / dark mode"></button></div>
 <label>Username<input id="lu" autocomplete="username" autocapitalize="none" placeholder="Enter username"></label><label>Password<input id="lp" type="password" autocomplete="current-password" placeholder="Enter password"></label><p id="le" class="note" style="color:var(--rd);margin:0"></p>
 <button class="p" id="lb">Sign in</button>
-<p class="note" style="margin:0">Enter your username and password above to sign in.</p></div></div>
+<p class="note" style="margin:0">Configured accounts: <b>admin</b> / <b>admin123</b> · <b>funsho.sayyid</b> / <b>123456</b> (Team Lead) · <b>Attendant</b> / <b>123456</b> · <b>visitor</b> / <b>123456</b>.</p></div></div>
 
 <!-- MAIN APPLICATION -->
 <div id="app" hidden><div class="shell">
@@ -347,7 +347,6 @@ $("lb").onclick=async()=>{const rawU=$("lu").value.trim(),u=rawU.toLowerCase(),p
  if(matchKey&&BUILTIN_USERS[matchKey].pw===pw)return enter({key:matchKey,name:BUILTIN_USERS[matchKey].name,role:BUILTIN_USERS[matchKey].role});
  try{const s=await DB.doc("users/"+u).get(),d=s.exists&&s.data();if(!d||await hash(pw,d.salt)!==d.hash)return er.textContent="Incorrect username or password.";enter({key:u,name:d.name,role:d.role})}catch(x){er.textContent="Sign-in failed. Try again."}};
 $("lp").onkeydown=e=>{if(e.key==="Enter")$("lb").click()};
-
 $("out").onclick=()=>{ME=null;try{sessionStorage.removeItem("pm-user")}catch(e){}$("bp").hidden=true;renderAll()};
 
 const DO='<option value="">All designations</option>'+D.map(d=>`<option>${d}</option>`).join("");$("dept").innerHTML=DO;$("edept").innerHTML=DO;
