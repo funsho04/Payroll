@@ -76,14 +76,14 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 
 <!-- FIRST PAGE: SIGN IN -->
 <div id="lg"><div class="card lgc"><div class="brand"><svg><use href="#logo"/></svg><div><b>Ambike Financials Inc.</b><small>Payroll &amp; Attendance</small></div></div><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:6px 0 0">Sign in</h2><button class="tm" aria-label="Switch between light and dark mode" title="Light / dark mode"></button></div>
-<label>Username<input id="lu" autocomplete="username" autocapitalize="none" placeholder="e.g. admin, teamlead, attendance"></label><label>Password<input id="lp" type="password" autocomplete="current-password" placeholder="Enter password"></label><p id="le" class="note" style="color:var(--rd);margin:0"></p>
+<label>Username<input id="lu" autocomplete="username" autocapitalize="none" placeholder="Enter username"></label><label>Password<input id="lp" type="password" autocomplete="current-password" placeholder="Enter password"></label><p id="le" class="note" style="color:var(--rd);margin:0"></p>
 <button class="p" id="lb">Sign in</button>
 <div class="qroles">
   <button id="la" style="grid-column:1/-1;font-weight:600;border-color:var(--ac);color:var(--ac)">Sign in as Admin (Full Rights)</button>
-  <button data-qr="tl">Sign in as Team Lead</button>
-  <button data-qr="ac">Sign in as Attendance Staff</button>
+  <button data-qr="tl">Sign in as Team Lead (funsho.sayyid)</button>
+  <button data-qr="ac">Sign in as Attendant</button>
 </div>
-<p class="note" style="margin:0">Default logins: <b>admin</b> / <b>admin123</b> · <b>teamlead</b> / <b>lead123</b> · <b>attendance</b> / <b>att123</b>. Admin can manage additional accounts in Users.</p></div></div>
+<p class="note" style="margin:0">Configured accounts: <b>admin</b> / <b>admin123</b> · <b>funsho.sayyid</b> / <b>123456</b> (Team Lead) · <b>Attendant</b> / <b>123456</b> · <b>visitor</b> / <b>123456</b>.</p></div></div>
 
 <!-- MAIN APPLICATION -->
 <div id="app" hidden><div class="shell">
@@ -334,7 +334,7 @@ const genPw=()=>Array.from(rnd(9),b=>"abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTU
 
 function renderUsers(){const L=Object.entries(USERS);$("ul").innerHTML=L.length?L.map(([u,d])=>`<div class="ur"><span><b>${esc(d.name)}</b> · ${esc(u)} · ${RN[d.role]||d.role}</span><span><button data-rp="${esc(u)}">New password</button> <button class="d" data-rm="${esc(u)}">${$("ul").dataset.arm===u?"Click again":"Remove"}</button></span></div>`).join(""):`<p class="note">No custom users yet.</p>`}
 $("us").onclick=()=>{$("um").textContent="";$("ud").showModal();renderUsers()};$("ux").onclick=()=>$("ud").close();$("ug").onclick=()=>$("up").value=genPw();
-$("uc").onclick=async()=>{const nm=$("un").value.trim(),u=$("uu").value.trim().toLowerCase(),pw=$("up").value;if(!nm||!/^[a-z0-9._-]{3,}$/.test(u)||pw.length<6)return $("um").textContent="Enter a name, a username (3+ letters, numbers . _ -) and a password of at least 6 characters.";if(USERS[u]||["admin","teamlead","attendance"].includes(u))return $("um").textContent="That username already exists.";
+$("uc").onclick=async()=>{const nm=$("un").value.trim(),u=$("uu").value.trim().toLowerCase(),pw=$("up").value;if(!nm||!/^[a-z0-9._-]{3,}$/.test(u)||pw.length<6)return $("um").textContent="Enter a name, a username (3+ letters, numbers . _ -) and a password of at least 6 characters.";if(USERS[u]||["admin","funsho.sayyid","attendant","visitor"].includes(u))return $("um").textContent="That username already exists.";
  try{const salt=b64(rnd(16));await DB.doc("users/"+u).set({name:nm,role:$("ur").value,salt,hash:await hash(pw,salt)});$("um").textContent=`Created. Give ${nm} the username “${u}” and password “${pw}”.`;$("un").value=$("uu").value=$("up").value=""}catch(er){fail(er)}};
 
 $("ul").onclick=async e=>{const rp=e.target.closest("[data-rp]"),rm=e.target.closest("[data-rm]");
@@ -343,17 +343,19 @@ $("ul").onclick=async e=>{const rp=e.target.closest("[data-rp]"),rm=e.target.clo
 
 const BUILTIN_USERS={
   admin:{name:"Admin",role:"admin",pw:"admin123"},
-  teamlead:{name:"Team Lead",role:"tl",pw:"lead123"},
-  attendance:{name:"Attendance Officer",role:"ac",pw:"att123"}
+  "funsho.sayyid":{name:"Funsho Sayyid",role:"tl",pw:"123456"},
+  attendant:{name:"Attendant",role:"ac",pw:"123456"},
+  visitor:{name:"Visitor",role:"view",pw:"123456"}
 };
 
 function enter(u){ME=u;try{sessionStorage.setItem("pm-user",JSON.stringify(u))}catch(e){}$("lp").value="";$("le").textContent="";route()}
-$("lb").onclick=async()=>{const u=$("lu").value.trim().toLowerCase(),pw=$("lp").value,er=$("le");er.textContent="";if(!u||!pw)return er.textContent="Enter your username and password.";
- if(BUILTIN_USERS[u]&&BUILTIN_USERS[u].pw===pw)return enter({key:u,name:BUILTIN_USERS[u].name,role:BUILTIN_USERS[u].role});
+$("lb").onclick=async()=>{const rawU=$("lu").value.trim(),u=rawU.toLowerCase(),pw=$("lp").value,er=$("le");er.textContent="";if(!u||!pw)return er.textContent="Enter your username and password.";
+ const matchKey=BUILTIN_USERS[rawU]?rawU:(BUILTIN_USERS[u]?u:null);
+ if(matchKey&&BUILTIN_USERS[matchKey].pw===pw)return enter({key:matchKey,name:BUILTIN_USERS[matchKey].name,role:BUILTIN_USERS[matchKey].role});
  try{const s=await DB.doc("users/"+u).get(),d=s.exists&&s.data();if(!d||await hash(pw,d.salt)!==d.hash)return er.textContent="Incorrect username or password.";enter({key:u,name:d.name,role:d.role})}catch(x){er.textContent="Sign-in failed. Try again."}};
 $("lp").onkeydown=e=>{if(e.key==="Enter")$("lb").click()};
 $("la").onclick=()=>enter({key:"admin",name:"Admin",role:"admin"});
-document.querySelectorAll("[data-qr]").forEach(b=>b.onclick=()=>{const r=b.dataset.qr;enter(r==="tl"?{key:"teamlead",name:"Team Lead",role:"tl"}:{key:"attendance",name:"Attendance Officer",role:"ac"})});
+document.querySelectorAll("[data-qr]").forEach(b=>b.onclick=()=>{const r=b.dataset.qr;enter(r==="tl"?{key:"funsho.sayyid",name:"Funsho Sayyid",role:"tl"}:{key:"attendant",name:"Attendant",role:"ac"})});
 $("out").onclick=()=>{ME=null;try{sessionStorage.removeItem("pm-user")}catch(e){}$("bp").hidden=true;renderAll()};
 
 const DO='<option value="">All designations</option>'+D.map(d=>`<option>${d}</option>`).join("");$("dept").innerHTML=DO;$("edept").innerHTML=DO;
