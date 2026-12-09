@@ -67,8 +67,6 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 .pv .sb,.pv .top,.pv .acts,.pv .flt,.pv .pgr,.pv .ban .acts,.pv .kps,.pv #bp{display:none!important}.pv .shell{display:block}
 #lg{min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(160deg,var(--br),#1d8a76)}
 .lgc{width:min(420px,100%);display:grid;gap:12px;padding:26px}.lgc .brand svg{width:48px;height:48px}.lgc .brand b{font-size:16px}
-.qroles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:6px;border-top:1px solid var(--bd)}
-.qroles button{font-size:12px;padding:8px 10px;text-align:center}
 @media(max-width:900px){.shell{grid-template-columns:1fr}.sb{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.adm{margin:0;display:flex;flex-wrap:wrap;border:0;padding:0}.sb nav{display:flex;flex-wrap:wrap}.r2,.r3{grid-template-columns:1fr}.sb nav button,.adm button{width:auto}}
 @media print{.sb,.top,.acts,.pgr,.flt,.kps,.ban,#bp,#ts,#pvb,dialog,#ah,.hint{display:none!important}.shell{display:block}.pvh{display:block}.wrap{overflow:visible}table{min-width:0!important;font-size:7px}th,td{padding:2px 3px!important}body{background:#fff;color:#000}main{padding:6px}.card{box-shadow:none;border:0}@page{size:A3 landscape;margin:8mm}:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#bbb;--ac2:#eee;--hd:#eee;color-scheme:light}table.att th,table.att td{text-align:center!important;vertical-align:middle}table.att th:nth-child(-n+2),table.att td:nth-child(-n+2){text-align:left!important}.dn{font-size:8px}.wd{font-size:6px;color:#000}}
 </style></head><body>
@@ -78,12 +76,7 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <div id="lg"><div class="card lgc"><div class="brand"><svg><use href="#logo"/></svg><div><b>Ambike Financials Inc.</b><small>Payroll &amp; Attendance</small></div></div><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:6px 0 0">Sign in</h2><button class="tm" aria-label="Switch between light and dark mode" title="Light / dark mode"></button></div>
 <label>Username<input id="lu" autocomplete="username" autocapitalize="none" placeholder="Enter username"></label><label>Password<input id="lp" type="password" autocomplete="current-password" placeholder="Enter password"></label><p id="le" class="note" style="color:var(--rd);margin:0"></p>
 <button class="p" id="lb">Sign in</button>
-<div class="qroles">
-  <button id="la" style="grid-column:1/-1;font-weight:600;border-color:var(--ac);color:var(--ac)">Sign in as Admin (Full Rights)</button>
-  <button data-qr="tl">Sign in as Team Lead (funsho.sayyid)</button>
-  <button data-qr="ac">Sign in as Attendant</button>
-</div>
-<p class="note" style="margin:0">Configured accounts: <b>admin</b> / <b>admin123</b> · <b>funsho.sayyid</b> / <b>123456</b> (Team Lead) · <b>Attendant</b> / <b>123456</b> · <b>visitor</b> / <b>123456</b>.</p></div></div>
+<p class="note" style="margin:0">Enter your username and password above to sign in.</p></div></div>
 
 <!-- MAIN APPLICATION -->
 <div id="app" hidden><div class="shell">
@@ -354,8 +347,7 @@ $("lb").onclick=async()=>{const rawU=$("lu").value.trim(),u=rawU.toLowerCase(),p
  if(matchKey&&BUILTIN_USERS[matchKey].pw===pw)return enter({key:matchKey,name:BUILTIN_USERS[matchKey].name,role:BUILTIN_USERS[matchKey].role});
  try{const s=await DB.doc("users/"+u).get(),d=s.exists&&s.data();if(!d||await hash(pw,d.salt)!==d.hash)return er.textContent="Incorrect username or password.";enter({key:u,name:d.name,role:d.role})}catch(x){er.textContent="Sign-in failed. Try again."}};
 $("lp").onkeydown=e=>{if(e.key==="Enter")$("lb").click()};
-$("la").onclick=()=>enter({key:"admin",name:"Admin",role:"admin"});
-document.querySelectorAll("[data-qr]").forEach(b=>b.onclick=()=>{const r=b.dataset.qr;enter(r==="tl"?{key:"funsho.sayyid",name:"Funsho Sayyid",role:"tl"}:{key:"attendant",name:"Attendant",role:"ac"})});
+
 $("out").onclick=()=>{ME=null;try{sessionStorage.removeItem("pm-user")}catch(e){}$("bp").hidden=true;renderAll()};
 
 const DO='<option value="">All designations</option>'+D.map(d=>`<option>${d}</option>`).join("");$("dept").innerHTML=DO;$("edept").innerHTML=DO;
