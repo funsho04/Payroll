@@ -68,8 +68,6 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 #lg{min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(160deg,var(--br),#1d8a76)}
 .lgc{width:min(420px,100%);display:grid;gap:12px;padding:26px}.lgc .brand svg{width:48px;height:48px}.lgc .brand b{font-size:16px}
 @media(max-width:900px){.shell{grid-template-columns:1fr}.sb{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.adm{margin:0;display:flex;flex-wrap:wrap;border:0;padding:0}.sb nav{display:flex;flex-wrap:wrap}.r2,.r3{grid-template-columns:1fr}.sb nav button,.adm button{width:auto}}
-.att-box{margin-top:4px}.att-hdr{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}.att-list{display:grid;gap:8px}.att-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--hd)}.att-meta{min-width:0;flex:1}.att-name{font-weight:600;word-break:break-word}.att-sub{color:var(--mu);font-size:12px;margin-top:2px}.att-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.att-item button,.att-hdr button{padding:6px 11px;font-size:12px}
-@media print{.att-box{display:none!important}}
 @media print{.sb,.top,.acts,.pgr,.flt,.kps,.ban,#bp,#ts,#pvb,dialog,#ah,.hint{display:none!important}.shell{display:block}.pvh{display:block}.wrap{overflow:visible}table{min-width:0!important;font-size:7px}th,td{padding:2px 3px!important}body{background:#fff;color:#000}main{padding:6px}.card{box-shadow:none;border:0}@page{size:A3 landscape;margin:8mm}:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#bbb;--ac2:#eee;--hd:#eee;color-scheme:light}table.att th,table.att td{text-align:center!important;vertical-align:middle}table.att th:nth-child(-n+2),table.att td:nth-child(-n+2){text-align:left!important}.dn{font-size:8px}.wd{font-size:6px;color:#000}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#f5b83d"/><text x="20" y="29" text-anchor="middle" font-size="25" font-weight="700" font-family="system-ui,sans-serif" fill="#3b2a05">A</text></symbol></defs></svg>
@@ -103,8 +101,6 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <section class="card"><h2 id="calt"></h2><div class="cal" id="cal"></div><div class="lgd">Lower attendance<i></i>Higher attendance</div><div class="foot"><div id="tdl"></div><div id="avg"></div></div></section></div>
 <div class="r3"><section class="card"><h2 id="outt">Who is out today</h2><div id="out2"></div></section><section class="card"><h2>Headcount by Designation</h2><div id="hc"></div></section><section class="card"><h2>Payroll Run Activity</h2><div class="tl" id="act"></div></section></div>
 <div class="wrap"><section class="charts"><div class="card"><h2>Net payable by designation</h2><div id="c1"></div></div><div class="card"><h2>Salary components</h2><div id="c2"></div></div><div class="card"><h2>Net payable by month</h2><div id="c3"></div></div></section></div>
-
-<section class="card att-box" id="pdocs-box"><div class="att-hdr"><div><h2 style="margin:0">Payroll Supporting Documents</h2><span class="note" id="pdocs-sub"></span></div><div class="acts" id="pdocs-act"></div></div><div class="att-list" id="pdocs-list"></div></section>
 </main>
 
 <!-- PAYROLL PAGE -->
@@ -116,8 +112,6 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <div class="kps" id="pk"></div>
 <section class="card"><div class="wrap"><table><thead><tr><th>S/N</th><th>Staff ID</th><th>Full Name</th><th>Contractor</th><th>Designations</th><th>Joining Date</th><th class="n">Days in a Month</th><th class="n">No of Days Present</th><th class="n">Base Fees</th><th class="n">Other Benefits</th><th class="n">Overtime Allowance</th><th class="n">Public Holidays</th><th class="n">Transport Allowance</th><th class="n">Feeding Allowance</th><th class="n">Leave Encashment</th><th class="n">Gross Payable</th><th class="n" id="thsc">Service Charge</th><th class="n">Net Payable</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div id="pg1"></div></section>
 <section class="card note">Calculation: days present = P + TO + SK (ABS and unmarked days are unpaid). Base Fees, Other Benefits, Overtime and Feeding = full monthly amount × days present ÷ days in the month. Leave Encashment is paid in the month a staff member completes a year of service: 50% of the full monthly base × (14 − Time Off days taken in the cycle) ÷ 14 (only TO days count, from January 2026). Gross Payable = sum of the money columns. Service Charge = a percentage of Gross Payable (set in Settings, 5% by default) and is added to Gross Payable to give Net Payable. Team lead or Admin can approve and lock a month; once locked, only an Admin can reopen or edit it.</section>
-
-<section class="card att-box" id="edocs-box"><div class="att-hdr"><div><h2 style="margin:0">Employee Documents &amp; Records</h2><span class="note" id="edocs-sub"></span></div><div class="acts" id="edocs-act"></div></div><div class="att-list" id="edocs-list"></div></section>
 </main>
 
 <!-- EMPLOYEES PAGE (Add Staff button located here) -->
@@ -126,8 +120,6 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <div class="acts"><button data-x="xlsx"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Excel</button><button data-x="pdf"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>PDF</button><button data-x="print"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print view</button><button class="p" id="add" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add staff</button><span class="sp"></span><select id="edept"></select><select id="est"><option value="">Status: All</option><option value="Active">Status: Active</option><option value="On Leave">Status: On Leave</option></select></div>
 <section class="card"><div class="sts" id="est2"></div></section>
 <section class="card"><div class="wrap"><table><thead><tr><th>Employee ID</th><th>Full Names</th><th>Phone No</th><th>Email Address</th><th>Designations</th><th>Joining Date</th><th>Home Address</th><th>Mailing Address</th><th>Date of Birth</th><th>Gender</th><th>Marriage Status</th><th>Bank Name</th><th>Account Number</th><th>Status</th><th>Actions</th></tr></thead><tbody id="etb"></tbody></table></div><div id="pg2"></div></section>
-
-<section class="card att-box" id="adocs-box"><div class="att-hdr"><div><h2 style="margin:0">Attendance Supporting Documents</h2><span class="note" id="adocs-sub"></span></div><div class="acts" id="adocs-act"></div></div><div class="att-list" id="adocs-list"></div></section>
 </main>
 
 <!-- ATTENDANCE PAGE -->
@@ -150,281 +142,381 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
-
-<dialog id="ad"><h2 id="adt">Attach document</h2><p class="note" id="ad-context"></p>
-<div class="g" style="margin-top:8px">
-<label>Document title / label<input id="ad-title" placeholder="e.g. Bank schedule sign-off, Leave note"></label>
-<label>Scope / Reference<select id="ad-scope"></select></label>
-<label style="grid-column:1/-1">Select file (PDF, image, spreadsheet, CSV, text, or Word/document — up to 3 MB)<input id="ad-file" type="file"></label>
-</div>
-<p class="note" id="ad-info" style="margin-top:8px"></p>
-<p class="note" id="ad-err" style="color:var(--rd);margin:4px 0 0"></p>
-<div class="row"><button type="button" id="ad-cx">Cancel</button><button class="p" type="button" id="ad-sv">Save attachment</button></div>
-</dialog>
-
 <script>
-(()=>{
-const MAX_DOC_BYTES = 3 * 1024 * 1024;
-let DOCS = [];
-let pendingDocTarget = null; // { page: "payroll"|"employees"|"attendance", empId?: string }
+const YR=2026,MN=["January","February","March","April","May","June","July","August","September","October","November","December"],D=["Junior Driver","Semi-Senior Driver","Senior Driver"],COL=["#1f6feb","#12b76a","#f79009","#d92d20","#7a5af8","#06aed4","#c11574","#667085"],CODES=["P","ABS","TO","SK"],ENC={P:"P",ABS:"B",TO:"T",SK:"K","":"-"},DEC={P:"P",B:"ABS",T:"TO",K:"SK","-":""},CN="Nelson Wealth Limited",RN={admin:"Admin",tl:"Team lead",ac:"Attendance staff",view:"View only"};
+const defS={cur:"₦",feed:75000,phRate:0,trM:"day",thr:1,svc:5,cats:{"Junior Driver":{base:115000,ben:15375,ot:35000},"Semi-Senior Driver":{base:130000,ben:17250,ot:35000},"Senior Driver":{base:150000,ben:19750,ot:50000}}};
 
-function canAttachDoc(page){
-  if(!ME) return false;
-  if(ROLE()==="view") return false;
-  if(page==="payroll") return ADMIN() || TL();
-  if(page==="employees") return ADMIN() || TL();
-  if(page==="attendance") return ADMIN() || TL() || AC();
-  return false;
-}
+/* Current system date synced to browser clock (2026) */
+const NOW=new Date(),ISNOW=NOW.getFullYear()===YR,CURM=ISNOW?NOW.getMonth():11,TD=ISNOW?NOW.getDate():9;
+let S={...defS},R=[],AT={},MO={},USERS={},M=CURM,V="o",ME=null,DB=null,LD={r:0,a:0};
 
-function canDeleteDoc(docItem){
-  if(!ME) return false;
+/* Role-based Permissions:
+   - Admin (admin): Full rights across all tabs, Users, Settings, Add/Edit/Delete staff, Approve & Reopen months, Edit any attendance day.
+   - Team Lead (tl): Can edit attendance (open months) and approve/lock attendance & payroll. Cannot access Settings, Users, or Reopen locked months.
+   - Attendance Staff (ac): Can ONLY edit attendance for the CURRENT DATE (today) when the current month is open.
+   - View Only (view): Read-only access.
+*/
+const ROLE=()=>ME?ME.role:"",ADMIN=()=>ROLE()==="admin",TL=()=>ROLE()==="tl";
+const $=id=>document.getElementById(id),KEY=m=>`${YR}-${String(m+1).padStart(2,"0")}`,DIM=m=>new Date(YR,m+1,0).getDate(),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const closed=m=>!!MO[KEY(m)],X=m=>{const s=(MO[KEY(m)]||{}).snap;return s?{S:s.S,R:s.R}:{S,R}},n=v=>X(M).S.cur+Math.round(v).toLocaleString("en-NG"),fd=s=>{const[a,b,c]=String(s||"").split("-").map(Number);return a?new Date(a,b-1,c).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}):"—"};
+const strOf=(m,id)=>{const s=(AT[KEY(m)]||{})[id]||"",d=DIM(m);return(s+"-".repeat(d)).slice(0,d)},attOf=(m,id)=>[...strOf(m,id)].map(c=>DEC[c]||"");
+
+function leave(r,m,x){if(!r.join)return{le:0};const[jy,jm,jd]=r.join.split("-").map(Number);if(jm-1!==m||jy>=YR)return{le:0};if(m===CURM&&TD&&jd>TD)return{le:0};
+ let used=0;for(let k=0;k<=m;k++){const a=attOf(k,r.id),lim=k===m?jd-1:a.length;for(let i=0;i<lim;i++)if(a[i]==="TO")used++}
+ const bal=Math.max(0,14-used),ct=x.S.cats[r.dept]||{base:0};return{le:ct.base*.5*bal/14,lb:bal,lu:used}}
+
+function calc(r,m=M){const x=X(m),dim=DIM(m),a=attOf(m,r.id),ab=a.filter(c=>c==="ABS").length,pr=a.filter(c=>c==="P"||c==="TO"||c==="SK").length,f=pr/dim,ct=x.S.cats[r.dept]||{base:0,ben:0,ot:0},
+ bp=ct.base*f,bn=ct.ben*f,ot=ct.ot*f,fe=x.S.feed*f,ph=(((AT[KEY(m)]||{})["ph_"+r.id])||0)*x.S.phRate,tr=x.S.trM==="day"?(r.tr||0)*pr:(r.tr||0),L=leave(r,m,x),le=L.le,
+ gross=bp+bn+ot+ph+tr+fe+le,svc=gross*(x.S.svc==null?5:x.S.svc)/100;
+ return{dim,ab,pr,to:a.filter(c=>c==="TO").length,sk:a.filter(c=>c==="SK").length,bp,bn,ot,fe,ph,tr,le,lb:L.lb,lu:L.lu,gross,svc,ded:(ct.base+ct.ben+ct.ot+x.S.feed)*ab/dim,net:gross+svc}}
+
+function toast(t){const e=$("ts");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
+const fail=e=>toast("Not saved: "+((e&&e.message)||"error"));
+
+function canCell(m,d){
   if(ADMIN()) return true;
-  if(docItem && docItem.uploadedByKey && ME.key && docItem.uploadedByKey === ME.key) return true;
-  if(TL() && docItem && docItem.page !== "employees") return true;
+  if(closed(m)) return false;
+  if(TL()) return true;
+  if(ROLE()==="ac") return m===CURM && (d+1)===TD;
   return false;
 }
 
-function fmtSize(bytes){
-  const b = Number(bytes||0);
-  if(!b) return "0 KB";
-  if(b < 1024) return b + " B";
-  if(b < 1024*1024) return (b/1024).toFixed(1) + " KB";
-  return (b/(1024*1024)).toFixed(2) + " MB";
-}
+function notes(){const L=[],x=X(M);x.R.forEach(r=>{const c=calc(r);if(c.ab>0&&c.ab>=x.S.thr)L.push({t:`${esc(r.name)} (${esc(r.id)}) — ${c.ab} day(s) absent in ${MN[M]}`,k:c.ab})});L.sort((a,b)=>b.k-a.k);
+ if(M===CURM&&TD&&!closed(M)){const u=x.R.filter(r=>!attOf(M,r.id)[TD-1]).length;if(u)L.unshift({t:`${u} staff have no attendance marked for ${TD} ${MN[M]}`})}
+ const le=x.R.filter(r=>calc(r).le>0).length;if(le)L.unshift({t:`${le} staff completed a year of service in ${MN[M]} (leave encashment applies)`});
+ if(ADMIN()||TL()){const p=MN.filter((_,m)=>m<CURM&&!closed(m));if(p.length)L.unshift({t:`Awaiting approval: ${p.join(", ")}`});if(TD&&DIM(CURM)-TD<=2)L.unshift({t:`Pay stubs for ${MN[CURM]} are due by ${DIM(CURM)} ${MN[CURM].slice(0,3)}. Approve the month, then use “All pay stubs” on the Payroll page.`})}return L}
 
-function readFileAsDataUrl(file){
-  return new Promise((resolve, reject)=>{
-    const fr = new FileReader();
-    fr.onload = ()=>resolve(String(fr.result||""));
-    fr.onerror = ()=>reject(new Error("Could not read file."));
-    fr.readAsDataURL(file);
+function renderBell(){const L=notes();$("bc").textContent=L.length;$("bc").hidden=!L.length;$("bp").innerHTML=`<h2>Notifications (${L.length})</h2>`+(L.length?`<ul>${L.slice(0,40).map(x=>`<li>${x.t}</li>`).join("")}</ul>${L.length>40?`<p class="note">+${L.length-40} more</p>`:""}`:`<p class="note">Nothing to report for ${MN[M]}.</p>`)}
+
+let arm=null;
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-ap]");if(!b){if(!e.target.closest("#bp,#bell"))$("bp").hidden=true;return}
+ if(b.dataset.ap==="1"){if(!(ADMIN()||TL()))return toast("Only Team lead or Admin can approve.");if(arm!=="ap"){arm="ap";return renderAll()}arm=null;try{const x=X(M);await DB.doc("months/"+KEY(M)).set({approved:true,byName:ME.name,at:new Date().toISOString(),snap:{S:x.S,R:x.R}});toast(MN[M]+" approved and locked.")}catch(er){fail(er)}renderAll()}
+ else{if(!ADMIN())return toast("Only Admin can reopen a locked month.");if(arm!=="ro"){arm="ro";return renderAll()}arm=null;try{await DB.doc("months/"+KEY(M)).delete();toast(MN[M]+" reopened.")}catch(er){fail(er)}renderAll()}});
+
+const IC={dl:'<path d="M12 3v12M7 11l5 5 5-5M4 20h16"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',chk:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',clk:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`,MS=m=>MN[m].slice(0,3),WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],SC=x=>x.S.svc==null?5:x.S.svc;
+const PG={p:{n:1,s:10},e:{n:1,s:10},a:{n:1,s:10}},resetPg=()=>["p","e","a"].forEach(k=>PG[k].n=1);
+function paged(k,rows){const P=PG[k],last=Math.max(1,Math.ceil(rows.length/P.s));P.n=Math.min(P.n,last);return rows.slice((P.n-1)*P.s,P.n*P.s)}
+function pager(k,total){const P=PG[k],last=Math.max(1,Math.ceil(total/P.s)),a=total?(P.n-1)*P.s+1:0,b=Math.min(total,P.n*P.s);let pg=[];
+ if(last<=6)pg=[...Array(last)].map((_,i)=>i+1);else{pg=[1];let s=Math.max(2,P.n-1),e=Math.min(last-1,P.n+1);if(P.n<=3){s=2;e=4}if(P.n>=last-2){s=last-3;e=last-1}if(s>2)pg.push("…");for(let i=s;i<=e;i++)pg.push(i);if(e<last-1)pg.push("…");pg.push(last)}
+ return`<div class="pgr"><span class="note">Showing ${a}–${b} of ${total} ${k==="a"?"staff":"entries"}</span><span class="pgn"><button data-pk="${k}" data-pn="${P.n-1}" ${P.n<=1?"disabled":""}>‹ Previous</button>${pg.map(p=>p==="…"?`<span>…</span>`:`<button class="${p===P.n?"cur":""}" data-pk="${k}" data-pn="${p}">${p}</button>`).join("")}<button data-pk="${k}" data-pn="${P.n+1}" ${P.n>=last?"disabled":""}>Next ›</button></span><select data-pks="${k}">${[10,25,50,100].map(s=>`<option value="${s}"${s===P.s?" selected":""}>${s} / page</option>`).join("")}${P.s>100?`<option value="${P.s}" selected>All</option>`:""}</select></div>`}
+
+function ban(el){const c=MO[KEY(M)],can=ADMIN()||TL();el.className="ban"+(c?"":" open");
+ el.innerHTML=`<div class="bt">${ic(c?"chk":"clk")}<div><b>${c?"Approved and locked":"Open — awaiting approval"}</b><div class="note">${c?`${MN[M]} ${YR} payroll approved by ${esc(c.byName||"Team lead")} on ${esc((c.at||"").slice(0,10))}. Only an Admin can change it.`:"Awaiting approval by Team lead or Admin. Approving locks attendance and payroll."}</div></div></div><div class="acts"><span class="chp ok">Signed in: ${esc(ME.name)} (${RN[ME.role]})</span>${c?`<span class="chp">Locked</span>`:""}${!c&&can?`<button class="p" data-ap="1">${arm==="ap"?"Click again to approve and lock":"Approve month"}</button>`:""}${c&&ADMIN()?`<button class="d" data-ap="2">${arm==="ro"?"Click again to reopen":"Reopen month"}</button>`:""}</div>`}
+
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){V=g.dataset.go;arm=null;renderAll();return}const s=e.target.closest("[data-st]");if(s){doStubs([s.dataset.st]);return}const p=e.target.closest("[data-pn]");if(p&&!p.disabled){PG[p.dataset.pk].n=+p.dataset.pn;renderAll()}});
+document.addEventListener("change",e=>{const s=e.target.closest("[data-pks]");if(!s)return;PG[s.dataset.pks].s=+s.value;PG[s.dataset.pks].n=1;renderAll()});
+
+function donut(parts,pt){const cx=260,cy=135,R1=60,R0=34,P=(a,r)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];let a0=-Math.PI/2;const sl=[];
+ parts.forEach((p,i)=>{const f=p[1]/pt;if(f<=0)return;const a1=a0+Math.min(f,.9999)*2*Math.PI;sl.push({p,i,f,a0,a1,am:(a0+a1)/2});a0=a1});
+ let g=sl.map(s=>{const o0=P(s.a0,R1),o1=P(s.a1,R1),i1=P(s.a1,R0),i0=P(s.a0,R0),lg=s.f>.5?1:0;return`<path d="M${o0}A${R1} ${R1} 0 ${lg} 1 ${o1}L${i1}A${R0} ${R0} 0 ${lg} 0 ${i0}Z" fill="${COL[s.i]}"/>`}).join("");
+ [1,-1].forEach(sd=>{const L=sl.filter(s=>(Math.cos(s.am)>=0?1:-1)===sd).sort((a,b)=>Math.sin(a.am)-Math.sin(b.am));L.forEach(s=>s.y=cy+(R1+14)*Math.sin(s.am));
+  L.forEach((s,i)=>{if(i)s.y=Math.max(s.y,L[i-1].y+28);s.y=Math.max(s.y,18)});for(let i=L.length-1;i>=0;i--){const mx=i===L.length-1?250:L[i+1].y-28;L[i].y=Math.min(L[i].y,mx)}
+  L.forEach(s=>{const st=P(s.am,R1+1),e1=[cx+sd*(R1+26),s.y],e2=[cx+sd*(R1+68),s.y],an=sd>0?"start":"end",tx=e2[0]+sd*5;
+   g+=`<polyline points="${st} ${e1} ${e2}" fill="none" stroke="currentColor" stroke-width="1" opacity=".7" marker-end="url(#ar)"/><text x="${tx}" y="${s.y-2}" font-size="11" font-weight="600" text-anchor="${an}" fill="currentColor">${s.p[0]} ${(s.f*100).toFixed(0)}%</text><text x="${tx}" y="${s.y+11}" font-size="10" text-anchor="${an}" fill="currentColor" opacity=".7">${X(M).S.cur}${(s.p[1]/1e6).toFixed(2)}m</text>`})});
+ return`<svg viewBox="0 0 520 270" width="100%" role="img" aria-label="Salary components"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>${g}</svg>`}
+
+const av=nm=>{const w=String(nm).split(/\s+/),i=((w[0]||"")[0]||"")+((w[1]||"")[0]||""),h=[...String(nm)].reduce((a,c)=>a+c.charCodeAt(0),0)*7%360;return`<span class="av" style="background:hsl(${h} 50% 85%);color:hsl(${h} 45% 25%)">${esc(i.toUpperCase())}</span>`};
+
+function renderOv(){const x=X(M),rows=x.R,all=rows.map(r=>({r,c:calc(r)})),sum=f=>all.reduce((a,y)=>a+f(y.c),0),tot=sum(c=>c.net),cu=x.S.cur,lk=MO[KEY(M)],can=ADMIN()||TL();
+ const bd=D.map(d=>[d,all.filter(y=>y.r.dept===d).reduce((a,y)=>a+y.c.net,0)]),mx=Math.max(1,...bd.map(b=>b[1]));
+ $("c1").innerHTML=`<svg viewBox="0 0 320 210" width="100%" role="img" aria-label="Salary by designation">${bd.map((b,i)=>{const h=b[1]/mx*140,xx=26+i*95;return`<rect x="${xx}" y="${170-h}" width="52" height="${h}" rx="4" fill="${COL[i]}"><title>${b[0]}: ${n(b[1])}</title></rect><text x="${xx+26}" y="${164-h}" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">${cu}${(b[1]/1e6).toFixed(2)}m</text><text x="${xx+26}" y="188" font-size="10" text-anchor="middle" fill="currentColor">${b[0].replace(" Driver","")}</text>`}).join("")}</svg>`;
+ const parts=[["Base fees",sum(c=>c.bp)],["Other benefits",sum(c=>c.bn)],["Overtime",sum(c=>c.ot)],["Public holidays",sum(c=>c.ph)],["Transport",sum(c=>c.tr)],["Feeding",sum(c=>c.fe)],["Leave encashment",sum(c=>c.le)],["Service charge",sum(c=>c.svc)]],pt=parts.reduce((a,p)=>a+p[1],0);
+ $("c2").innerHTML=pt>0?donut(parts,pt):`<p class="note">No salary recorded for ${MN[M]} yet.</p>`;
+ const mt=MN.map((_,m)=>X(m).R.reduce((a,r)=>a+calc(r,m).net,0)),mm=Math.max(1,...mt);
+ $("c3").innerHTML=`<svg viewBox="0 0 360 210" width="100%" role="img" aria-label="Salary by month"><text x="4" y="12" font-size="9" fill="currentColor" opacity=".7">${cu} millions</text>${mt.map((v,m)=>{const h=v/mm*140,xx=10+m*29;return`<rect x="${xx}" y="${172-h}" width="22" height="${h}" rx="3" fill="${COL[0]}" opacity="${m===M?1:.4}"><title>${MN[m]}: ${n(v)}</title></rect><text x="${xx+11}" y="${167-h}" font-size="8" font-weight="600" text-anchor="middle" fill="currentColor">${(v/1e6).toFixed(1)}</text><text x="${xx+11}" y="188" font-size="8" text-anchor="middle" fill="currentColor">${MN[m].slice(0,3)}</text>`}).join("")}</svg>`;
+ $("ot").textContent=`${MN[M]} ${YR} Overview`;
+ const b=$("obn");b.className="ban"+(lk?"":" open");b.innerHTML=`<div class="bt">${ic(lk?"chk":"clk")}<div><b>${lk?"Approved and locked":"Open — awaiting approval"}</b><div class="note">${lk?`${MN[M]} ${YR} payroll approved by ${esc(lk.byName||"Team lead")} on ${esc((lk.at||"").slice(0,10))}. Only an Admin can change it.`:"Awaiting approval by Team lead or Admin. Approving locks attendance and payroll."}</div></div></div><div class="acts"><button data-x="xlsx">${ic("dl")}Export Ledger</button></div>`;
+ $("ovt").textContent=`Payroll run — ${MN[M]} ${YR}`;$("ovb").textContent=n(tot);$("ovs").textContent=`Total payroll (net payable) for ${MN[M]} ${YR}`+(M===CURM&&!lk?" — earned to date":"");
+ $("ovc").innerHTML=`<span class="chp">${rows.length} staff</span><span class="chp ${lk?"ok":"wn"}">${lk?"Locked":"Open"}</span>`;
+ const dd=lk&&lk.at?new Date(lk.at):null,ds=dd?` (${dd.getDate()} ${MS(dd.getMonth())})`:"";
+ $("ovp").innerHTML=[["Review ✓","done"],["Approve"+(lk?ds+" ✓":""),lk?"done":"cur"],["Locked"+(lk?ds+" ✓":""),lk?"done":"todo"]].map((s,i)=>`${i?`<i class="ln ${s[1]!=="todo"?"on":""}"></i>`:""}<span class="nd ${s[1]}"><u></u>${s[0]}</span>`).join("");
+ $("ova").innerHTML=(lk?(ADMIN()?`<button class="d" data-ap="2">${arm==="ro"?"Click again to reopen":"Reopen month"}</button>`:`<span class="chp ok">Approved and locked</span>`):(can?`<button class="p" data-ap="1">${arm==="ap"?"Click again to approve and lock":"Approve month"}</button>`:`<span class="chp wn">Awaiting Team lead approval</span>`))+`<button data-go="p">View Details</button>`;
+ $("ovm").innerHTML=[["Base Salary",sum(c=>c.bp)],["Overtime Allowance",sum(c=>c.ot)],["Feeding Allowance",sum(c=>c.fe)],["Leave encashment",sum(c=>c.le)],[`Service charge (${SC(x)}%)`,sum(c=>c.svc)]].map(k=>`<div><small>${k[0]}</small><b>${n(k[1])}</b></div>`).join("");
+ const dim=DIM(M),first=new Date(YR,M,1).getDay(),st=rows.map(r=>attOf(M,r.id));let h=WD.map(d=>`<b>${d}</b>`).join("")+`<span class="e"></span>`.repeat(first),pa=0,mk2=0;
+ for(let d=0;d<dim;d++){let pd=0,mk=0;st.forEach(a=>{if(a[d]){mk++;if(a[d]!=="ABS")pd++}});pa+=pd;mk2+=mk;const rate=mk?pd/mk:null,p=rate==null?null:Math.round(Math.min(1,Math.max(0,(rate-.8)/.2))*100);
+  h+=`<span class="${M===CURM&&d+1===TD?"today":""}" style="${p==null?"":`background:color-mix(in srgb,var(--ac) ${p}%,var(--ac2));`}${p!=null&&p>55?"color:#fff":""}" title="${p==null?"Not marked":Math.round(rate*100)+"% present"}">${d+1}</span>`}
+ $("calt").textContent=`${MN[M]} ${YR} Attendance Heatmap`;$("cal").innerHTML=h;
+ $("tdl").innerHTML=ISNOW?`<b>Today: ${WD[NOW.getDay()]}, ${NOW.getDate()} ${MS(NOW.getMonth())} ${YR}</b>`:"";$("avg").innerHTML=mk2?`${(pa/mk2*100).toFixed(1)}% Avg. Attendance<br>${mk2-pa} total absent days`:"No attendance marked yet";
+ const di=M===CURM&&TD?TD-1:-1,tg={ABS:"Absent · Unpaid",TO:"Time off · Paid",SK:"Sick leave · Paid"},out=[];if(di>=0)rows.forEach(r=>{const cd=attOf(M,r.id)[di];if(tg[cd])out.push({r,cd})});
+ $("outt").textContent=di>=0?`Who is out today (${WD[new Date(YR,M,TD).getDay()]}, ${TD} ${MS(M)})`:"Who is out today";
+ $("out2").innerHTML=di<0?`<p class="note">Select the current month to see who is out today.</p>`:out.length?out.slice(0,6).map(o=>`<div class="pp">${av(o.r.name)}<div><b>${esc(o.r.id)} · ${esc(o.r.name)} — ${esc(o.r.dept)}</b><div class="note">${tg[o.cd]}</div></div></div>`).join("")+`<a class="lnk" data-go="a">View all ${out.length} out today →</a>`:`<p class="note">Nobody is marked out today, or today’s attendance is not marked yet.</p>`;
+ const cn=D.map(d=>[d,rows.filter(r=>r.dept===d).length]);
+ $("hc").innerHTML=`<div class="note">${rows.length} total staff</div>`+cn.map(c=>`<div class="hb2"><div class="hbt"><span>${c[0]}</span><span>${c[1]} staff ${rows.length?Math.round(c[1]/rows.length*100):0}%</span></div><div class="hbb"><i style="width:${rows.length?c[1]/rows.length*100:0}%"></i></div></div>`).join("");
+ const ev=[];if(lk){const d2=lk.at?new Date(lk.at):null;ev.push([`Payroll locked by ${lk.byName||"Team lead"}`,d2?d2.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):""],[`Approved by ${lk.byName||"Team lead"}`,d2?d2.toLocaleDateString("en-GB"):""])}
+ const mkd=st.reduce((a,v)=>a+v.filter(Boolean).length,0),t2=rows.length*dim;ev.push([`Attendance recorded: ${t2?Math.round(mkd/t2*100):0}% of staff-days`,`${MN[M]} ${YR}`]);ev.push([`Pay stubs due by ${DIM(M)} ${MS(M)}`,"Last day of the month"]);
+ $("act").innerHTML=ev.map(e=>`<div class="ev"><b>${esc(e[0])}</b><div class="note">${esc(e[1])}</div></div>`).join("")}
+
+function renderPay(){const x=X(M),rows=x.R,all=rows.map(r=>({r,c:calc(r)})),sum=f=>all.reduce((a,y)=>a+f(y.c),0),lk=MO[KEY(M)],stb=ADMIN()||TL();
+ $("pt").textContent=`Staff payroll — ${MN[M]} ${YR}`;ban($("pbn"));$("thsc").textContent=`Service Charge (${SC(x)}%)`;$("bst").hidden=!stb||!DL;
+ $("pk").innerHTML=[["Total Net Payable",n(sum(c=>c.net))],["Total Gross Payable",n(sum(c=>c.gross))],[`Service Charge (${SC(x)}%)`,n(sum(c=>c.svc))],["Total Staff",rows.length],["Total Absent Days",sum(c=>c.ab)+" days"]].map(k=>`<div class="card kp"><small>${k[0]}</small><b>${k[1]}</b></div>`).join("");
+ const q=$("gs").value.toLowerCase(),d=$("dept").value,a=$("abs").value,fl=all.filter(({r,c})=>(!q||r.name.toLowerCase().includes(q)||r.id.toLowerCase().includes(q)||r.dept.toLowerCase().includes(q))&&(!d||r.dept===d)&&(!a||c.ab>0)),pg=paged("p",fl);
+ $("tb").innerHTML=pg.map(({r,c},i)=>`<tr><td>${(PG.p.n-1)*PG.p.s+i+1}</td><td>${esc(r.id)}</td><td>${esc(r.name)}</td><td class="w">${esc(r.contractor||CN)}</td><td class="w">${esc(r.dept)}</td><td>${fd(r.join)}</td><td class="n">${c.dim}</td><td class="n">${c.pr}${c.ab?` <span class="badge">${c.ab} abs</span>`:""}</td><td class="n">${n(c.bp)}</td><td class="n">${n(c.bn)}</td><td class="n">${n(c.ot)}</td><td class="n">${n(c.ph)}</td><td class="n">${n(c.tr)}</td><td class="n">${n(c.fe)}</td><td class="n">${n(c.le)}${c.le?`<br><span class="note">${c.lb}/14 days balance</span>`:""}</td><td class="n"><b>${n(c.gross)}</b></td><td class="n">${n(c.svc)}</td><td class="n"><b>${n(c.net)}</b></td><td><span class="chp ${lk?"ok":"wn"}">${lk?"Approved":"Pending"}</span></td><td>${stb&&DL?`<button data-st="${esc(r.id)}" title="Download pay stub">${ic("doc")}Stub</button>`:""}</td></tr>`).join("");
+ $("pg1").innerHTML=pager("p",fl.length)}
+
+const stOf=r=>TD&&["TO","SK"].includes(attOf(CURM,r.id)[TD-1])?"On Leave":"Active";
+function renderEmp(){const q=$("gs").value.toLowerCase(),d=$("edept").value,s=$("est").value,fl=R.filter(r=>(!q||[r.name,r.id,r.email,r.phone,r.dept,r.acct].some(v=>String(v||"").toLowerCase().includes(q)))&&(!d||r.dept===d)&&(!s||stOf(r)===s)),pg=paged("e",fl),ol=R.filter(r=>stOf(r)==="On Leave").length;
+ $("est2").innerHTML=[[R.length,"Total Employees"],[R.length-ol,"Active"],[ol,"On Leave"],...D.map(dd=>[R.filter(r=>r.dept===dd).length,dd+"s"])].map(k=>`<div class="st1"><b>${k[0]}</b><small>${k[1]}</small></div>`).join("");
+ $("etb").innerHTML=pg.map(r=>`<tr><td>${esc(r.id)}</td><td><span class="nm">${av(r.name)}<b>${esc(r.name)}</b></span></td><td>${esc(r.phone||"—")}</td><td>${esc(r.email||"—")}</td><td class="w">${esc(r.dept)}</td><td>${fd(r.join)}</td><td class="w">${esc(r.home||"—")}</td><td class="w">${esc(r.mail||"—")}</td><td>${fd(r.dob)}</td><td>${esc(r.gender||"—")}</td><td>${esc(r.mar||"—")}</td><td>${esc(r.bank||"—")}</td><td>${esc(r.acct||"—")}</td><td><span class="chp ${stOf(r)==="Active"?"ok":"wn"}">${stOf(r)}</span></td><td><div class="acts">${ADMIN()?`<button data-e="${esc(r.id)}">Edit</button>`:""}<button data-vw="${esc(r.id)}">View</button></div></td></tr>`).join("");
+ $("pg2").innerHTML=pager("e",fl.length)}
+
+function openV(id){const r=R.find(z=>z.id===id);if(!r)return;const c=calc(r,M);$("vt").textContent=r.name;
+ $("vb").innerHTML=[["Employee ID",r.id],["Designation",r.dept],["Contractor",r.contractor||CN],["Joining date",fd(r.join)],["Phone",r.phone],["Email",r.email],["Home address",r.home],["Mailing address",r.mail],["Date of birth",fd(r.dob)],["Gender",r.gender],["Marriage status",r.mar],["Bank",r.bank],["Account number",r.acct]].map(([a,b])=>`<div class="note">${a}</div><div>${esc(b||"—")}</div>`).join("");
+ const subj=`Pay stub - ${MN[M]} ${YR}`,body=`Dear ${r.name},\n\nYour pay stub for ${MN[M]} ${YR} is attached.\nNet payable: NGN ${Math.round(c.net).toLocaleString("en-NG")}\n\nRegards,\nAmbike Financials Inc.`;
+ $("vf").innerHTML=((ADMIN()||TL())?`${DL?`<button data-st="${esc(r.id)}">${ic("doc")}Pay stub (${MN[M]})</button>`:""}${r.email?`<a class="btn" target="_blank" rel="noopener" href="mailto:${esc(r.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">Email draft</a>`:""}`:"")+`<button id="vx">Close</button>`;$("vd").showModal()}
+
+function stubPage(doc,r,c,x,first){if(!first)doc.addPage();const W=doc.internal.pageSize.getWidth(),f=v=>"NGN "+Math.round(v).toLocaleString("en-NG"),lk=MO[KEY(M)],ac=r.acct?"******"+String(r.acct).slice(-4):"-";
+ doc.setFillColor(14,107,92);doc.rect(0,0,W,70,"F");doc.setTextColor(255);doc.setFontSize(18);doc.text("Ambike Financials Inc.",36,34);doc.setFontSize(10);doc.text("PAY STUB",W-36,28,{align:"right"});doc.text(`Pay period: ${MN[M]} ${YR}`,W-36,46,{align:"right"});doc.setTextColor(20,35,43);
+ doc.autoTable({startY:90,body:[["Employee name",r.name],["Employee ID",r.id],["Designation",r.dept],["Contractor",r.contractor||CN],["Joining date",fd(r.join)],["Bank",r.bank||"-"],["Account number",ac],["Status",lk?"Approved":"Draft (month not yet approved)"]],theme:"plain",styles:{fontSize:10,cellPadding:3},columnStyles:{0:{fontStyle:"bold",cellWidth:120}},margin:{left:36,right:36}});
+ const bo={fontStyle:"bold"},bf={fontStyle:"bold",fillColor:[231,245,239]};
+ doc.autoTable({startY:doc.lastAutoTable.finalY+14,head:[["Earnings","Amount"]],body:[["Base fees",f(c.bp)],["Other benefits",f(c.bn)],["Overtime allowance",f(c.ot)],["Public holidays",f(c.ph)],["Transport allowance",f(c.tr)],["Feeding allowance",f(c.fe)],["Leave encashment",f(c.le)],[{content:"Gross payable",styles:bo},{content:f(c.gross),styles:bo}],[`Service charge (${SC(x)}% of gross)`,f(c.svc)],[{content:"Net payable",styles:bf},{content:f(c.net),styles:bf}]],headStyles:{fillColor:[14,107,92]},styles:{fontSize:10},columnStyles:{1:{halign:"right"}},margin:{left:36,right:36}});
+ doc.autoTable({startY:doc.lastAutoTable.finalY+14,head:[["Attendance summary","Days"]],body:[["Days in month",c.dim],["Days present (P + TO + SK)",c.pr],["Absent (ABS, unpaid)",c.ab],["Time off (TO)",c.to],["Sick (SK)",c.sk]],headStyles:{fillColor:[100,116,113]},styles:{fontSize:10},columnStyles:{1:{halign:"right"}},margin:{left:36,right:36}});
+ doc.setFontSize(8);doc.setTextColor(100);doc.text(`Generated on ${new Date().toLocaleDateString("en-GB")} by ${ME.name}. This is a computer-generated document.`,36,doc.internal.pageSize.getHeight()-30)}
+
+async function doStubs(ids){if(!DL)return toast("Downloads are not available in this view.");if(!(ADMIN()||TL()))return toast("Only Admin and Team lead can download pay stubs.");if(!window.jspdf)return toast("The PDF library did not load. Check your connection.");
+ const x=X(M),list=ids?x.R.filter(r=>ids.includes(r.id)):x.R;if(!list.length)return;const doc=new window.jspdf.jsPDF({unit:"pt",format:"a4"});list.forEach((r,i)=>stubPage(doc,r,calc(r),x,i===0));
+ try{await DL.save({filename:ids&&ids.length===1?`PayStub_${ids[0]}_${MN[M]}_${YR}.pdf`:`PayStubs_${MN[M]}_${YR}.pdf`,data:doc.output("arraybuffer")});toast(list.length===1?"Pay stub ready.":`${list.length} pay stubs ready.`)}catch(e){if(!e||e.code!=="declined")toast("Could not save: "+((e&&e.message)||"error"))}}
+
+function renderAtt(){const x=X(M),q=$("gs").value.toLowerCase(),fl=x.R.filter(r=>!q||r.name.toLowerCase().includes(q)||r.id.toLowerCase().includes(q)||r.dept.toLowerCase().includes(q)),dim=DIM(M),pg=paged("a",fl);ban($("abn"));$("bd").max=dim;if(!$("bd").value&&M===CURM&&TD)$("bd").value=TD;
+ $("at").textContent=`Attendance sheet — ${MN[M]} ${YR}${M===CURM?" (current month)":""}`;
+ $("ah").textContent=(ADMIN()?"As Admin you can edit any day (even in locked months).":TL()?"As Team lead you can edit any day in open months and approve the month.":ROLE()==="ac"?"As Attendance staff you can ONLY edit today’s column"+(closed(M)?", and this month is locked.":M===CURM?` (Day ${TD}, highlighted).`:"; switch to the current month to edit today."):"You have view-only access.")+" Click an outlined cell to cycle blank → P → ABS → TO → SK.";
+ $("ath").innerHTML=`<tr><th>ID</th><th>Name</th>${Array.from({length:dim},(_,i)=>{const w=new Date(YR,M,i+1).getDay();return`<th class="dh${w%6===0?" wk":""}${M===CURM&&i+1===TD?" td":""}"><span class="dn">${i+1}</span><span class="wd">${WD[w]}</span></th>`}).join("")}<th>P</th><th>ABS</th><th>TO</th><th>SK</th><th>Paid</th></tr>`;
+ $("atb").innerHTML=pg.map(r=>{const a=attOf(M,r.id),k=c=>a.filter(y=>y===c).length;return`<tr><td>${esc(r.id)}</td><td>${esc(r.name)}</td>${a.map((c,i)=>{const w=new Date(YR,M,i+1).getDay();return`<td class="ac c${c}${w%6===0?" wk":""}${canCell(M,i)?" ed":""}" data-s="${esc(r.id)}" data-d="${i}">${c||"·"}</td>`}).join("")}<td>${k("P")}</td><td>${k("ABS")}</td><td>${k("TO")}</td><td>${k("SK")}</td><td><b>${k("P")+k("TO")+k("SK")}</b></td></tr>`}).join("");
+ $("pg3").innerHTML=pager("a",fl.length);
+ const t=c=>x.R.reduce((s,r)=>s+attOf(M,r.id).filter(y=>y===c).length,0);$("asum").textContent=`All staff, ${MN[M]}: P ${t("P")} · ABS ${t("ABS")} · TO ${t("TO")} · SK ${t("SK")}. Blank days are unpaid until marked.`}
+
+function renderAll(){const logged=!!ME;$("lg").hidden=logged;$("app").hidden=!logged;if(!logged)return;const ready=DB&&LD.r&&LD.a,emp=ADMIN()||TL();if(V==="e"&&!emp)V="o";
+ $("ms").hidden=!!ready;["o","p","a","e"].forEach(k=>$("v"+k).hidden=!ready||V!==k);document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===V));$("nve").hidden=!emp;
+ $("mt").textContent=DB?"Loading payroll data…":"Could not connect to the data store.";$("rl").innerHTML=`${av(ME.name)}<span><b>${esc(ME.name)}</b><small>${RN[ME.role]}</small></span>`;
+ $("add").hidden=!ADMIN();$("us").hidden=!ADMIN();$("set").hidden=!ADMIN();$("pvb").hidden=!PV;
+ if(!ready)return;$("pvh").textContent=`Ambike Financials Inc. — ${V==="a"?"Attendance":V==="e"?"Employees":"Payroll"} — ${MN[M]} ${YR} · Prepared by ${ME.name} on ${new Date().toLocaleDateString("en-GB")}`;renderBell();V==="o"?renderOv():V==="p"?renderPay():V==="e"?renderEmp():renderAtt()}
+
+let rq=0;const sched=()=>{if(!rq){rq=1;requestAnimationFrame(()=>{rq=0;renderAll()})}};
+
+$("atb").onclick=async e=>{const c=e.target.closest("[data-s]");if(!c)return;const id=c.dataset.s,d=+c.dataset.d;if(!canCell(M,d))return toast(closed(M)?"This month is locked. Only an Admin can change it.":ROLE()==="ac"?`Attendance staff can only edit today's date (${TD} ${MS(CURM)}).`:"You do not have permission to edit attendance.");
+ const cur=DEC[strOf(M,id)[d]]||"",i=CODES.indexOf(cur),nx=i===3?"":CODES[i+1],s=strOf(M,id).split("");s[d]=ENC[nx];const ns=s.join(""),k=KEY(M);AT[k]=AT[k]||{};AT[k][id]=ns;renderAll();try{await DB.doc("att/"+k).update({[id]:ns})}catch(er){fail(er)}};
+
+$("ba").onclick=async()=>{const d=+$("bd").value;if(d<1||d>DIM(M))return;if(!canCell(M,d-1))return toast(ROLE()==="ac"?`Attendance staff can only mark today's date (${TD} ${MS(CURM)}).`:"You do not have permission to edit attendance.");
+ const k=KEY(M),u={};X(M).R.forEach(r=>{const s=strOf(M,r.id).split("");if(s[d-1]==="-"){s[d-1]="P";u[r.id]=s.join("")}});if(!Object.keys(u).length)return toast("No blank cells for that day.");AT[k]={...(AT[k]||{}),...u};renderAll();try{await DB.doc("att/"+k).update(u)}catch(er){fail(er)}};
+
+$("mo").innerHTML=MN.map((m,i)=>`<option value="${i}">${m} ${YR}</option>`).join("");$("mo").value=M;
+$("mo").onchange=()=>{M=+$("mo").value;arm=null;resetPg();renderAll()};document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{V=b.dataset.v;arm=null;resetPg();renderAll()});$("bell").onclick=()=>{$("bp").hidden=!$("bp").hidden};
+["gs","dept","abs","edept","est"].forEach(i=>$(i).oninput=()=>{resetPg();renderAll()});
+
+const F=[["id","Staff ID","text"],["name","Full name","text"],["contractor","Contractor","text"],["dept","Designations","dept"],["join","Joining date","date"],["phone","Phone no","text"],["email","Email address","text"],["home","Home address","text"],["mail","Mailing address","text"],["dob","Date of birth","date"],["gender","Gender","gender"],["mar","Marriage status","mar"],["bank","Bank name","text"],["acct","Account number","text"],["phD","Public holiday days this month (optional)","number"],["tr","Transport allowance (optional)","number"]];
+const OPT={dept:D,gender:["Male","Female"],mar:["Single","Married","Divorced","Widowed"]};
+let cur=null,delArm=false;
+
+function openF(id){if(!ADMIN())return toast("Only Admin can add or edit staff.");cur=id;delArm=false;const r=id?R.find(x=>x.id===id):{id:"S"+String(R.length+1).padStart(3,"0"),name:"",contractor:CN,dept:D[0],join:"",tr:0},v={...r,phD:((AT[KEY(M)]||{})["ph_"+r.id])||0};
+ $("dt").textContent=id?"Edit staff":"Add staff";$("del").style.display=id?"":"none";$("del").textContent="Delete";$("err").textContent="";
+ $("fields").innerHTML=F.map(([k,l,t])=>`<label>${l}${OPT[t]?`<select id="f_${k}">${OPT[t].map(d=>`<option${d===v[k]?" selected":""}>${d}</option>`).join("")}</select>`:`<input id="f_${k}" type="${t}" ${t==="number"?'min="0"':""} value="${esc(v[k]||"")}">`}</label>`).join("");$("dlg").showModal()}
+
+$("sv").onclick=async()=>{const v=k=>$("f_"+k).value,id=v("id").trim(),name=v("name").trim();if(!id||!name)return $("err").textContent="ID and name are required.";if(!/^[A-Za-z0-9_-]+$/.test(id))return $("err").textContent="ID may use letters, numbers, - and _ only.";if(R.some(x=>x.id===id&&x.id!==cur))return $("err").textContent="That ID already exists.";
+ const o={id,name,contractor:v("contractor").trim()||CN,dept:v("dept"),join:v("join"),phone:v("phone").trim(),email:v("email").trim(),home:v("home").trim(),mail:v("mail").trim(),dob:v("dob"),gender:v("gender"),mar:v("mar"),bank:v("bank").trim(),acct:v("acct").trim(),tr:+v("tr")||0},L=cur?R.map(x=>x.id===cur?o:x):[o,...R];try{await DB.doc("roster/main").set({list:L});if(+v("phD")||(AT[KEY(M)]||{})["ph_"+id])await DB.doc("att/"+KEY(M)).update({["ph_"+id]:+v("phD")||0});$("dlg").close();toast("Staff record saved.")}catch(er){$("err").textContent="Not saved: "+((er&&er.message)||"error")}};
+
+$("del").onclick=async()=>{if(!delArm){delArm=true;$("del").textContent="Click again to confirm";return}try{await DB.doc("roster/main").set({list:R.filter(x=>x.id!==cur)});$("dlg").close();toast("Staff deleted.")}catch(er){fail(er)}};
+$("cx").onclick=()=>$("dlg").close();$("add").onclick=()=>openF(null);$("etb").onclick=e=>{const b=e.target.closest("[data-e]"),v=e.target.closest("[data-vw]");if(b)openF(b.dataset.e);if(v)openV(v.dataset.vw)};$("vf").onclick=e=>{if(e.target.closest("#vx"))$("vd").close()};
+
+function openS(){if(!ADMIN())return; $("sf").innerHTML=`<label>Currency symbol<input id="s_cur" value="${esc(S.cur)}"></label><label>Feeding allowance / month<input id="s_feed" type="number" value="${S.feed}"></label><label>Public holiday rate / day<input id="s_phRate" type="number" value="${S.phRate}"></label><label>Transport mode<select id="s_trM"><option value="day"${S.trM==="day"?" selected":""}>Per day present</option><option value="fixed"${S.trM==="fixed"?" selected":""}>Fixed monthly</option></select></label><label>Service charge (% of gross)<input id="s_svc" type="number" min="0" step="0.1" value="${S.svc==null?5:S.svc}"></label><label>Notify at absent days ≥<input id="s_thr" type="number" min="1" value="${S.thr}"></label>${D.map((d,i)=>`<label>${d} base<input id="s_c${i}b" type="number" value="${S.cats[d].base}"></label><label>${d} other benefit<input id="s_c${i}n" type="number" value="${S.cats[d].ben}"></label><label>${d} fixed overtime<input id="s_c${i}o" type="number" value="${S.cats[d].ot}"></label>`).join("")}`;$("sd").showModal()}
+$("set").onclick=openS;$("sx").onclick=()=>$("sd").close();
+$("ss").onclick=async()=>{const N={cur:$("s_cur").value,feed:+$("s_feed").value||0,phRate:+$("s_phRate").value||0,trM:$("s_trM").value,thr:Math.max(1,+$("s_thr").value||1),svc:+$("s_svc").value||0,cats:Object.fromEntries(D.map((d,i)=>[d,{base:+$("s_c"+i+"b").value||0,ben:+$("s_c"+i+"n").value||0,ot:+$("s_c"+i+"o").value||0}]))};try{await DB.doc("config/main").set({S:N});$("sd").close();toast("Settings saved.")}catch(er){fail(er)}};
+
+const b64=u=>btoa(String.fromCharCode(...u)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+async function hash(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:120000,hash:"SHA-256"},k,256)))}
+const genPw=()=>Array.from(rnd(9),b=>"abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%54]).join("");
+
+const BUILTIN_USERS={
+  admin:{name:"Admin",label:"admin",role:"admin",pw:"admin123"},
+  "funsho.sayyid":{name:"Funsho Sayyid",label:"funsho.sayyid",role:"tl",pw:"123456"},
+  attendant:{name:"Attendant",label:"Attendant",role:"ac",pw:"123456"},
+  visitor:{name:"Visitor",label:"visitor",role:"view",pw:"123456"}
+};
+
+function renderUsers(){
+  const builtins=Object.entries(BUILTIN_USERS).map(([u,d])=>{
+    const ov=USERS[u];
+    const name=ov?ov.name:d.name, role=ov?ov.role:d.role, label=d.label||u;
+    const isAdmin=u==="admin";
+    return `<div class="ur"><span><b>${esc(name)}</b> · ${esc(label)} · ${RN[role]||role} <span class="chp" style="margin-left:4px">System</span></span><span><button data-rp="${esc(u)}">New password</button>${isAdmin?"":` <button class="d" data-rm="${esc(u)}">${$("ul").dataset.arm===u?"Click again":"Remove"}</button>`}</span></div>`;
   });
+  const customs=Object.entries(USERS)
+    .filter(([u,d])=>!BUILTIN_USERS[u]&&!d.disabled)
+    .map(([u,d])=>`<div class="ur"><span><b>${esc(d.name)}</b> · ${esc(u)} · ${RN[d.role]||d.role}</span><span><button data-rp="${esc(u)}">New password</button> <button class="d" data-rm="${esc(u)}">${$("ul").dataset.arm===u?"Click again":"Remove"}</button></span></div>`);
+  const activeBuiltins=builtins.filter((_,idx)=>{
+    const key=Object.keys(BUILTIN_USERS)[idx];
+    return !(USERS[key]&&USERS[key].disabled);
+  });
+  const allRows=[...activeBuiltins,...customs];
+  $("ul").innerHTML=allRows.length?allRows.join(""):`<p class="note">No users found.</p>`;
 }
 
-function openDocModal(page, empId=null){
-  if(!canAttachDoc(page)) return toast("You do not have permission to attach documents on this page.");
-  pendingDocTarget = { page, empId: empId || null };
-  $("ad-title").value = "";
-  $("ad-file").value = "";
-  $("ad-err").textContent = "";
-  $("ad-info").textContent = "Attachments are saved in the local data store so they remain available across sessions.";
-  const sel = $("ad-scope");
-  if(page==="payroll"){
-    $("adt").textContent = `Attach Payroll Document — ${MN[M]} ${YR}`;
-    $("ad-context").textContent = `Linked to payroll period: ${MN[M]} ${YR} (${KEY(M)}).`;
-    sel.innerHTML = `<option value="month:${KEY(M)}">Month: ${MN[M]} ${YR}</option><option value="general:all">General Payroll</option>`;
-  }else if(page==="attendance"){
-    $("adt").textContent = `Attach Attendance Document — ${MN[M]} ${YR}`;
-    $("ad-context").textContent = `Linked to attendance period: ${MN[M]} ${YR} (${KEY(M)}).`;
-    sel.innerHTML = `<option value="month:${KEY(M)}">Month: ${MN[M]} ${YR}</option><option value="general:all">General Attendance</option>`;
-  }else{
-    $("adt").textContent = "Attach Employee Document";
-    $("ad-context").textContent = "Attach a file to a specific employee record or to the general employee directory.";
-    const opts = [`<option value="">General Employees Directory</option>`].concat(
-      R.map(r=>`<option value="${esc(r.id)}"${empId===r.id?" selected":""}>${esc(r.id)} — ${esc(r.name)} (${esc(r.dept)})</option>`)
-    );
-    sel.innerHTML = opts.join("");
-  }
-  $("ad").showModal();
-}
+$("us").onclick=()=>{$("um").textContent="";$("ul").dataset.arm="";$("ud").showModal();renderUsers()};$("ux").onclick=()=>$("ud").close();$("ug").onclick=()=>$("up").value=genPw();
+$("uc").onclick=async()=>{const nm=$("un").value.trim(),u=$("uu").value.trim().toLowerCase(),pw=$("up").value;if(!nm||!/^[a-z0-9._-]{3,}$/.test(u)||pw.length<6)return $("um").textContent="Enter a name, a username (3+ letters, numbers . _ -) and a password of at least 6 characters.";
+ const existing=USERS[u];
+ if((existing&&!existing.disabled)||(BUILTIN_USERS[u]&&!(existing&&existing.disabled)))return $("um").textContent="That username already exists.";
+ try{const salt=b64(rnd(16));await DB.doc("users/"+u).set({name:nm,role:$("ur").value,salt,hash:await hash(pw,salt),disabled:false});$("um").textContent=`Created. Give ${nm} the username “${u}” and password “${pw}”.`;$("un").value=$("uu").value=$("up").value="";renderUsers()}catch(er){fail(er)}};
 
-$("ad-file").addEventListener("change", ()=>{
-  const f = $("ad-file").files && $("ad-file").files[0];
-  $("ad-err").textContent = "";
-  if(!f){ $("ad-info").textContent = ""; return; }
-  if(!$("ad-title").value.trim()){
-    $("ad-title").value = f.name.replace(/\.[^.]+$/, "");
-  }
-  $("ad-info").textContent = `Selected: ${f.name} (${fmtSize(f.size)})`;
-  if(f.size > MAX_DOC_BYTES){
-    $("ad-err").textContent = `File exceeds the ${fmtSize(MAX_DOC_BYTES)} limit.`;
-  }
-});
-
-$("ad-cx").addEventListener("click", ()=>{$("ad").close();pendingDocTarget=null;});
-
-$("ad-sv").addEventListener("click", async ()=>{
-  if(!pendingDocTarget) return;
-  const f = $("ad-file").files && $("ad-file").files[0];
-  const title = $("ad-title").value.trim();
-  const scopeVal = $("ad-scope").value;
-  if(!f) return ($("ad-err").textContent = "Please choose a file to attach.");
-  if(f.size > MAX_DOC_BYTES) return ($("ad-err").textContent = `File exceeds the ${fmtSize(MAX_DOC_BYTES)} limit.`);
+$("ul").onclick=async e=>{const rp=e.target.closest("[data-rp]"),rm=e.target.closest("[data-rm]");
+ if(rp){const u=rp.dataset.rp,pw=genPw(),salt=b64(rnd(16));
   try{
-    const dataUrl = await readFileAsDataUrl(f);
-    const page = pendingDocTarget.page;
-    const empId = page==="employees" ? (scopeVal || null) : null;
-    const empObj = empId ? R.find(x=>x.id===empId) : null;
-    const newDoc = {
-      id: "doc_" + Date.now() + "_" + Math.random().toString(36).slice(2,7),
-      page,
-      monthKey: page!=="employees" ? KEY(M) : null,
-      empId,
-      empName: empObj ? empObj.name : null,
-      title: title || f.name,
-      fileName: f.name,
-      mimeType: f.type || "application/octet-stream",
-      size: f.size,
-      dataUrl,
-      uploadedBy: ME.name,
-      uploadedByKey: ME.key || ME.name,
-      uploadedAt: new Date().toISOString()
-    };
-    const nextList = [newDoc, ...DOCS];
-    await DB.doc("docs/main").set({ list: nextList });
-    $("ad").close();
-    pendingDocTarget = null;
-    toast("Document attached.");
-    renderAll();
-  }catch(err){
-    $("ad-err").textContent = "Not saved: " + ((err && err.message) || "error");
-  }
-});
-
-function downloadDoc(docId){
-  const item = DOCS.find(d=>d.id===docId);
-  if(!item || !item.dataUrl) return toast("Document file not found.");
-  const a = document.createElement("a");
-  a.href = item.dataUrl;
-  a.download = item.fileName || (item.title + ".bin");
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
-
-function previewDoc(docId){
-  const item = DOCS.find(d=>d.id===docId);
-  if(!item || !item.dataUrl) return toast("Document file not found.");
-  const win = window.open("", "_blank", "noopener");
-  if(!win) return downloadDoc(docId);
-  const safeName = esc(item.fileName || item.title);
-  if((item.mimeType||"").startsWith("image/")){
-    win.document.write(`<!doctype html><title>${safeName}</title><body style="margin:0;background:#111;display:grid;place-items:center;min-height:100vh"><img src="${item.dataUrl}" style="max-width:100%;max-height:100vh" alt="${safeName}"></body>`);
-  }else if((item.mimeType||"")==="application/pdf"){
-    win.document.write(`<!doctype html><title>${safeName}</title><body style="margin:0"><iframe src="${item.dataUrl}" style="border:0;width:100vw;height:100vh"></iframe></body>`);
-  }else{
-    win.document.write(`<!doctype html><title>${safeName}</title><body style="font-family:system-ui,sans-serif;padding:24px"><h3>${safeName}</h3><p>Size: ${fmtSize(item.size)} · Uploaded by ${esc(item.uploadedBy||"")}</p><a href="${item.dataUrl}" download="${safeName}">Download file</a></body>`);
-  }
-  win.document.close();
-}
-
-async function deleteDoc(docId){
-  const item = DOCS.find(d=>d.id===docId);
-  if(!item) return;
-  if(!canDeleteDoc(item)) return toast("You do not have permission to remove this document.");
-  const nextList = DOCS.filter(d=>d.id!==docId);
+    if(USERS[u]){await DB.doc("users/"+u).update({salt,hash:await hash(pw,salt),disabled:false})}
+    else if(BUILTIN_USERS[u]){await DB.doc("users/"+u).set({name:BUILTIN_USERS[u].name,role:BUILTIN_USERS[u].role,salt,hash:await hash(pw,salt),disabled:false})}
+    $("um").textContent=`New password for “${BUILTIN_USERS[u]?BUILTIN_USERS[u].label:u}”: “${pw}”.`;
+    renderUsers();
+  }catch(er){fail(er)}}
+ if(rm){const u=rm.dataset.rm;if(u==="admin")return toast("Primary admin cannot be removed.");if($("ul").dataset.arm!==u){$("ul").dataset.arm=u;return renderUsers()}$("ul").dataset.arm="";
   try{
-    await DB.doc("docs/main").set({ list: nextList });
-    toast("Document removed.");
-    renderAll();
-  }catch(err){
-    fail(err);
-  }
-}
+    if(BUILTIN_USERS[u]){await DB.doc("users/"+u).set({name:BUILTIN_USERS[u].name,role:BUILTIN_USERS[u].role,disabled:true})}
+    else{await DB.doc("users/"+u).delete()}
+    renderUsers();
+  }catch(er){fail(er)}}};
 
-function renderDocSection(page, listElId, subElId, actElId, filterEmpId=null){
-  const listEl = $(listElId), subEl = $(subElId), actEl = $(actElId);
-  if(!listEl || !subEl || !actEl) return;
-  const q = ($("gs") && $("gs").value || "").toLowerCase().trim();
-  let items = DOCS.filter(d=>d.page===page);
-  if(page==="payroll" || page==="attendance"){
-    items = items.filter(d=>!d.monthKey || d.monthKey===KEY(M));
+function enter(u){ME=u;try{sessionStorage.setItem("pm-user",JSON.stringify(u))}catch(e){}$("lp").value="";$("le").textContent="";route()}
+$("lb").onclick=async()=>{const rawU=$("lu").value.trim(),u=rawU.toLowerCase(),pw=$("lp").value,er=$("le");er.textContent="";if(!u||!pw)return er.textContent="Enter your username and password.";
+ try{
+  const s=await DB.doc("users/"+u).get(),d=s.exists&&s.data();
+  if(d){
+    if(d.disabled)return er.textContent="This user account has been removed.";
+    if(d.hash&&await hash(pw,d.salt)===d.hash)return enter({key:u,name:d.name,role:d.role});
+    return er.textContent="Incorrect username or password.";
   }
-  if(page==="employees" && filterEmpId){
-    items = items.filter(d=>d.empId===filterEmpId);
-  }
-  if(q){
-    items = items.filter(d=>
-      String(d.title||"").toLowerCase().includes(q) ||
-      String(d.fileName||"").toLowerCase().includes(q) ||
-      String(d.empId||"").toLowerCase().includes(q) ||
-      String(d.empName||"").toLowerCase().includes(q) ||
-      String(d.uploadedBy||"").toLowerCase().includes(q)
-    );
-  }
-  const pageLabel = page==="payroll" ? `Payroll (${MN[M]} ${YR})` : page==="attendance" ? `Attendance (${MN[M]} ${YR})` : (filterEmpId ? `Employee ${filterEmpId}` : "Employees Directory");
-  subEl.textContent = `${items.length} attachment(s) shown for ${pageLabel}`;
-  actEl.innerHTML = canAttachDoc(page)
-    ? `<button type="button" class="p" data-att-open="${page}"${filterEmpId?` data-att-emp="${esc(filterEmpId)}"`:""}>+ Attach document</button>`
-    : "";
-  if(!items.length){
-    listEl.innerHTML = `<div class="note">No documents attached for ${esc(pageLabel)} yet.</div>`;
-    return;
-  }
-  listEl.innerHTML = items.map(d=>{
-    const tag = d.empId ? `${esc(d.empId)} · ${esc(d.empName||"")}` : (d.monthKey ? esc(d.monthKey) : "General");
-    const dt = d.uploadedAt ? esc(String(d.uploadedAt).slice(0,10)) : "";
-    return `<div class="att-item">
-      <div class="att-meta">
-        <div class="att-name">${esc(d.title||d.fileName)} <span class="chp" style="margin-left:6px">${tag}</span></div>
-        <div class="att-sub">${esc(d.fileName)} · ${fmtSize(d.size)} · Uploaded by ${esc(d.uploadedBy||"User")}${dt?" on "+dt:""}</div>
-      </div>
-      <div class="att-acts">
-        <button type="button" data-doc-vw="${esc(d.id)}">Preview</button>
-        <button type="button" data-doc-dl="${esc(d.id)}">Download</button>
-        ${canDeleteDoc(d)?`<button type="button" class="d" data-doc-del="${esc(d.id)}">Remove</button>`:""}
-      </div>
-    </div>`;
-  }).join("");
-}
+  const matchKey=BUILTIN_USERS[rawU]?rawU:(BUILTIN_USERS[u]?u:null);
+  if(matchKey&&BUILTIN_USERS[matchKey].pw===pw)return enter({key:matchKey,name:BUILTIN_USERS[matchKey].name,role:BUILTIN_USERS[matchKey].role});
+  return er.textContent="Incorrect username or password.";
+ }catch(x){er.textContent="Sign-in failed. Try again."}};
+$("lp").onkeydown=e=>{if(e.key==="Enter")$("lb").click()};
+$("out").onclick=()=>{ME=null;try{sessionStorage.removeItem("pm-user")}catch(e){}$("bp").hidden=true;renderAll()};
 
-// Enhance employee detail modal with employee-specific documents & quick attach button
-const origOpenV = window.openV;
-window.openV = function(id){
-  if(typeof origOpenV === "function") origOpenV(id);
-  const r = R.find(z=>z.id===id);
-  if(!r) return;
-  const empDocs = DOCS.filter(d=>d.page==="employees" && d.empId===id);
-  const docSummary = empDocs.length
-    ? empDocs.map(d=>`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:4px 0"><span><b>${esc(d.title||d.fileName)}</b> <span class="note">(${esc(d.fileName)}, ${fmtSize(d.size)})</span></span><span class="acts"><button type="button" data-doc-vw="${esc(d.id)}">Preview</button><button type="button" data-doc-dl="${esc(d.id)}">Download</button></span></div>`).join("")
-    : `<span class="note">No documents attached for ${esc(r.name)}.</span>`;
-  $("vb").innerHTML += `<div class="note">Attached docs (${empDocs.length})</div><div>${docSummary}</div>`;
-  if(canAttachDoc("employees")){
-    const vxBtn = $("vf").querySelector("#vx");
-    const attachBtn = document.createElement("button");
-    attachBtn.type = "button";
-    attachBtn.textContent = "+ Attach doc";
-    attachBtn.onclick = ()=>openDocModal("employees", id);
-    if(vxBtn) $("vf").insertBefore(attachBtn, vxBtn);
-    else $("vf").appendChild(attachBtn);
-  }
-};
+const DO='<option value="">All designations</option>'+D.map(d=>`<option>${d}</option>`).join("");$("dept").innerHTML=DO;$("edept").innerHTML=DO;
+const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("pm-theme",t)}catch(e){}document.querySelectorAll(".tm").forEach(b=>b.innerHTML=t==="dark"?SUN:MOON)}
+(function(){let t=null;try{t=localStorage.getItem("pm-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";applyTheme(t)})();
+document.querySelectorAll(".tm").forEach(b=>b.onclick=()=>applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"));
 
-// Enhance renderAll to refresh document lists on active pages
-const origRenderAll = window.renderAll;
-window.renderAll = function(){
-  if(typeof origRenderAll === "function") origRenderAll();
-  if(!ME || !DB || !(LD.r && LD.a)) return;
-  if(V==="p") renderDocSection("payroll", "pdocs-list", "pdocs-sub", "pdocs-act");
-  if(V==="e") renderDocSection("employees", "edocs-list", "edocs-sub", "edocs-act");
-  if(V==="a") renderDocSection("attendance", "adocs-list", "adocs-sub", "adocs-act");
-};
+let PV=false;
+const DL={save({filename,data}){const blob=new Blob([data],{type:filename.endsWith(".pdf")?"application/pdf":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);return Promise.resolve()}};
+const ARTIFACT=()=>window.location.href.split("#")[0],KIND=()=>V==="a"?"attendance":V==="e"?"employees":"payroll";
 
-document.addEventListener("click", e=>{
-  const openB = e.target.closest("[data-att-open]");
-  if(openB){ openDocModal(openB.dataset.attOpen, openB.dataset.attEmp || null); return; }
-  const vwB = e.target.closest("[data-doc-vw]");
-  if(vwB){ previewDoc(vwB.dataset.docVw); return; }
-  const dlB = e.target.closest("[data-doc-dl]");
-  if(dlB){ downloadDoc(dlB.dataset.docDl); return; }
-  const delB = e.target.closest("[data-doc-del]");
-  if(delB){ deleteDoc(delB.dataset.docDel); return; }
-});
+function exportData(kind){const x=X(M);
+ if(kind==="attendance"){const dim=DIM(M);return{title:`Attendance - ${MN[M]} ${YR}`,sheet:"Attendance",head:["Staff ID","Full Name",...Array.from({length:dim},(_,i)=>String(i+1)),"P","ABS","TO","SK","Paid days"],head2:["","",...Array.from({length:dim},(_,i)=>WD[new Date(YR,M,i+1).getDay()]),"","","","",""],money:[],body:x.R.map(r=>{const a=attOf(M,r.id),k=c=>a.filter(y=>y===c).length;return[r.id,r.name,...a,k("P"),k("ABS"),k("TO"),k("SK"),k("P")+k("TO")+k("SK")]})}}
+ if(kind==="employees")return{title:"Employees",sheet:"Employees",head:["Employee ID","Full Names","Phone No","Email Address","Designations","Joining Date","Home Address","Mailing Address","Date of Birth","Gender","Marriage Status","Bank Name","Account Number","Status"],money:[],body:R.map(r=>[r.id,r.name,r.phone||"",r.email||"",r.dept,r.join||"",r.home||"",r.mail||"",r.dob||"",r.gender||"",r.mar||"",r.bank||"",r.acct||"",stOf(r)])};
+ const rows=x.R.map((r,i)=>[i+1,r,calc(r)]);
+ if(kind==="bank"){const b=rows.map(([i,r,c])=>[i,r.id,r.name,r.bank||"",r.acct||"",Math.round(c.net)]);return{title:`Bank schedule - ${MN[M]} ${YR} (amounts in ${x.S.cur==="₦"?"Naira":x.S.cur})`,sheet:"Bank_Schedule",head:["S/N","Staff ID","Full Name","Bank Name","Account Number","Net Payable"],money:[5],body:[...b,["","","TOTAL","","",b.reduce((a,r)=>a+r[5],0)]]}}
+ const body=rows.map(([i,r,c])=>[i,r.id,r.name,r.contractor||CN,r.dept,r.join||"",c.dim,c.pr,c.bp,c.bn,c.ot,c.ph,c.tr,c.fe,c.le,c.gross,c.svc,c.net].map((v,j)=>j>=8?Math.round(v):v)),tot=["","","TOTAL","","","","","",...[8,9,10,11,12,13,14,15,16,17].map(j=>body.reduce((a,r)=>a+r[j],0))];
+ return{title:`Payroll - ${MN[M]} ${YR} (amounts in ${x.S.cur==="₦"?"Naira":x.S.cur})`,sheet:"Payroll",head:["S/N","Staff ID","Full Name","Contractor","Designations","Joining Date","Days in a Month","No of Days Present","Base Fees","Other Benefits","Overtime Allowance","Public Holidays","Transport Allowance","Feeding Allowance","Leave Encashment","Gross Payable",`Service Charge (${SC(x)}%)`,"Net Payable"],money:[8,9,10,11,12,13,14,15,16,17],body:[...body,tot]}}
 
-// Subscribe to docs/main once DB is initialized
-const initTimer = setInterval(()=>{
-  if(typeof DB !== "undefined" && DB && typeof DB.doc === "function"){
-    clearInterval(initTimer);
-    DB.doc("docs/main").onSnapshot(s=>{
-      DOCS = (s && s.exists && s.data() && Array.isArray(s.data().list)) ? s.data().list : [];
-      if(ME && DB && LD.r && LD.a){
-        if(V==="p") renderDocSection("payroll", "pdocs-list", "pdocs-sub", "pdocs-act");
-        if(V==="e") renderDocSection("employees", "edocs-list", "edocs-sub", "edocs-act");
-        if(V==="a") renderDocSection("attendance", "adocs-list", "adocs-sub", "adocs-act");
-      }
+async function doX(kind,fmt){if(!DL)return toast("Downloads are not available in this view.");const d=exportData(kind),fn=`${d.sheet}_${MN[M]}_${YR}`;
+ try{if(fmt==="xlsx"){if(!window.XLSX)return toast("The Excel library did not load. Check your connection.");const ws=XLSX.utils.aoa_to_sheet([d.head,...(d.head2?[d.head2]:[]),...d.body]);ws["!cols"]=d.head.map((h,i)=>({wch:Math.min(40,Math.max(String(h).length,...d.body.slice(0,40).map(r=>String(r[i]==null?"":r[i]).length))+2)}));
+   d.money.forEach(j=>{for(let i=1;i<=d.body.length;i++){const c=ws[XLSX.utils.encode_cell({r:i,c:j})];if(c)c.z="#,##0"}});const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,d.sheet);await DL.save({filename:fn+".xlsx",data:XLSX.write(wb,{bookType:"xlsx",type:"array"})})}
+  else{if(!window.jspdf)return toast("The PDF library did not load. Check your connection.");const doc=new window.jspdf.jsPDF({orientation:"landscape",unit:"pt",format:"a3"});doc.setFontSize(14);doc.text("Ambike Financials Inc.",30,34);doc.setFontSize(10);doc.text(`${d.title}  |  Prepared by ${ME.name}  |  ${new Date().toLocaleDateString("en-GB")}`,30,52);
+   doc.autoTable({head:d.head2?[d.head,d.head2]:[d.head],body:d.body.map(r=>r.map((v,j)=>d.money.includes(j)&&typeof v==="number"?v.toLocaleString("en-NG"):String(v==null?"":v))),startY:64,styles:{fontSize:d.head.length>20?5:7,cellPadding:2,halign:d.head2?"center":"left",valign:"middle"},headStyles:{fillColor:[14,107,92],halign:d.head2?"center":"left",valign:"middle"},columnStyles:d.head2?{0:{halign:"left"},1:{halign:"left"}}:Object.fromEntries(d.money.map(j=>[j,{halign:"right"}]))});await DL.save({filename:fn+".pdf",data:doc.output("arraybuffer")})}
+  toast("File ready.")}catch(e){if(!e||e.code!=="declined")toast("Could not save: "+((e&&e.message)||"error"))}}
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;const k=KIND(),t=b.dataset.x;if(t==="print")location.hash=`print-${k}-${String(M+1).padStart(2,"0")}`;else if(t==="bank")doX("bank","xlsx");else if(t==="stubs")doStubs(null);else doX(k,t)});
+function route(){const m=/^#print-(payroll|attendance|employees)-(\d{1,2})$/.exec(location.hash);PV=!!m;document.body.classList.toggle("pv",PV);["p","e","a"].forEach(k=>{PG[k].s=m?100000:(PG[k].s>=100000?10:PG[k].s);PG[k].n=1});if(m){const mm=+m[2]-1;if(mm>=0&&mm<12){M=mm;$("mo").value=M}V={payroll:"p",attendance:"a",employees:"e"}[m[1]];$("pvl").value=ARTIFACT()+location.hash}renderAll()}
+window.addEventListener("hashchange",route);$("pvk").onclick=()=>{location.hash=""};
+
+/* Generate full 100-staff roster & 2026 attendance records */
+function buildInitial100Data(){
+  const areas=["Ajah, Lagos","Lekki, Lagos","Apapa, Lagos","Yaba, Lagos","Ikeja, Lagos","Victoria Island, Lagos","Surulere, Lagos","Festac, Lagos","Maryland, Lagos","Gbagada, Lagos"];
+  const banks=["Access Bank","GTBank","Zenith Bank","UBA","First Bank","Fidelity Bank"];
+  const list=[];
+  const attNov={}, attDec={};
+  for(let i=1;i<=100;i++){
+    const id="S"+String(i).padStart(3,"0");
+    const role=i<=34?"Junior Driver":(i<=67?"Semi-Senior Driver":"Senior Driver");
+    const joinYr=i%3===0?"2023":"2024";
+    const joinMo=String((i%12)+1).padStart(2,"0");
+    const joinDay=String((i%27)+1).padStart(2,"0");
+    list.push({
+      id,
+      name:`Staff ${String(i).padStart(3,"0")}`,
+      contractor:CN,
+      dept:role,
+      join:`${joinYr}-${joinMo}-${joinDay}`,
+      phone:`+234 800 000 ${String(i).padStart(4,"0")}`,
+      email:`staff${String(i).padStart(3,"0")}@example.com`,
+      home:`${10+i} Sample Street, ${areas[i%areas.length]}`,
+      mail:`${10+i} Sample Street, ${areas[i%areas.length]}`,
+      dob:`19${84+(i%14)}-${String((i%12)+1).padStart(2,"0")}-${String((i%28)+1).padStart(2,"0")}`,
+      gender:i%7===0?"Female":"Male",
+      mar:i%4===0?"Single":"Married",
+      bank:banks[i%banks.length],
+      acct:`012345${String(1000+i)}`,
+      tr:0
     });
+    // November 2026 (30 days)
+    const nov=Array(30).fill("P");
+    if(i%6===1) nov[1]="TO";
+    if(i%8===3){ nov[17]="B"; nov[23]="B"; }
+    if(i%11===5) nov[17]="B";
+    if(i%9===0) nov[19]="K";
+    attNov[id]=nov.join("");
+
+    // December 2026 (Days 1..9 marked, days 10..31 blank '-' so Attendance staff can mark today)
+    const dec=Array(31).fill("-");
+    for(let d=0;d<Math.min(TD,31);d++){
+      dec[d]="P";
+      if(d===TD-1 && (i===3||i===18)) dec[d]="T";
+      if(d===TD-1 && (i===12||i===29)) dec[d]="K";
+      if(d===TD-1 && (i===45||i===62)) dec[d]="B";
+    }
+    attDec[id]=dec.join("");
   }
-}, 50);
+  return{
+    "roster/main":{list},
+    "config/main":{S:defS},
+    "att/2026-11":attNov,
+    "att/2026-12":attDec,
+    "months/2026-11":{approved:true,byName:"Admin",at:"2026-12-08T08:30:00Z",snap:null}
+  };
+}
+
+function initLocalStore(){
+  const SK="ambike_payroll_100_v1";
+  let raw=null;try{raw=JSON.parse(localStorage.getItem(SK))}catch(e){}
+  const data=raw||buildInitial100Data();
+  if(!raw){try{localStorage.setItem(SK,JSON.stringify(data))}catch(e){}}
+  const subs={};
+  const save=()=>{try{localStorage.setItem(SK,JSON.stringify(data))}catch(e){}};
+  const notify=prefix=>Object.entries(subs).forEach(([k,fns])=>{if(k===prefix||k.startsWith(prefix+"/"))fns.forEach(fn=>fn())});
+  return{
+    doc(path){
+      return{
+        async get(){return{exists:path in data,data:()=>JSON.parse(JSON.stringify(data[path]||null))}},
+        async set(val){data[path]=JSON.parse(JSON.stringify(val));save();notify(path);notify(path.split("/")[0])},
+        async update(val){data[path]={...(data[path]||{}),...JSON.parse(JSON.stringify(val))};save();notify(path);notify(path.split("/")[0])},
+        async delete(){delete data[path];save();notify(path);notify(path.split("/")[0])},
+        onSnapshot(cb){
+          const run=()=>cb({exists:path in data,data:()=>JSON.parse(JSON.stringify(data[path]||null))});
+          (subs[path]=subs[path]||[]).push(run);run();
+        }
+      };
+    },
+    collection(col){
+      return{
+        onSnapshot(cb){
+          const run=()=>{
+            const docs=Object.keys(data).filter(k=>k.startsWith(col+"/")).map(k=>({id:k.slice(col.length+1),data:()=>JSON.parse(JSON.stringify(data[k]))}));
+            cb({docs});
+          };
+          (subs[col]=subs[col]||[]).push(run);run();
+        }
+      };
+    }
+  };
+}
+
+(()=>{
+  DB=initLocalStore();
+  const er=e=>{$("mt").textContent="Could not load data: "+((e&&e.message)||"error")};
+  DB.doc("roster/main").onSnapshot(s=>{R=s.exists?(s.data().list||[]):[];LD.r=1;sched()},er);
+  DB.doc("config/main").onSnapshot(s=>{if(s.exists)S={...defS,...s.data().S};sched()},er);
+  DB.collection("att").onSnapshot(sn=>{AT={};sn.docs.forEach(d=>AT[d.id]=d.data());LD.a=1;sched()},er);
+  DB.collection("months").onSnapshot(sn=>{MO={};sn.docs.forEach(d=>MO[d.id]=d.data());sched()},er);
+  DB.collection("users").onSnapshot(sn=>{USERS={};sn.docs.forEach(d=>USERS[d.id]=d.data());if($("ud").open)renderUsers()},er);
+  let saved=null;try{saved=JSON.parse(sessionStorage.getItem("pm-user"))}catch(e){}
+  if(saved&&saved.role)enter(saved);
+  else renderAll();
 })();
 </script></body></html>
