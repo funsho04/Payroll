@@ -109,7 +109,7 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <main id="vp" hidden>
 <div class="ph"><h1 id="pt"></h1><p>Manage, review, and export staff payroll payments and breakdown</p></div>
 <div class="ban" id="pbn"></div>
-<div class="acts"><button data-x="xlsx"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Excel</button><button data-x="pdf"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>PDF</button><button data-x="print"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print view</button><button data-x="bank">Export Bank Schedule</button><button data-x="stubs" id="bst"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>All pay stubs (PDF)</button></div>
+<div class="acts"><button data-x="xlsx"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Excel</button><button data-x="pdf"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>PDF</button><button data-x="print"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print view</button><button data-x="bank">Export Bank Schedule</button><button data-x="stubs" id="bst"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>All pay stubs (PDF)</button><span id="top-pdocs-act"></span></div>
 <div class="flt"><div><select id="dept"></select><small>Junior, Semi-Senior, Senior Driver</small></div><div><select id="abs"><option value="">All attendance</option><option value="1">Absent only</option></select><small>Filter by absent, full attendance</small></div></div>
 <div class="kps" id="pk"></div>
 <section class="card"><div class="wrap"><table><thead><tr><th>S/N</th><th>Staff ID</th><th>Full Name</th><th>Contractor</th><th>Designations</th><th>Joining Date</th><th class="n">Days in a Month</th><th class="n">No of Days Present</th><th class="n">Base Fees</th><th class="n">Other Benefits</th><th class="n">Overtime Allowance</th><th class="n">Public Holidays</th><th class="n">Transport Allowance</th><th class="n">Feeding Allowance</th><th class="n">Leave Encashment</th><th class="n">Gross Payable</th><th class="n" id="thsc">Service Charge</th><th class="n">Net Payable</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div id="pg1"></div></section>
@@ -121,7 +121,7 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <!-- EMPLOYEES PAGE (Add Staff button located here) -->
 <main id="ve" hidden>
 <div class="ph"><h1>Employees Directory</h1><p>Manage staff records, designations, contact and bank details. Use search or filters to query.</p></div>
-<div class="acts"><button data-x="xlsx"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Excel</button><button data-x="pdf"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>PDF</button><button data-x="print"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print view</button><button class="p" id="add" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add staff</button><span class="sp"></span><select id="edept"></select><select id="est"><option value="">Status: All</option><option value="Active">Status: Active</option><option value="On Leave">Status: On Leave</option></select></div>
+<div class="acts"><button data-x="xlsx"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Excel</button><button data-x="pdf"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>PDF</button><button data-x="print"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print view</button><button class="p" id="add" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add staff</button><button class="p" id="imp-emp-btn" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></svg>Import Excel</button><span id="top-edocs-act"></span><span class="sp"></span><select id="edept"></select><select id="est"><option value="">Status: All</option><option value="Active">Status: Active</option><option value="On Leave">Status: On Leave</option></select></div>
 <section class="card"><div class="sts" id="est2"></div></section>
 <section class="card"><div class="wrap"><table><thead><tr><th>Employee ID</th><th>Full Names</th><th>Phone No</th><th>Email Address</th><th>Designations</th><th>Joining Date</th><th>Home Address</th><th>Mailing Address</th><th>Date of Birth</th><th>Gender</th><th>Marriage Status</th><th>Bank Name</th><th>Account Number</th><th>Status</th><th>Actions</th></tr></thead><tbody id="etb"></tbody></table></div><div id="pg2"></div></section>
 
@@ -132,7 +132,7 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <main id="va" hidden>
 <div class="ph"><h1 id="at"></h1><p>Track and record daily staff attendance, leaves, and absences</p></div>
 <div class="ban" id="abn"></div>
-<div class="acts"><button data-x="xlsx"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Excel</button><button data-x="pdf"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>PDF</button><button data-x="print"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print view</button><button class="p" id="imp-att-btn" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></svg>Import Excel</button><span class="sp"></span><label style="display:flex;gap:8px;align-items:center;flex-direction:row">Mark all present for day: <input id="bd" type="number" min="1" style="width:80px"></label><button id="ba">Apply (blank cells only)</button></div>
+<div class="acts"><button data-x="xlsx"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Excel</button><button data-x="pdf"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>PDF</button><button data-x="print"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print view</button><button class="p" id="imp-att-btn" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></svg>Import Excel</button><span id="top-adocs-act"></span><span class="sp"></span><label style="display:flex;gap:8px;align-items:center;flex-direction:row">Mark all present for day: <input id="bd" type="number" min="1" style="width:80px"></label><button id="ba">Apply (blank cells only)</button></div>
 <div class="hint"><span class="note" id="ah"></span><span class="chp ok">P Present</span><span class="chp" style="color:var(--rd)">ABS Absent</span><span class="chp" style="color:#1849a9">TO Time off</span><span class="chp wn">SK Sick</span></div>
 <section class="card"><div class="wrap"><table class="att"><thead id="ath"></thead><tbody id="atb"></tbody></table></div><div id="pg3"></div><p class="note" id="asum"></p></section>
 
@@ -785,9 +785,16 @@ function renderDocSection(page, listElId, subElId, actElId){
       : (empObj ? `${empObj.name} (${empObj.id})` : "All Employees");
 
   subEl.textContent = `${items.length} document(s) shown for ${pageLabel}`;
-  actEl.innerHTML = canAttachDoc(page)
+  const btnHtml = canAttachDoc(page)
     ? `<button type="button" class="p" data-att-open="${page}"${filterEmpId?` data-att-emp="${esc(filterEmpId)}"`:""}>+ Attach document</button>`
     : "";
+  const topActEl = $("top-" + actElId);
+  if(topActEl){
+    topActEl.innerHTML = btnHtml;
+    actEl.innerHTML = "";
+  }else{
+    actEl.innerHTML = btnHtml;
+  }
 
   if(!items.length){
     listEl.innerHTML = `<div class="note">No documents attached for ${esc(pageLabel)} yet.</div>`;
@@ -1173,6 +1180,299 @@ window.renderAll = function(){
 
 if($("imp-att-btn")){
   $("imp-att-btn").addEventListener("click", openImportAttModal);
+}
+
+
+/* --- BULK EMPLOYEES EXCEL / CSV IMPORT --- */
+const impEmpDlg = document.createElement("dialog");
+impEmpDlg.id = "ie";
+impEmpDlg.innerHTML = `<h2>Import Employees from Excel</h2>
+<p class="note">Upload an Excel (.xlsx, .xls) or CSV file to add new employees or update existing staff records in bulk.</p>
+<div class="hint" style="margin:8px 0">
+  <span class="note">Need the column format? Download the ready-to-fill Employees template:</span>
+  <button type="button" id="ie-tpl" style="padding:6px 11px;font-size:12px">Download Excel Template</button>
+</div>
+<div class="g" style="margin-top:10px">
+  <label style="grid-column:1/-1">Select Employees Excel / CSV file<input id="ie-file" type="file" accept=".xlsx,.xls,.csv"></label>
+  <label>Duplicate Staff ID handling
+    <select id="ie-mode">
+      <option value="upsert">Add new &amp; update matching Staff IDs</option>
+      <option value="skip">Add new Staff IDs only (skip existing)</option>
+    </select>
+  </label>
+  <label>Required columns
+    <input readonly value="Employee ID (or Staff ID), Full Names">
+  </label>
+</div>
+<div id="ie-preview" class="card" style="margin-top:10px;padding:12px;background:var(--hd)" hidden></div>
+<p class="note" id="ie-err" style="color:var(--rd);margin:8px 0 0"></p>
+<div class="row">
+  <button type="button" id="ie-cx">Cancel</button>
+  <button class="p" type="button" id="ie-sv" disabled>Import Employees</button>
+</div>`;
+document.body.appendChild(impEmpDlg);
+
+let parsedEmpImport = null;
+
+function normDateStr(val){
+  if(val == null || val === "") return "";
+  if(typeof val === "number" && val > 20000 && val < 90000){
+    const dt = new Date(Math.round((val - 25569) * 86400 * 1000));
+    if(!isNaN(dt)){
+      return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth()+1).padStart(2,"0")}-${String(dt.getUTCDate()).padStart(2,"0")}`;
+    }
+  }
+  const s = String(val).trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const dmy = /^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/.exec(s);
+  if(dmy){
+    return `${dmy[3]}-${dmy[2].padStart(2,"0")}-${dmy[1].padStart(2,"0")}`;
+  }
+  const dt = new Date(s);
+  if(!isNaN(dt)){
+    return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
+  }
+  return s;
+}
+
+function normDept(val){
+  const s = String(val == null ? "" : val).trim();
+  if(!s) return D[0];
+  const exact = D.find(d=>d.toLowerCase()===s.toLowerCase());
+  if(exact) return exact;
+  if(/semi/i.test(s)) return "Semi-Senior Driver";
+  if(/senior/i.test(s)) return "Senior Driver";
+  if(/junior/i.test(s)) return "Junior Driver";
+  return s;
+}
+
+function downloadEmployeesTemplate(){
+  if(!window.XLSX) return toast("The Excel library did not load. Check your connection.");
+  const head = ["Employee ID","Full Names","Contractor","Designations","Joining Date","Phone No","Email Address","Home Address","Mailing Address","Date of Birth","Gender","Marriage Status","Bank Name","Account Number","Transport Allowance"];
+  const nextNum = R.length + 1;
+  const sample1 = ["S"+String(nextNum).padStart(3,"0"), "Adebayo Ogunleye", CN, "Junior Driver", "2026-12-01", "+234 801 234 5678", "adebayo.o@example.com", "15 Admiralty Way, Lekki, Lagos", "15 Admiralty Way, Lekki, Lagos", "1992-05-14", "Male", "Married", "GTBank", "0123459901", 0];
+  const sample2 = ["S"+String(nextNum+1).padStart(3,"0"), "Chidinma Okafor", CN, "Senior Driver", "2026-12-01", "+234 802 345 6789", "chidinma.o@example.com", "22 Allen Avenue, Ikeja, Lagos", "22 Allen Avenue, Ikeja, Lagos", "1989-11-03", "Female", "Single", "Access Bank", "0123459902", 0];
+  const ws = XLSX.utils.aoa_to_sheet([head, sample1, sample2]);
+  ws["!cols"] = head.map(h=>({wch:Math.max(16, h.length + 4)}));
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Employees");
+  const guide = XLSX.utils.aoa_to_sheet([
+    ["Ambike Financials Inc. — New Employees Import Guide"],
+    ["Instructions", "Fill one employee per row on the Employees sheet. Replace the two sample rows with your new staff."],
+    ["Employee ID", "Required unique ID (letters, numbers, - and _ only, e.g. S101)."],
+    ["Full Names", "Required full name of the employee."],
+    ["Designations", "Junior Driver, Semi-Senior Driver, or Senior Driver."],
+    ["Dates", "Use YYYY-MM-DD format (e.g. 2026-12-01)."]
+  ]);
+  guide["!cols"] = [{wch:18}, {wch:72}];
+  XLSX.utils.book_append_sheet(wb, guide, "Instructions");
+  const data = XLSX.write(wb, {bookType:"xlsx", type:"array"});
+  DL.save({filename:`Employees_Import_Template_${YR}.xlsx`, data});
+  toast("Employees template downloaded.");
+}
+
+function openImportEmpModal(){
+  if(!ADMIN()) return toast("Only Admin can import employees.");
+  parsedEmpImport = null;
+  $("ie-file").value = "";
+  $("ie-preview").hidden = true;
+  $("ie-preview").innerHTML = "";
+  $("ie-err").textContent = "";
+  $("ie-sv").disabled = true;
+  $("ie").showModal();
+}
+
+$("ie-tpl").addEventListener("click", downloadEmployeesTemplate);
+$("ie-cx").addEventListener("click", ()=>{ $("ie").close(); parsedEmpImport = null; });
+
+$("ie-file").addEventListener("change", async ()=>{
+  const f = $("ie-file").files && $("ie-file").files[0];
+  $("ie-err").textContent = "";
+  $("ie-preview").hidden = true;
+  $("ie-sv").disabled = true;
+  parsedEmpImport = null;
+  if(!f) return;
+  if(!window.XLSX){
+    $("ie-err").textContent = "The Excel library did not load. Check your connection.";
+    return;
+  }
+  try{
+    const buf = await f.arrayBuffer();
+    const wb = XLSX.read(buf, {type:"array"});
+    const sheetName = wb.SheetNames.find(nm=>nm.toLowerCase()==="employees") || wb.SheetNames[0];
+    const ws = wb.Sheets[sheetName];
+    const grid = XLSX.utils.sheet_to_json(ws, {header:1, defval:""});
+    if(!grid.length) throw new Error("The selected spreadsheet is empty.");
+
+    const colMatchers = {
+      id: /^(employee\s*id|staff\s*id|emp\s*id|id)$/i,
+      name: /^(full\s*names?|employee\s*name|staff\s*name|name)$/i,
+      contractor: /^contractor$/i,
+      dept: /^(designations?|designation|role|department|dept)$/i,
+      join: /^(joining\s*date|join\s*date|hire\s*date|start\s*date)$/i,
+      phone: /^(phone\s*no\.?|phone\s*number|phone|mobile|telephone)$/i,
+      email: /^(email\s*address|email|e-mail)$/i,
+      home: /^(home\s*address|address)$/i,
+      mail: /^(mailing\s*address|postal\s*address)$/i,
+      dob: /^(date\s*of\s*birth|dob|birth\s*date)$/i,
+      gender: /^(gender|sex)$/i,
+      mar: /^(marriage\s*status|marital\s*status)$/i,
+      bank: /^(bank\s*name|bank)$/i,
+      acct: /^(account\s*number|account\s*no\.?|acct\s*no\.?|acct)$/i,
+      tr: /^(transport\s*allowance|transport)$/i
+    };
+
+    let headerIdx = -1;
+    let colMap = {};
+    for(let r=0; r<Math.min(grid.length, 10); r++){
+      const row = grid[r].map(c=>String(c==null?"":c).trim());
+      const map = {};
+      row.forEach((cell, ci)=>{
+        Object.entries(colMatchers).forEach(([key, rx])=>{
+          if(!(key in map) && rx.test(cell)) map[key] = ci;
+        });
+      });
+      if("id" in map && "name" in map){
+        headerIdx = r;
+        colMap = map;
+        break;
+      }
+    }
+
+    if(headerIdx < 0){
+      throw new Error("Could not find 'Employee ID' (or 'Staff ID') and 'Full Names' columns. Please use the Excel template.");
+    }
+
+    const existingIds = new Set(R.map(r=>String(r.id).trim().toUpperCase()));
+    const seenInFile = new Set();
+    const records = [];
+    const skippedRows = [];
+
+    for(let r=headerIdx+1; r<grid.length; r++){
+      const row = grid[r];
+      if(!row || !row.length) continue;
+      const get = k => (k in colMap && row[colMap[k]] != null) ? String(row[colMap[k]]).trim() : "";
+      const id = get("id");
+      const name = get("name");
+      if(!id && !name) continue;
+      if(!id || !name){
+        skippedRows.push(`Row ${r+1}: missing ID or Name`);
+        continue;
+      }
+      if(!/^[A-Za-z0-9_-]+$/.test(id)){
+        skippedRows.push(`Row ${r+1} (${id}): invalid ID characters`);
+        continue;
+      }
+      const upId = id.toUpperCase();
+      if(seenInFile.has(upId)){
+        skippedRows.push(`Row ${r+1} (${id}): duplicate ID inside file`);
+        continue;
+      }
+      seenInFile.add(upId);
+
+      const rawAcct = (colMap.acct != null && row[colMap.acct] != null) ? String(row[colMap.acct]).trim() : "";
+      const rec = {
+        id,
+        name,
+        contractor: get("contractor") || CN,
+        dept: normDept(get("dept")),
+        join: normDateStr(colMap.join != null ? row[colMap.join] : ""),
+        phone: get("phone"),
+        email: get("email"),
+        home: get("home"),
+        mail: get("mail") || get("home"),
+        dob: normDateStr(colMap.dob != null ? row[colMap.dob] : ""),
+        gender: get("gender") || "Male",
+        mar: get("mar") || "Single",
+        bank: get("bank"),
+        acct: rawAcct,
+        tr: Number(get("tr").replace(/,/g,"")) || 0,
+        _isExisting: existingIds.has(upId)
+      };
+      records.push(rec);
+    }
+
+    if(!records.length){
+      throw new Error("No valid employee rows were found in the spreadsheet.");
+    }
+
+    const newCount = records.filter(r=>!r._isExisting).length;
+    const updCount = records.filter(r=>r._isExisting).length;
+    parsedEmpImport = { records, newCount, updCount, skippedRows };
+
+    const warnHtml = skippedRows.length
+      ? `<div style="color:var(--wn);margin-top:4px">Skipped ${skippedRows.length} invalid row(s): ${esc(skippedRows.slice(0,5).join("; "))}${skippedRows.length>5?"…":""}</div>`
+      : "";
+
+    $("ie-preview").innerHTML = `<b>Ready to import from “${esc(f.name)}”</b>
+      <div class="note" style="margin-top:4px">Found <b>${records.length}</b> valid employee(s): <b>${newCount}</b> new, <b>${updCount}</b> matching existing Staff IDs.</div>${warnHtml}`;
+    $("ie-preview").hidden = false;
+    $("ie-sv").disabled = false;
+  }catch(err){
+    $("ie-err").textContent = err.message || "Could not parse spreadsheet.";
+  }
+});
+
+$("ie-sv").addEventListener("click", async ()=>{
+  if(!parsedEmpImport || !ADMIN()) return;
+  const mode = $("ie-mode").value;
+  const byUpId = new Map(R.map(r=>[String(r.id).trim().toUpperCase(), r]));
+  let added = 0, updated = 0;
+
+  parsedEmpImport.records.forEach(rec=>{
+    const clean = { ...rec };
+    delete clean._isExisting;
+    const upId = clean.id.toUpperCase();
+    if(byUpId.has(upId)){
+      if(mode === "upsert"){
+        const prev = byUpId.get(upId);
+        byUpId.set(upId, {
+          ...prev,
+          ...clean,
+          join: clean.join || prev.join,
+          phone: clean.phone || prev.phone,
+          email: clean.email || prev.email,
+          home: clean.home || prev.home,
+          mail: clean.mail || prev.mail,
+          dob: clean.dob || prev.dob,
+          bank: clean.bank || prev.bank,
+          acct: clean.acct || prev.acct
+        });
+        updated++;
+      }
+    }else{
+      byUpId.set(upId, clean);
+      added++;
+    }
+  });
+
+  if(!added && !updated){
+    toast("No new employees to import (all IDs already exist).");
+    $("ie").close();
+    return;
+  }
+
+  const nextList = Array.from(byUpId.values());
+  try{
+    await DB.doc("roster/main").set({ list: nextList });
+    $("ie").close();
+    parsedEmpImport = null;
+    toast(`Employees imported: ${added} added${updated?`, ${updated} updated`:""}.`);
+    renderAll();
+  }catch(err){
+    fail(err);
+  }
+});
+
+const prevRenderAllWithEmpImp = window.renderAll;
+window.renderAll = function(){
+  if(typeof prevRenderAllWithEmpImp === "function") prevRenderAllWithEmpImp();
+  const impEmpBtn = $("imp-emp-btn");
+  if(impEmpBtn) impEmpBtn.hidden = !ADMIN();
+};
+
+if($("imp-emp-btn")){
+  $("imp-emp-btn").addEventListener("click", openImportEmpModal);
 }
 
 })();
