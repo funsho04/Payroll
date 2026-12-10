@@ -132,7 +132,7 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <main id="va" hidden>
 <div class="ph"><h1 id="at"></h1><p>Track and record daily staff attendance, leaves, and absences</p></div>
 <div class="ban" id="abn"></div>
-<div class="acts"><button data-x="xlsx"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Excel</button><button data-x="pdf"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>PDF</button><button data-x="print"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print view</button><span class="sp"></span><label style="display:flex;gap:8px;align-items:center;flex-direction:row">Mark all present for day: <input id="bd" type="number" min="1" style="width:80px"></label><button id="ba">Apply (blank cells only)</button></div>
+<div class="acts"><button data-x="xlsx"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Excel</button><button data-x="pdf"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>PDF</button><button data-x="print"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print view</button><button class="p" id="imp-att-btn" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></svg>Import Excel</button><span class="sp"></span><label style="display:flex;gap:8px;align-items:center;flex-direction:row">Mark all present for day: <input id="bd" type="number" min="1" style="width:80px"></label><button id="ba">Apply (blank cells only)</button></div>
 <div class="hint"><span class="note" id="ah"></span><span class="chp ok">P Present</span><span class="chp" style="color:var(--rd)">ABS Absent</span><span class="chp" style="color:#1849a9">TO Time off</span><span class="chp wn">SK Sick</span></div>
 <section class="card"><div class="wrap"><table class="att"><thead id="ath"></thead><tbody id="atb"></tbody></table></div><div id="pg3"></div><p class="note" id="asum"></p></section>
 
@@ -924,5 +924,256 @@ const initTimer = setInterval(()=>{
     });
   }
 }, 50);
+
+/* --- BULK ATTENDANCE EXCEL / CSV IMPORT --- */
+const impDlg = document.createElement("dialog");
+impDlg.id = "ia";
+impDlg.innerHTML = `<h2 id="iat">Import Attendance from Excel</h2>
+<p class="note" id="ia-sub"></p>
+<div class="hint" style="margin:8px 0">
+  <span class="note">Download the monthly template, fill daily codes, and upload (.xlsx, .xls, or .csv):</span>
+  <button type="button" id="ia-tpl" style="padding:6px 11px;font-size:12px">Download Excel Template</button>
+</div>
+<div class="g" style="margin-top:10px">
+  <label style="grid-column:1/-1">Select Attendance Excel / CSV file<input id="ia-file" type="file" accept=".xlsx,.xls,.csv"></label>
+  <label>Import mode
+    <select id="ia-mode">
+      <option value="overwrite">Overwrite all days present in file</option>
+      <option value="blanks">Fill blank cells only (keep existing marks)</option>
+    </select>
+  </label>
+  <label>Valid cell codes
+    <input readonly value="P, ABS (or B), TO (or T), SK (or K), blank">
+  </label>
+</div>
+<div id="ia-preview" class="card" style="margin-top:10px;padding:12px;background:var(--hd)" hidden></div>
+<p class="note" id="ia-err" style="color:var(--rd);margin:8px 0 0"></p>
+<div class="row">
+  <button type="button" id="ia-cx">Cancel</button>
+  <button class="p" type="button" id="ia-sv" disabled>Apply Import</button>
+</div>`;
+document.body.appendChild(impDlg);
+
+let parsedImport = null;
+
+function canBulkImportAtt(){
+  if(!ME) return false;
+  if(ADMIN()) return true;
+  if(TL() && !closed(M)) return true;
+  return false;
+}
+
+function normalizeAttCode(val){
+  const s = String(val == null ? "" : val).trim().toUpperCase();
+  if(!s || s === "-" || s === "·" || s === "NONE" || s === "BLANK") return "";
+  if(s === "P" || s === "PRESENT") return "P";
+  if(s === "ABS" || s === "A" || s === "B" || s === "ABSENT") return "ABS";
+  if(s === "TO" || s === "T" || s === "TIME OFF" || s === "TIMEOFF" || s === "LEAVE") return "TO";
+  if(s === "SK" || s === "K" || s === "S" || s === "SICK") return "SK";
+  return null;
+}
+
+function downloadAttendanceTemplate(){
+  if(!window.XLSX) return toast("The Excel library did not load. Check your connection.");
+  const x = X(M);
+  const dim = DIM(M);
+  const head1 = ["Staff ID", "Full Name", ...Array.from({length:dim}, (_,i)=>String(i+1))];
+  const head2 = ["", "", ...Array.from({length:dim}, (_,i)=>WD[new Date(YR,M,i+1).getDay()])];
+  const rows = x.R.map(r => [r.id, r.name, ...attOf(M, r.id)]);
+  const ws = XLSX.utils.aoa_to_sheet([head1, head2, ...rows]);
+  ws["!cols"] = [{wch:12}, {wch:26}, ...Array.from({length:dim}, ()=>({wch:5}))];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Attendance");
+  const guide = XLSX.utils.aoa_to_sheet([
+    ["Ambike Financials Inc. — Monthly Attendance Import Guide"],
+    ["Month", `${MN[M]} ${YR}`],
+    ["Instructions", "Enter daily attendance codes in columns 1 to " + dim + ". Leave a cell blank if unmarked."],
+    ["Code", "Meaning"],
+    ["P", "Present (Paid)"],
+    ["ABS", "Absent (Unpaid)"],
+    ["TO", "Time Off / Annual Leave (Paid)"],
+    ["SK", "Sick Leave (Paid)"]
+  ]);
+  guide["!cols"] = [{wch:18}, {wch:62}];
+  XLSX.utils.book_append_sheet(wb, guide, "Instructions");
+  const data = XLSX.write(wb, {bookType:"xlsx", type:"array"});
+  DL.save({filename:`Attendance_Template_${MN[M]}_${YR}.xlsx`, data});
+  toast("Attendance template downloaded.");
+}
+
+function openImportAttModal(){
+  if(!canBulkImportAtt()){
+    return toast(closed(M) ? "This month is locked. Only an Admin can import into a locked month." : "Only Admin or Team lead can import full-month attendance.");
+  }
+  parsedImport = null;
+  $("iat").textContent = `Import Full Attendance — ${MN[M]} ${YR}`;
+  $("ia-sub").textContent = `Target period: ${MN[M]} ${YR} (${DIM(M)} days · ${X(M).R.length} staff). Supports files exported from this portal or the Excel template.`;
+  $("ia-file").value = "";
+  $("ia-preview").hidden = true;
+  $("ia-preview").innerHTML = "";
+  $("ia-err").textContent = "";
+  $("ia-sv").disabled = true;
+  $("ia").showModal();
+}
+
+$("ia-tpl").addEventListener("click", downloadAttendanceTemplate);
+$("ia-cx").addEventListener("click", ()=>{ $("ia").close(); parsedImport = null; });
+
+$("ia-file").addEventListener("change", async ()=>{
+  const f = $("ia-file").files && $("ia-file").files[0];
+  $("ia-err").textContent = "";
+  $("ia-preview").hidden = true;
+  $("ia-sv").disabled = true;
+  parsedImport = null;
+  if(!f) return;
+  if(!window.XLSX){
+    $("ia-err").textContent = "The Excel library did not load. Check your connection.";
+    return;
+  }
+  try{
+    const buf = await f.arrayBuffer();
+    const wb = XLSX.read(buf, {type:"array"});
+    const sheetName = wb.SheetNames.find(nm=>nm.toLowerCase()==="attendance") || wb.SheetNames[0];
+    const ws = wb.Sheets[sheetName];
+    const grid = XLSX.utils.sheet_to_json(ws, {header:1, defval:""});
+    if(!grid.length) throw new Error("The selected spreadsheet is empty.");
+
+    const dim = DIM(M);
+    let headerIdx = -1;
+    let idCol = 0;
+    let dayCols = {};
+
+    for(let r=0; r<Math.min(grid.length, 10); r++){
+      const row = grid[r].map(c=>String(c==null?"":c).trim());
+      const foundDays = {};
+      row.forEach((cell, ci)=>{
+        const mDay = /^(?:day\s*)?(\d{1,2})$/i.exec(cell);
+        if(mDay){
+          const dn = +mDay[1];
+          if(dn >= 1 && dn <= dim && !(dn in foundDays)) foundDays[dn] = ci;
+        }
+      });
+      if(Object.keys(foundDays).length >= Math.min(7, dim)){
+        headerIdx = r;
+        dayCols = foundDays;
+        const foundIdCol = row.findIndex(c=>/^(staff\s*id|employee\s*id|emp\s*id|id)$/i.test(c));
+        idCol = foundIdCol >= 0 ? foundIdCol : 0;
+        break;
+      }
+    }
+
+    if(headerIdx < 0){
+      throw new Error(`Could not detect day columns (1 to ${dim}) in the header row. Please use the Excel template.`);
+    }
+
+    const rosterMap = new Map(X(M).R.map(r=>[String(r.id).trim().toUpperCase(), r]));
+    const updates = {};
+    const unknownIds = [];
+    const invalidCells = [];
+    let matchedStaff = 0;
+    let totalCells = 0;
+
+    for(let r=headerIdx+1; r<grid.length; r++){
+      const row = grid[r];
+      if(!row || !row.length) continue;
+      const rawId = String(row[idCol]==null?"":row[idCol]).trim();
+      if(!rawId) continue;
+      if(/^(total|summary|sun|mon|tue|wed|thu|fri|sat)$/i.test(rawId)) continue;
+
+      const staff = rosterMap.get(rawId.toUpperCase());
+      if(!staff){
+        unknownIds.push(rawId);
+        continue;
+      }
+
+      const dayMap = {};
+      Object.entries(dayCols).forEach(([dnStr, ci])=>{
+        const dn = +dnStr;
+        const norm = normalizeAttCode(row[ci]);
+        if(norm === null){
+          invalidCells.push(`${staff.id} Day ${dn}: "${row[ci]}"`);
+        }else{
+          dayMap[dn - 1] = norm;
+          totalCells++;
+        }
+      });
+      updates[staff.id] = dayMap;
+      matchedStaff++;
+    }
+
+    if(!matchedStaff){
+      throw new Error("No matching Staff IDs from the current roster were found in the file.");
+    }
+
+    parsedImport = { updates, matchedStaff, totalCells, dayCount: Object.keys(dayCols).length, unknownIds, invalidCells };
+
+    const warnHtml = [
+      unknownIds.length ? `<div style="color:var(--wn);margin-top:4px">Skipped ${unknownIds.length} unknown Staff ID(s): ${esc(unknownIds.slice(0,8).join(", "))}${unknownIds.length>8?"…":""}</div>` : "",
+      invalidCells.length ? `<div style="color:var(--rd);margin-top:4px">Found ${invalidCells.length} unrecognized cell value(s) (will be skipped): ${esc(invalidCells.slice(0,6).join("; "))}${invalidCells.length>6?"…":""}</div>` : ""
+    ].join("");
+
+    $("ia-preview").innerHTML = `<b>Ready to import from “${esc(f.name)}”</b>
+      <div class="note" style="margin-top:4px">Matched <b>${matchedStaff}</b> staff across <b>${Object.keys(dayCols).length}</b> day column(s) (${totalCells} valid day cells).</div>${warnHtml}`;
+    $("ia-preview").hidden = false;
+    $("ia-sv").disabled = false;
+  }catch(err){
+    $("ia-err").textContent = err.message || "Could not parse spreadsheet.";
+  }
+});
+
+$("ia-sv").addEventListener("click", async ()=>{
+  if(!parsedImport || !canBulkImportAtt()) return;
+  const mode = $("ia-mode").value;
+  const k = KEY(M);
+  const patch = {};
+  let changedCells = 0;
+
+  Object.entries(parsedImport.updates).forEach(([empId, dayMap])=>{
+    const chars = strOf(M, empId).split("");
+    let empChanged = false;
+    Object.entries(dayMap).forEach(([dIdxStr, code])=>{
+      const dIdx = +dIdxStr;
+      if(mode === "blanks" && chars[dIdx] !== "-") return;
+      const encChar = ENC[code] || "-";
+      if(chars[dIdx] !== encChar){
+        chars[dIdx] = encChar;
+        empChanged = true;
+        changedCells++;
+      }
+    });
+    if(empChanged){
+      patch[empId] = chars.join("");
+    }
+  });
+
+  if(!Object.keys(patch).length){
+    toast("No new attendance changes to apply.");
+    $("ia").close();
+    return;
+  }
+
+  AT[k] = { ...(AT[k] || {}), ...patch };
+  try{
+    await DB.doc("att/" + k).update(patch);
+    $("ia").close();
+    parsedImport = null;
+    toast(`Imported attendance for ${Object.keys(patch).length} staff (${changedCells} day cells updated).`);
+    renderAll();
+  }catch(err){
+    fail(err);
+  }
+});
+
+const prevRenderAllWithDocs = window.renderAll;
+window.renderAll = function(){
+  if(typeof prevRenderAllWithDocs === "function") prevRenderAllWithDocs();
+  const impBtn = $("imp-att-btn");
+  if(impBtn) impBtn.hidden = !canBulkImportAtt();
+};
+
+if($("imp-att-btn")){
+  $("imp-att-btn").addEventListener("click", openImportAttModal);
+}
+
 })();
 </script></body></html>
