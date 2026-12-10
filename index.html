@@ -297,7 +297,7 @@ function renderOv(){const x=X(M),rows=x.R,all=rows.map(r=>({r,c:calc(r)})),sum=f
  for(let d=0;d<dim;d++){let pd=0,mk=0;st.forEach(a=>{if(a[d]){mk++;if(a[d]!=="ABS")pd++}});pa+=pd;mk2+=mk;const rate=mk?pd/mk:null,p=rate==null?null:Math.round(Math.min(1,Math.max(0,(rate-.8)/.2))*100);
   h+=`<span class="${M===CURM()&&d+1===TD()?"today":""}" style="${p==null?"":`background:color-mix(in srgb,var(--ac) ${p}%,var(--ac2));`}${p!=null&&p>55?"color:#fff":""}" title="${p==null?"Not marked":Math.round(rate*100)+"% present"}">${d+1}</span>`}
  $("calt").textContent=`${MN[M]} ${YR} Attendance Heatmap`;$("cal").innerHTML=h;
- $("tdl").innerHTML=ISNOW?`<b>Today: ${WD[NOW.getDay()]}, ${NOW.getDate()} ${MS(NOW.getMonth())} ${YR}</b>`:"";$("avg").innerHTML=mk2?`${(pa/mk2*100).toFixed(1)}% Avg. Attendance<br>${mk2-pa} total absent days`:"No attendance marked yet";
+ $("tdl").innerHTML=ISNOW()?`<b>Today: ${WD[NOW.getDay()]}, ${NOW.getDate()} ${MS(NOW.getMonth())} ${YR}</b>`:"";$("avg").innerHTML=mk2?`${(pa/mk2*100).toFixed(1)}% Avg. Attendance<br>${mk2-pa} total absent days`:"No attendance marked yet";
  const di=M===CURM()&&TD()?TD()-1:-1,tg={ABS:"Absent · Unpaid",TO:"Time off · Paid",SK:"Sick leave · Paid"},out=[];if(di>=0)rows.forEach(r=>{const cd=attOf(M,r.id)[di];if(tg[cd])out.push({r,cd})});
  $("outt").textContent=di>=0?`Who is out today (${WD[new Date(YR,M,TD()).getDay()]}, ${TD()} ${MS(M)})`:"Who is out today";
  $("out2").innerHTML=di<0?`<p class="note">Select the current month to see who is out today.</p>`:out.length?out.slice(0,6).map(o=>`<div class="pp">${av(o.r.name)}<div><b>${esc(o.r.id)} · ${esc(o.r.name)} — ${esc(o.r.dept)}</b><div class="note">${tg[o.cd]}</div></div></div>`).join("")+`<a class="lnk" data-go="a">View all ${out.length} out today →</a>`:`<p class="note">Nobody is marked out today, or today’s attendance is not marked yet.</p>`;
@@ -515,12 +515,13 @@ function buildInitial100Data(){
     attNov[id]=nov.join("");
 
     // December 2026 (Days 1..9 marked, days 10..31 blank '-' so Attendance staff can mark today)
+    const td=TD();
     const dec=Array(31).fill("-");
-    for(let d=0;d<Math.min(TD,31);d++){
+    for(let d=0;d<Math.min(td,31);d++){
       dec[d]="P";
-      if(d===TD-1 && (i===3||i===18)) dec[d]="T";
-      if(d===TD-1 && (i===12||i===29)) dec[d]="K";
-      if(d===TD-1 && (i===45||i===62)) dec[d]="B";
+      if(d===td-1 && (i===3||i===18)) dec[d]="T";
+      if(d===td-1 && (i===12||i===29)) dec[d]="K";
+      if(d===td-1 && (i===45||i===62)) dec[d]="B";
     }
     attDec[id]=dec.join("");
   }
@@ -688,6 +689,65 @@ function initLocalStore(){
     }
   };
 }
+
+(function bootstrapApp(){
+  DB = initLocalStore();
+
+  try{
+    const saved = sessionStorage.getItem("pm-user");
+    if(saved) ME = JSON.parse(saved);
+  }catch(e){}
+
+  DB.doc("roster/main").onSnapshot(
+    snap => {
+      const d = snap.exists ? snap.data() : null;
+      R = Array.isArray(d && d.list) ? d.list : [];
+      LD.r = 1;
+      renderAll();
+    },
+    err => {
+      console.error("Roster sync error:", err);
+      LD.r = 1;
+      renderAll();
+    }
+  );
+
+  DB.doc("config/main").onSnapshot(snap => {
+    const d = snap.exists ? snap.data() : null;
+    if(d && d.S) S = {...defS, ...d.S};
+    renderAll();
+  });
+
+  DB.collection("att").onSnapshot(
+    snap => {
+      const nextAT = {};
+      snap.docs.forEach(doc => { nextAT[doc.id] = doc.data() || {}; });
+      AT = nextAT;
+      LD.a = 1;
+      renderAll();
+    },
+    err => {
+      console.error("Attendance sync error:", err);
+      LD.a = 1;
+      renderAll();
+    }
+  );
+
+  DB.collection("months").onSnapshot(snap => {
+    const nextMO = {};
+    snap.docs.forEach(doc => { nextMO[doc.id] = doc.data() || {}; });
+    MO = nextMO;
+    renderAll();
+  });
+
+  DB.collection("users").onSnapshot(snap => {
+    const nextUsers = {};
+    snap.docs.forEach(doc => { nextUsers[doc.id] = doc.data() || {}; });
+    USERS = nextUsers;
+    if(typeof renderUsers === "function") renderUsers();
+  });
+
+  route();
 })();
 </script>
 <dialog id="ad"><h2 id="adt">Attach document</h2><p class="note" id="ad-context"></p>
