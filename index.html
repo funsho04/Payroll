@@ -87,7 +87,8 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <div class="adm"><button id="us" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Users</button><button id="set" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</button></div></aside>
 <div class="mn"><div class="top">
 <label class="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gs" placeholder="Search people, staff ID, or department…"></label>
-<label class="mosel"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><select id="mo" aria-label="Month"></select></label>
+<label class="mosel" title="Select Year"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><select id="yr" aria-label="Year"></select></label>
+<label class="mosel" title="Select Month"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><select id="mo" aria-label="Month"></select></label>
 <span class="sp"></span><span class="role" id="rl"></span><button id="out">Sign out</button><i class="vr"></i>
 <button class="tm" aria-label="Switch between light and dark mode" title="Light / dark mode"></button>
 <button id="bell" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/></svg><span id="bc"></span></button></div>
@@ -151,12 +152,35 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
 <script>
-const YR=2026,MN=["January","February","March","April","May","June","July","August","September","October","November","December"],D=["Junior Driver","Semi-Senior Driver","Senior Driver"],COL=["#1f6feb","#12b76a","#f79009","#d92d20","#7a5af8","#06aed4","#c11574","#667085"],CODES=["P","ABS","TO","SK"],ENC={P:"P",ABS:"B",TO:"T",SK:"K","":"-"},DEC={P:"P",B:"ABS",T:"TO",K:"SK","-":""},CN="Nelson Wealth Limited",RN={admin:"Admin",tl:"Team lead",ac:"Attendance staff",view:"View only"};
+let YR=2026;
+const BASE_YR=2026,MN=["January","February","March","April","May","June","July","August","September","October","November","December"],D=["Junior Driver","Semi-Senior Driver","Senior Driver"],COL=["#1f6feb","#12b76a","#f79009","#d92d20","#7a5af8","#06aed4","#c11574","#667085"],CODES=["P","ABS","TO","SK"],ENC={P:"P",ABS:"B",TO:"T",SK:"K","":"-"},DEC={P:"P",B:"ABS",T:"TO",K:"SK","-":""},CN="Nelson Wealth Limited",RN={admin:"Admin",tl:"Team lead",ac:"Attendance staff",view:"View only"};
 const defS={cur:"₦",feed:75000,phRate:0,trM:"day",thr:1,svc:5,cats:{"Junior Driver":{base:115000,ben:15375,ot:35000},"Semi-Senior Driver":{base:130000,ben:17250,ot:35000},"Senior Driver":{base:150000,ben:19750,ot:50000}}};
 
-/* Current system date synced to browser clock (2026) */
-const NOW=new Date(),ISNOW=NOW.getFullYear()===YR,CURM=ISNOW?NOW.getMonth():11,TD=ISNOW?NOW.getDate():9;
-let S={...defS},R=[],AT={},MO={},USERS={},M=CURM,V="o",ME=null,DB=null,LD={r:0,a:0};
+/* Current system date synced to browser clock */
+const NOW=new Date(),REAL_YR=NOW.getFullYear(),REAL_M=NOW.getMonth(),REAL_D=NOW.getDate();
+const ISNOW=()=>YR===REAL_YR,CURM=()=>ISNOW()?REAL_M:11,TD=()=>ISNOW()?REAL_D:0;
+let S={...defS},R=[],AT={},MO={},USERS={},M=REAL_YR===2026?REAL_M:11,V="o",ME=null,DB=null,LD={r:0,a:0};
+
+function availableYears(){
+  const set=new Set([2026,2027,2028,2029,2030]);
+  if(REAL_YR>=2026)set.add(REAL_YR);
+  Object.keys(MO||{}).forEach(k=>{const y=+String(k).slice(0,4);if(y>=2020&&y<=2099)set.add(y)});
+  Object.keys(AT||{}).forEach(k=>{const y=+String(k).slice(0,4);if(y>=2020&&y<=2099)set.add(y)});
+  set.add(YR);
+  return Array.from(set).sort((a,b)=>a-b);
+}
+function syncYearMonthSelectors(){
+  const ys=$("yr"),ms=$("mo");
+  if(ys){
+    const yrs=availableYears();
+    ys.innerHTML=yrs.map(y=>`<option value="${y}">${y}</option>`).join("");
+    ys.value=String(YR);
+  }
+  if(ms){
+    ms.innerHTML=MN.map((m,i)=>`<option value="${i}">${m} ${YR}</option>`).join("");
+    ms.value=String(M);
+  }
+}
 
 /* Role-based Permissions:
    - Admin (admin): Full rights across all tabs, Users, Settings, Add/Edit/Delete staff, Approve & Reopen months, Edit any attendance day.
@@ -165,18 +189,46 @@ let S={...defS},R=[],AT={},MO={},USERS={},M=CURM,V="o",ME=null,DB=null,LD={r:0,a
    - View Only (view): Read-only access.
 */
 const ROLE=()=>ME?ME.role:"",ADMIN=()=>ROLE()==="admin",TL=()=>ROLE()==="tl",AC=()=>ROLE()==="ac";
-const $=id=>document.getElementById(id),KEY=m=>`${YR}-${String(m+1).padStart(2,"0")}`,DIM=m=>new Date(YR,m+1,0).getDate(),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const closed=m=>!!MO[KEY(m)],X=m=>{const s=(MO[KEY(m)]||{}).snap;return s?{S:s.S,R:s.R}:{S,R}},n=v=>X(M).S.cur+Math.round(v).toLocaleString("en-NG"),fd=s=>{const[a,b,c]=String(s||"").split("-").map(Number);return a?new Date(a,b-1,c).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}):"—"};
-const strOf=(m,id)=>{const s=(AT[KEY(m)]||{})[id]||"",d=DIM(m);return(s+"-".repeat(d)).slice(0,d)},attOf=(m,id)=>[...strOf(m,id)].map(c=>DEC[c]||"");
+const $=id=>document.getElementById(id),yrKey=(y,m)=>`${y}-${String(m+1).padStart(2,"0")}`,yrDim=(y,m)=>new Date(y,m+1,0).getDate();
+const KEY=m=>yrKey(YR,m),DIM=m=>yrDim(YR,m),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const yrClosed=(y,m)=>!!MO[yrKey(y,m)],closed=m=>yrClosed(YR,m);
+const yrX=(y,m)=>{const snap=(MO[yrKey(y,m)]||{}).snap;return snap?{S:{...defS,...snap.S,cats:{...defS.cats,...(snap.S&&snap.S.cats||{})}},R:snap.R||R}:{S:{...defS,...S,cats:{...defS.cats,...(S.cats||{})}},R}};
+const X=m=>yrX(YR,m),n=(v,m=M)=>yrX(YR,m).S.cur+Math.round(v).toLocaleString("en-NG"),fd=s=>{const[a,b,c]=String(s||"").split("-").map(Number);return a?new Date(a,b-1,c).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}):"—"};
+const yrStrOf=(y,m,id)=>{const s=(AT[yrKey(y,m)]||{})[id]||"",d=yrDim(y,m);return(s+"-".repeat(d)).slice(0,d)},yrAttOf=(y,m,id)=>[...yrStrOf(y,m,id)].map(c=>DEC[c]||"");
+const strOf=(m,id)=>yrStrOf(YR,m,id),attOf=(m,id)=>yrAttOf(YR,m,id);
 
-function leave(r,m,x){if(!r.join)return{le:0};const[jy,jm,jd]=r.join.split("-").map(Number);if(jm-1!==m||jy>=YR)return{le:0};if(m===CURM&&TD&&jd>TD)return{le:0};
- let used=0;for(let k=0;k<=m;k++){const a=attOf(k,r.id),lim=k===m?jd-1:a.length;for(let i=0;i<lim;i++)if(a[i]==="TO")used++}
- const bal=Math.max(0,14-used),ct=x.S.cats[r.dept]||{base:0};return{le:ct.base*.5*bal/14,lb:bal,lu:used}}
+function yrLeave(r,y,m,x,projFull=false){
+  if(!r.join)return{le:0};
+  const[jy,jm,jd]=r.join.split("-").map(Number);
+  if(jm-1!==m||jy>=y)return{le:0};
+  if(y===REAL_YR&&m===REAL_M&&REAL_D&&jd>REAL_D&&!projFull)return{le:0};
+  let used=0;
+  for(let k=0;k<=m;k++){
+    const a=yrAttOf(y,k,r.id),lim=k===m?jd-1:a.length;
+    for(let i=0;i<lim;i++)if(a[i]==="TO")used++;
+  }
+  const bal=Math.max(0,14-used),ct=x.S.cats[r.dept]||{base:0};
+  return{le:ct.base*.5*bal/14,lb:bal,lu:used};
+}
+const leave=(r,m,x)=>yrLeave(r,YR,m,x,false);
 
-function calc(r,m=M){const x=X(m),dim=DIM(m),a=attOf(m,r.id),ab=a.filter(c=>c==="ABS").length,pr=a.filter(c=>c==="P"||c==="TO"||c==="SK").length,f=pr/dim,ct=x.S.cats[r.dept]||{base:0,ben:0,ot:0},
- bp=ct.base*f,bn=ct.ben*f,ot=ct.ot*f,fe=x.S.feed*f,ph=(((AT[KEY(m)]||{})["ph_"+r.id])||0)*x.S.phRate,tr=x.S.trM==="day"?(r.tr||0)*pr:(r.tr||0),L=leave(r,m,x),le=L.le,
- gross=bp+bn+ot+ph+tr+fe+le,svc=gross*(x.S.svc==null?5:x.S.svc)/100;
- return{dim,ab,pr,to:a.filter(c=>c==="TO").length,sk:a.filter(c=>c==="SK").length,bp,bn,ot,fe,ph,tr,le,lb:L.lb,lu:L.lu,gross,svc,ded:(ct.base+ct.ben+ct.ot+x.S.feed)*ab/dim,net:gross+svc}}
+function yrCalc(r,y,m,projFull=false){
+  const x=yrX(y,m),dim=yrDim(y,m),a=yrAttOf(y,m,r.id);
+  let ab=a.filter(c=>c==="ABS").length,pr=a.filter(c=>c==="P"||c==="TO"||c==="SK").length;
+  const hasAnyMark=a.some(Boolean);
+  if(projFull && !hasAnyMark){
+    pr=dim;
+    ab=0;
+  }
+  const f=pr/dim,ct=x.S.cats[r.dept]||{base:0,ben:0,ot:0};
+  const bp=ct.base*f,bn=ct.ben*f,ot=ct.ot*f,fe=x.S.feed*f;
+  const ph=(((AT[yrKey(y,m)]||{})["ph_"+r.id])||0)*x.S.phRate;
+  const tr=x.S.trM==="day"?(r.tr||0)*pr:(r.tr||0);
+  const L=yrLeave(r,y,m,x,projFull),le=L.le;
+  const gross=bp+bn+ot+ph+tr+fe+le,svc=gross*(x.S.svc==null?5:x.S.svc)/100;
+  return{dim,ab,pr,to:a.filter(c=>c==="TO").length,sk:a.filter(c=>c==="SK").length,bp,bn,ot,fe,ph,tr,le,lb:L.lb,lu:L.lu,gross,svc,ded:(ct.base+ct.ben+ct.ot+x.S.feed)*ab/dim,net:gross+svc,projected:projFull&&!hasAnyMark};
+}
+const calc=(r,m=M)=>yrCalc(r,YR,m,false);
 
 function toast(t){const e=$("ts");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
 const fail=e=>toast("Not saved: "+((e&&e.message)||"error"));
@@ -185,12 +237,12 @@ function canCell(m,d){
   if(ADMIN()) return true;
   if(closed(m)) return false;
   if(TL()) return true;
-  if(ROLE()==="ac") return m===CURM && (d+1)===TD;
+  if(ROLE()==="ac") return m===CURM() && (d+1)===TD();
   return false;
 }
 
 function notes(){const L=[],x=X(M);x.R.forEach(r=>{const c=calc(r);if(c.ab>0&&c.ab>=x.S.thr)L.push({t:`${esc(r.name)} (${esc(r.id)}) — ${c.ab} day(s) absent in ${MN[M]}`,k:c.ab})});L.sort((a,b)=>b.k-a.k);
- if(M===CURM&&TD&&!closed(M)){const u=x.R.filter(r=>!attOf(M,r.id)[TD-1]).length;if(u)L.unshift({t:`${u} staff have no attendance marked for ${TD} ${MN[M]}`})}
+ if(M===CURM()&&TD()&&!closed(M)){const u=x.R.filter(r=>!attOf(M,r.id)[TD()-1]).length;if(u)L.unshift({t:`${u} staff have no attendance marked for ${TD} ${MN[M]}`})}
  const le=x.R.filter(r=>calc(r).le>0).length;if(le)L.unshift({t:`${le} staff completed a year of service in ${MN[M]} (leave encashment applies)`});
  if(ADMIN()||TL()){const p=MN.filter((_,m)=>m<CURM&&!closed(m));if(p.length)L.unshift({t:`Awaiting approval: ${p.join(", ")}`});if(TD&&DIM(CURM)-TD<=2)L.unshift({t:`Pay stubs for ${MN[CURM]} are due by ${DIM(CURM)} ${MN[CURM].slice(0,3)}. Approve the month, then use “All pay stubs” on the Payroll page.`})}return L}
 
@@ -231,11 +283,11 @@ function renderOv(){const x=X(M),rows=x.R,all=rows.map(r=>({r,c:calc(r)})),sum=f
  $("c1").innerHTML=`<svg viewBox="0 0 320 210" width="100%" role="img" aria-label="Salary by designation">${bd.map((b,i)=>{const h=b[1]/mx*140,xx=26+i*95;return`<rect x="${xx}" y="${170-h}" width="52" height="${h}" rx="4" fill="${COL[i]}"><title>${b[0]}: ${n(b[1])}</title></rect><text x="${xx+26}" y="${164-h}" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">${cu}${(b[1]/1e6).toFixed(2)}m</text><text x="${xx+26}" y="188" font-size="10" text-anchor="middle" fill="currentColor">${b[0].replace(" Driver","")}</text>`}).join("")}</svg>`;
  const parts=[["Base fees",sum(c=>c.bp)],["Other benefits",sum(c=>c.bn)],["Overtime",sum(c=>c.ot)],["Public holidays",sum(c=>c.ph)],["Transport",sum(c=>c.tr)],["Feeding",sum(c=>c.fe)],["Leave encashment",sum(c=>c.le)],["Service charge",sum(c=>c.svc)]],pt=parts.reduce((a,p)=>a+p[1],0);
  $("c2").innerHTML=pt>0?donut(parts,pt):`<p class="note">No salary recorded for ${MN[M]} yet.</p>`;
- const mt=MN.map((_,m)=>X(m).R.reduce((a,r)=>a+calc(r,m).net,0)),mm=Math.max(1,...mt);
+ const mt=MN.map((_,m)=>yrX(YR,m).R.reduce((a,r)=>a+yrCalc(r,YR,m,false).net,0)),mm=Math.max(1,...mt);
  $("c3").innerHTML=`<svg viewBox="0 0 360 210" width="100%" role="img" aria-label="Salary by month"><text x="4" y="12" font-size="9" fill="currentColor" opacity=".7">${cu} millions</text>${mt.map((v,m)=>{const h=v/mm*140,xx=10+m*29;return`<rect x="${xx}" y="${172-h}" width="22" height="${h}" rx="3" fill="${COL[0]}" opacity="${m===M?1:.4}"><title>${MN[m]}: ${n(v)}</title></rect><text x="${xx+11}" y="${167-h}" font-size="8" font-weight="600" text-anchor="middle" fill="currentColor">${(v/1e6).toFixed(1)}</text><text x="${xx+11}" y="188" font-size="8" text-anchor="middle" fill="currentColor">${MN[m].slice(0,3)}</text>`}).join("")}</svg>`;
  $("ot").textContent=`${MN[M]} ${YR} Overview`;
- const b=$("obn");b.className="ban"+(lk?"":" open");b.innerHTML=`<div class="bt">${ic(lk?"chk":"clk")}<div><b>${lk?"Approved and locked":"Open — awaiting approval"}</b><div class="note">${lk?`${MN[M]} ${YR} payroll approved by ${esc(lk.byName||"Team lead")} on ${esc((lk.at||"").slice(0,10))}. Only an Admin can change it.`:"Awaiting approval by Team lead or Admin. Approving locks attendance and payroll."}</div></div></div><div class="acts"><button data-x="xlsx">${ic("dl")}Export Ledger</button></div>`;
- $("ovt").textContent=`Payroll run — ${MN[M]} ${YR}`;$("ovb").textContent=n(tot);$("ovs").textContent=`Total payroll (net payable) for ${MN[M]} ${YR}`+(M===CURM&&!lk?" — earned to date":"");
+ const b=$("obn");b.className="ban"+(lk?"":" open");b.innerHTML=`<div class="bt">${ic(lk?"chk":"clk")}<div><b>${lk?"Approved and locked":"Open — awaiting approval"}</b><div class="note">${lk?`${MN[M]} ${YR} payroll approved by ${esc(lk.byName||"Team lead")} on ${esc((lk.at||"").slice(0,10))}. Only an Admin can change it.`:"Awaiting approval by Team lead or Admin. Approving locks attendance and payroll."}</div></div></div><div class="acts"><button class="p" type="button" id="open-yr-report"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Payroll Report</button><button data-x="xlsx">${ic("dl")}Export Ledger</button></div>`;
+ $("ovt").textContent=`Payroll run — ${MN[M]} ${YR}`;$("ovb").textContent=n(tot);$("ovs").textContent=`Total payroll (net payable) for ${MN[M]} ${YR}`+(M===CURM()&&!lk?" — earned to date":"");
  $("ovc").innerHTML=`<span class="chp">${rows.length} staff</span><span class="chp ${lk?"ok":"wn"}">${lk?"Locked":"Open"}</span>`;
  const dd=lk&&lk.at?new Date(lk.at):null,ds=dd?` (${dd.getDate()} ${MS(dd.getMonth())})`:"";
  $("ovp").innerHTML=[["Review ✓","done"],["Approve"+(lk?ds+" ✓":""),lk?"done":"cur"],["Locked"+(lk?ds+" ✓":""),lk?"done":"todo"]].map((s,i)=>`${i?`<i class="ln ${s[1]!=="todo"?"on":""}"></i>`:""}<span class="nd ${s[1]}"><u></u>${s[0]}</span>`).join("");
@@ -243,10 +295,10 @@ function renderOv(){const x=X(M),rows=x.R,all=rows.map(r=>({r,c:calc(r)})),sum=f
  $("ovm").innerHTML=[["Base Salary",sum(c=>c.bp)],["Overtime Allowance",sum(c=>c.ot)],["Feeding Allowance",sum(c=>c.fe)],["Leave encashment",sum(c=>c.le)],[`Service charge (${SC(x)}%)`,sum(c=>c.svc)]].map(k=>`<div><small>${k[0]}</small><b>${n(k[1])}</b></div>`).join("");
  const dim=DIM(M),first=new Date(YR,M,1).getDay(),st=rows.map(r=>attOf(M,r.id));let h=WD.map(d=>`<b>${d}</b>`).join("")+`<span class="e"></span>`.repeat(first),pa=0,mk2=0;
  for(let d=0;d<dim;d++){let pd=0,mk=0;st.forEach(a=>{if(a[d]){mk++;if(a[d]!=="ABS")pd++}});pa+=pd;mk2+=mk;const rate=mk?pd/mk:null,p=rate==null?null:Math.round(Math.min(1,Math.max(0,(rate-.8)/.2))*100);
-  h+=`<span class="${M===CURM&&d+1===TD?"today":""}" style="${p==null?"":`background:color-mix(in srgb,var(--ac) ${p}%,var(--ac2));`}${p!=null&&p>55?"color:#fff":""}" title="${p==null?"Not marked":Math.round(rate*100)+"% present"}">${d+1}</span>`}
+  h+=`<span class="${M===CURM()&&d+1===TD()?"today":""}" style="${p==null?"":`background:color-mix(in srgb,var(--ac) ${p}%,var(--ac2));`}${p!=null&&p>55?"color:#fff":""}" title="${p==null?"Not marked":Math.round(rate*100)+"% present"}">${d+1}</span>`}
  $("calt").textContent=`${MN[M]} ${YR} Attendance Heatmap`;$("cal").innerHTML=h;
  $("tdl").innerHTML=ISNOW?`<b>Today: ${WD[NOW.getDay()]}, ${NOW.getDate()} ${MS(NOW.getMonth())} ${YR}</b>`:"";$("avg").innerHTML=mk2?`${(pa/mk2*100).toFixed(1)}% Avg. Attendance<br>${mk2-pa} total absent days`:"No attendance marked yet";
- const di=M===CURM&&TD?TD-1:-1,tg={ABS:"Absent · Unpaid",TO:"Time off · Paid",SK:"Sick leave · Paid"},out=[];if(di>=0)rows.forEach(r=>{const cd=attOf(M,r.id)[di];if(tg[cd])out.push({r,cd})});
+ const di=M===CURM()&&TD()?TD()-1:-1,tg={ABS:"Absent · Unpaid",TO:"Time off · Paid",SK:"Sick leave · Paid"},out=[];if(di>=0)rows.forEach(r=>{const cd=attOf(M,r.id)[di];if(tg[cd])out.push({r,cd})});
  $("outt").textContent=di>=0?`Who is out today (${WD[new Date(YR,M,TD).getDay()]}, ${TD} ${MS(M)})`:"Who is out today";
  $("out2").innerHTML=di<0?`<p class="note">Select the current month to see who is out today.</p>`:out.length?out.slice(0,6).map(o=>`<div class="pp">${av(o.r.name)}<div><b>${esc(o.r.id)} · ${esc(o.r.name)} — ${esc(o.r.dept)}</b><div class="note">${tg[o.cd]}</div></div></div>`).join("")+`<a class="lnk" data-go="a">View all ${out.length} out today →</a>`:`<p class="note">Nobody is marked out today, or today’s attendance is not marked yet.</p>`;
  const cn=D.map(d=>[d,rows.filter(r=>r.dept===d).length]);
@@ -262,7 +314,7 @@ function renderPay(){const x=X(M),rows=x.R,all=rows.map(r=>({r,c:calc(r)})),sum=
  $("tb").innerHTML=pg.map(({r,c},i)=>`<tr><td>${(PG.p.n-1)*PG.p.s+i+1}</td><td>${esc(r.id)}</td><td>${esc(r.name)}</td><td class="w">${esc(r.contractor||CN)}</td><td class="w">${esc(r.dept)}</td><td>${fd(r.join)}</td><td class="n">${c.dim}</td><td class="n">${c.pr}${c.ab?` <span class="badge">${c.ab} abs</span>`:""}</td><td class="n">${n(c.bp)}</td><td class="n">${n(c.bn)}</td><td class="n">${n(c.ot)}</td><td class="n">${n(c.ph)}</td><td class="n">${n(c.tr)}</td><td class="n">${n(c.fe)}</td><td class="n">${n(c.le)}${c.le?`<br><span class="note">${c.lb}/14 days balance</span>`:""}</td><td class="n"><b>${n(c.gross)}</b></td><td class="n">${n(c.svc)}</td><td class="n"><b>${n(c.net)}</b></td><td><span class="chp ${lk?"ok":"wn"}">${lk?"Approved":"Pending"}</span></td><td>${stb&&DL?`<button data-st="${esc(r.id)}" title="Download pay stub">${ic("doc")}Stub</button>`:""}</td></tr>`).join("");
  $("pg1").innerHTML=pager("p",fl.length)}
 
-const stOf=r=>TD&&["TO","SK"].includes(attOf(CURM,r.id)[TD-1])?"On Leave":"Active";
+const stOf=r=>TD&&["TO","SK"].includes(attOf(CURM,r.id)[TD()-1])?"On Leave":"Active";
 function renderEmp(){const q=$("gs").value.toLowerCase(),d=$("edept").value,s=$("est").value,fl=R.filter(r=>(!q||[r.name,r.id,r.email,r.phone,r.dept,r.acct].some(v=>String(v||"").toLowerCase().includes(q)))&&(!d||r.dept===d)&&(!s||stOf(r)===s)),pg=paged("e",fl),ol=R.filter(r=>stOf(r)==="On Leave").length;
  $("est2").innerHTML=[[R.length,"Total Employees"],[R.length-ol,"Active"],[ol,"On Leave"],...D.map(dd=>[R.filter(r=>r.dept===dd).length,dd+"s"])].map(k=>`<div class="st1"><b>${k[0]}</b><small>${k[1]}</small></div>`).join("");
  $("etb").innerHTML=pg.map(r=>`<tr><td>${esc(r.id)}</td><td><span class="nm">${av(r.name)}<b>${esc(r.name)}</b></span></td><td>${esc(r.phone||"—")}</td><td>${esc(r.email||"—")}</td><td class="w">${esc(r.dept)}</td><td>${fd(r.join)}</td><td class="w">${esc(r.home||"—")}</td><td class="w">${esc(r.mail||"—")}</td><td>${fd(r.dob)}</td><td>${esc(r.gender||"—")}</td><td>${esc(r.mar||"—")}</td><td>${esc(r.bank||"—")}</td><td>${esc(r.acct||"—")}</td><td><span class="chp ${stOf(r)==="Active"?"ok":"wn"}">${stOf(r)}</span></td><td><div class="acts">${ADMIN()?`<button data-e="${esc(r.id)}">Edit</button>`:""}<button data-vw="${esc(r.id)}">View</button></div></td></tr>`).join("");
@@ -285,8 +337,8 @@ async function doStubs(ids){if(!DL)return toast("Downloads are not available in 
  const x=X(M),list=ids?x.R.filter(r=>ids.includes(r.id)):x.R;if(!list.length)return;const doc=new window.jspdf.jsPDF({unit:"pt",format:"a4"});list.forEach((r,i)=>stubPage(doc,r,calc(r),x,i===0));
  try{await DL.save({filename:ids&&ids.length===1?`PayStub_${ids[0]}_${MN[M]}_${YR}.pdf`:`PayStubs_${MN[M]}_${YR}.pdf`,data:doc.output("arraybuffer")});toast(list.length===1?"Pay stub ready.":`${list.length} pay stubs ready.`)}catch(e){if(!e||e.code!=="declined")toast("Could not save: "+((e&&e.message)||"error"))}}
 
-function renderAtt(){const x=X(M),q=$("gs").value.toLowerCase(),fl=x.R.filter(r=>!q||r.name.toLowerCase().includes(q)||r.id.toLowerCase().includes(q)||r.dept.toLowerCase().includes(q)),dim=DIM(M),pg=paged("a",fl);ban($("abn"));$("bd").max=dim;if(!$("bd").value&&M===CURM&&TD)$("bd").value=TD;
- $("at").textContent=`Attendance sheet — ${MN[M]} ${YR}${M===CURM?" (current month)":""}`;
+function renderAtt(){const x=X(M),q=$("gs").value.toLowerCase(),fl=x.R.filter(r=>!q||r.name.toLowerCase().includes(q)||r.id.toLowerCase().includes(q)||r.dept.toLowerCase().includes(q)),dim=DIM(M),pg=paged("a",fl);ban($("abn"));$("bd").max=dim;if(!$("bd").value&&M===CURM()&&TD())$("bd").value=TD();
+ $("at").textContent=`Attendance sheet — ${MN[M]} ${YR}${M===CURM()?" (current month)":""}`;
  $("ah").textContent=(ADMIN()?"As Admin you can edit any day (even in locked months).":TL()?"As Team lead you can edit any day in open months and approve the month.":ROLE()==="ac"?"As Attendance staff you can ONLY edit today’s column"+(closed(M)?", and this month is locked.":M===CURM?` (Day ${TD}, highlighted).`:"; switch to the current month to edit today."):"You have view-only access.")+" Click an outlined cell to cycle blank → P → ABS → TO → SK.";
  $("ath").innerHTML=`<tr><th>ID</th><th>Name</th>${Array.from({length:dim},(_,i)=>{const w=new Date(YR,M,i+1).getDay();return`<th class="dh${w%6===0?" wk":""}${M===CURM&&i+1===TD?" td":""}"><span class="dn">${i+1}</span><span class="wd">${WD[w]}</span></th>`}).join("")}<th>P</th><th>ABS</th><th>TO</th><th>SK</th><th>Paid</th></tr>`;
  $("atb").innerHTML=pg.map(r=>{const a=attOf(M,r.id),k=c=>a.filter(y=>y===c).length;return`<tr><td>${esc(r.id)}</td><td>${esc(r.name)}</td>${a.map((c,i)=>{const w=new Date(YR,M,i+1).getDay();return`<td class="ac c${c}${w%6===0?" wk":""}${canCell(M,i)?" ed":""}" data-s="${esc(r.id)}" data-d="${i}">${c||"·"}</td>`}).join("")}<td>${k("P")}</td><td>${k("ABS")}</td><td>${k("TO")}</td><td>${k("SK")}</td><td><b>${k("P")+k("TO")+k("SK")}</b></td></tr>`}).join("");
@@ -301,13 +353,14 @@ function renderAll(){const logged=!!ME;$("lg").hidden=logged;$("app").hidden=!lo
 
 let rq=0;const sched=()=>{if(!rq){rq=1;requestAnimationFrame(()=>{rq=0;renderAll()})}};
 
-$("atb").onclick=async e=>{const c=e.target.closest("[data-s]");if(!c)return;const id=c.dataset.s,d=+c.dataset.d;if(!canCell(M,d))return toast(closed(M)?"This month is locked. Only an Admin can change it.":ROLE()==="ac"?`Attendance staff can only edit today's date (${TD} ${MS(CURM)}).`:"You do not have permission to edit attendance.");
+$("atb").onclick=async e=>{const c=e.target.closest("[data-s]");if(!c)return;const id=c.dataset.s,d=+c.dataset.d;if(!canCell(M,d))return toast(closed(M)?"This month is locked. Only an Admin can change it.":ROLE()==="ac"?`Attendance staff can only edit today's date (${TD()} ${MS(CURM())}).`:"You do not have permission to edit attendance.");
  const cur=DEC[strOf(M,id)[d]]||"",i=CODES.indexOf(cur),nx=i===3?"":CODES[i+1],s=strOf(M,id).split("");s[d]=ENC[nx];const ns=s.join(""),k=KEY(M);AT[k]=AT[k]||{};AT[k][id]=ns;renderAll();try{await DB.doc("att/"+k).update({[id]:ns})}catch(er){fail(er)}};
 
 $("ba").onclick=async()=>{const d=+$("bd").value;if(d<1||d>DIM(M))return;if(!canCell(M,d-1))return toast(ROLE()==="ac"?`Attendance staff can only mark today's date (${TD} ${MS(CURM)}).`:"You do not have permission to edit attendance.");
  const k=KEY(M),u={};X(M).R.forEach(r=>{const s=strOf(M,r.id).split("");if(s[d-1]==="-"){s[d-1]="P";u[r.id]=s.join("")}});if(!Object.keys(u).length)return toast("No blank cells for that day.");AT[k]={...(AT[k]||{}),...u};renderAll();try{await DB.doc("att/"+k).update(u)}catch(er){fail(er)}};
 
-$("mo").innerHTML=MN.map((m,i)=>`<option value="${i}">${m} ${YR}</option>`).join("");$("mo").value=M;
+syncYearMonthSelectors();
+$("yr").onchange=()=>{YR=+$("yr").value;if(YR===REAL_YR)M=REAL_M;arm=null;resetPg();renderAll()};
 $("mo").onchange=()=>{M=+$("mo").value;arm=null;resetPg();renderAll()};document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{V=b.dataset.v;arm=null;resetPg();renderAll()});$("bell").onclick=()=>{$("bp").hidden=!$("bp").hidden};
 ["gs","dept","abs","edept","est"].forEach(i=>$(i).oninput=()=>{resetPg();renderAll()});
 
@@ -1474,6 +1527,379 @@ window.renderAll = function(){
 if($("imp-emp-btn")){
   $("imp-emp-btn").addEventListener("click", openImportEmpModal);
 }
+
+
+/* --- ANNUAL & PERIOD RANGE PAYROLL REPORT (MULTI-YEAR) --- */
+const yrRepDlg = document.createElement("dialog");
+yrRepDlg.id = "rr-dlg";
+yrRepDlg.style.width = "min(980px, 96vw)";
+yrRepDlg.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+  <div>
+    <h2 style="margin:0">Payroll Report — Annual &amp; Period Range</h2>
+    <p class="note" style="margin:2px 0 0">Run, view, and download total payroll across any year (2026, 2027, 2028+) and custom month range.</p>
+  </div>
+  <div class="acts">
+    <button type="button" id="rr-xlsx" disabled>${ic("dl")}Download Excel</button>
+    <button type="button" id="rr-pdf" disabled>${ic("dl")}Download PDF</button>
+    <button type="button" id="rr-close">Close</button>
+  </div>
+</div>
+
+<div class="card" style="margin-top:12px;padding:12px;background:var(--hd)">
+  <div class="g">
+    <label>Year
+      <select id="rr-yr"></select>
+    </label>
+    <label>From Month
+      <select id="rr-from"></select>
+    </label>
+    <label>To Month
+      <select id="rr-to"></select>
+    </label>
+    <label>Unmarked Months Calculation
+      <select id="rr-proj">
+        <option value="project">Project full month (for upcoming/unmarked months)</option>
+        <option value="actual">Recorded attendance only (unmarked = unpaid)</option>
+      </select>
+    </label>
+  </div>
+  <div class="bar" style="margin-top:10px">
+    <span class="note">Quick ranges:</span>
+    <button type="button" class="rr-q" data-rng="0,11" style="padding:5px 10px;font-size:12px">Full Year (Jan–Dec)</button>
+    <button type="button" class="rr-q" data-rng="0,2" style="padding:5px 10px;font-size:12px">Q1 (Jan–Mar)</button>
+    <button type="button" class="rr-q" data-rng="3,5" style="padding:5px 10px;font-size:12px">Q2 (Apr–Jun)</button>
+    <button type="button" class="rr-q" data-rng="6,8" style="padding:5px 10px;font-size:12px">Q3 (Jul–Sep)</button>
+    <button type="button" class="rr-q" data-rng="9,11" style="padding:5px 10px;font-size:12px">Q4 (Oct–Dec)</button>
+    <button type="button" class="rr-q" data-rng="0,5" style="padding:5px 10px;font-size:12px">H1 (Jan–Jun)</button>
+    <button type="button" class="rr-q" data-rng="6,11" style="padding:5px 10px;font-size:12px">H2 (Jul–Dec)</button>
+    <span class="sp"></span>
+    <button type="button" class="p" id="rr-run">Run Report</button>
+  </div>
+</div>
+
+<p class="note" id="rr-err" style="color:var(--rd);margin:8px 0 0"></p>
+<div id="rr-kps" class="kps" style="margin-top:12px" hidden></div>
+<div id="rr-view" style="margin-top:12px" hidden></div>`;
+document.body.appendChild(yrRepDlg);
+
+let lastPayrollReport = null;
+
+function populateYrReportControls(){
+  const yrs = availableYears();
+  $("rr-yr").innerHTML = yrs.map(y=>`<option value="${y}">${y}</option>`).join("");
+  $("rr-yr").value = String(YR);
+
+  const mOpts = MN.map((m,i)=>`<option value="${i}">${String(i+1).padStart(2,"0")} — ${m}</option>`).join("");
+  $("rr-from").innerHTML = mOpts;
+  $("rr-to").innerHTML = mOpts;
+  $("rr-from").value = "0";
+  $("rr-to").value = "11";
+}
+
+function buildPayrollRangeReport(){
+  const repYear = +$("rr-yr").value || YR;
+  let mStart = +$("rr-from").value;
+  let mEnd = +$("rr-to").value;
+  if(mStart > mEnd){
+    const tmp = mStart; mStart = mEnd; mEnd = tmp;
+    $("rr-from").value = String(mStart);
+    $("rr-to").value = String(mEnd);
+  }
+  const projFull = $("rr-proj").value === "project";
+  const curSymbol = (yrX(repYear, mStart).S && yrX(repYear, mStart).S.cur) || S.cur || "₦";
+
+  const monthRows = [];
+  const staffTotals = new Map();
+
+  for(let m = mStart; m <= mEnd; m++){
+    const x = yrX(repYear, m);
+    const dim = yrDim(repYear, m);
+    const isLocked = yrClosed(repYear, m);
+    const staffList = x.R || [];
+
+    let hasAnyMark = false;
+    let mPresent = 0, mAbsent = 0, mBp = 0, mBn = 0, mOt = 0, mPh = 0, mTr = 0, mFe = 0, mLe = 0, mGross = 0, mSvc = 0, mNet = 0;
+
+    staffList.forEach(r=>{
+      const rawAtt = yrAttOf(repYear, m, r.id);
+      if(rawAtt.some(Boolean)) hasAnyMark = true;
+      const c = yrCalc(r, repYear, m, projFull);
+      mPresent += c.pr;
+      mAbsent += c.ab;
+      mBp += c.bp;
+      mBn += c.bn;
+      mOt += c.ot;
+      mPh += c.ph;
+      mTr += c.tr;
+      mFe += c.fe;
+      mLe += c.le;
+      mGross += c.gross;
+      mSvc += c.svc;
+      mNet += c.net;
+
+      const prev = staffTotals.get(r.id) || {
+        id: r.id, name: r.name, dept: r.dept, contractor: r.contractor || CN,
+        months: 0, present: 0, absent: 0, bp: 0, bn: 0, ot: 0, ph: 0, tr: 0, fe: 0, le: 0, gross: 0, svc: 0, net: 0
+      };
+      prev.months += 1;
+      prev.present += c.pr;
+      prev.absent += c.ab;
+      prev.bp += c.bp;
+      prev.bn += c.bn;
+      prev.ot += c.ot;
+      prev.ph += c.ph;
+      prev.tr += c.tr;
+      prev.fe += c.fe;
+      prev.le += c.le;
+      prev.gross += c.gross;
+      prev.svc += c.svc;
+      prev.net += c.net;
+      staffTotals.set(r.id, prev);
+    });
+
+    const basisLabel = isLocked
+      ? "Locked"
+      : (hasAnyMark ? "Recorded" : (projFull ? "Projected (Full Month)" : "Unmarked (0 days)"));
+
+    monthRows.push({
+      m,
+      monthName: MN[m],
+      periodLabel: `${MN[m].slice(0,3)} ${repYear}`,
+      staffCount: staffList.length,
+      dim,
+      present: mPresent,
+      absent: mAbsent,
+      bp: mBp, bn: mBn, ot: mOt, ph: mPh, tr: mTr, fe: mFe, le: mLe,
+      gross: mGross, svc: mSvc, net: mNet,
+      status: basisLabel
+    });
+  }
+
+  const tot = monthRows.reduce((acc, row)=>{
+    acc.present += row.present;
+    acc.absent += row.absent;
+    acc.bp += row.bp;
+    acc.bn += row.bn;
+    acc.ot += row.ot;
+    acc.ph += row.ph;
+    acc.tr += row.tr;
+    acc.fe += row.fe;
+    acc.le += row.le;
+    acc.gross += row.gross;
+    acc.svc += row.svc;
+    acc.net += row.net;
+    return acc;
+  }, {present:0,absent:0,bp:0,bn:0,ot:0,ph:0,tr:0,fe:0,le:0,gross:0,svc:0,net:0});
+
+  const periodTitle = mStart === mEnd
+    ? `${MN[mStart]} ${repYear}`
+    : `${MN[mStart]} – ${MN[mEnd]} ${repYear}`;
+
+  return {
+    repYear, mStart, mEnd, periodTitle, projFull, curSymbol,
+    monthRows, staffRows: Array.from(staffTotals.values()), totals: tot
+  };
+}
+
+function renderPayrollRangeReport(rep){
+  lastPayrollReport = rep;
+  const cu = rep.curSymbol;
+  const fmt = v => cu + Math.round(v).toLocaleString("en-NG");
+
+  $("rr-err").textContent = "";
+  $("rr-kps").hidden = false;
+  $("rr-kps").innerHTML = [
+    ["Period Range", rep.periodTitle],
+    ["Total Net Payable", fmt(rep.totals.net)],
+    ["Total Gross Payable", fmt(rep.totals.gross)],
+    ["Total Service Charge", fmt(rep.totals.svc)],
+    ["Months Included", `${rep.monthRows.length} month(s)`]
+  ].map(k=>`<div class="card kp"><small>${esc(k[0])}</small><b>${esc(k[1])}</b></div>`).join("");
+
+  const mHead = ["Month","Staff","Days/Mo","Present Days","Absent Days","Base Fees","Benefits","Overtime","Public Hol.","Transport","Feeding","Leave Enc.","Gross Payable","Service Charge","Net Payable","Basis"];
+  const mBodyHtml = rep.monthRows.map(r=>`<tr>
+    <td><b>${esc(r.monthName)} ${rep.repYear}</b></td>
+    <td class="n">${r.staffCount}</td>
+    <td class="n">${r.dim}</td>
+    <td class="n">${r.present}</td>
+    <td class="n">${r.absent}</td>
+    <td class="n">${fmt(r.bp)}</td>
+    <td class="n">${fmt(r.bn)}</td>
+    <td class="n">${fmt(r.ot)}</td>
+    <td class="n">${fmt(r.ph)}</td>
+    <td class="n">${fmt(r.tr)}</td>
+    <td class="n">${fmt(r.fe)}</td>
+    <td class="n">${fmt(r.le)}</td>
+    <td class="n"><b>${fmt(r.gross)}</b></td>
+    <td class="n">${fmt(r.svc)}</td>
+    <td class="n"><b>${fmt(r.net)}</b></td>
+    <td><span class="chp ${r.status==="Locked"?"ok":(r.status.startsWith("Project")?"wn":"")}">${esc(r.status)}</span></td>
+  </tr>`).join("");
+
+  const mTotHtml = `<tr style="background:var(--hd);font-weight:700">
+    <td>TOTAL (${rep.periodTitle})</td>
+    <td class="n">${rep.staffRows.length}</td>
+    <td class="n">—</td>
+    <td class="n">${rep.totals.present}</td>
+    <td class="n">${rep.totals.absent}</td>
+    <td class="n">${fmt(rep.totals.bp)}</td>
+    <td class="n">${fmt(rep.totals.bn)}</td>
+    <td class="n">${fmt(rep.totals.ot)}</td>
+    <td class="n">${fmt(rep.totals.ph)}</td>
+    <td class="n">${fmt(rep.totals.tr)}</td>
+    <td class="n">${fmt(rep.totals.fe)}</td>
+    <td class="n">${fmt(rep.totals.le)}</td>
+    <td class="n">${fmt(rep.totals.gross)}</td>
+    <td class="n">${fmt(rep.totals.svc)}</td>
+    <td class="n">${fmt(rep.totals.net)}</td>
+    <td>—</td>
+  </tr>`;
+
+  const sBodyHtml = rep.staffRows.slice(0, 25).map(s=>`<tr>
+    <td>${esc(s.id)}</td>
+    <td><b>${esc(s.name)}</b></td>
+    <td>${esc(s.dept)}</td>
+    <td class="n">${s.months}</td>
+    <td class="n">${s.present}</td>
+    <td class="n">${fmt(s.bp)}</td>
+    <td class="n">${fmt(s.bn + s.ot + s.ph + s.tr + s.fe + s.le)}</td>
+    <td class="n"><b>${fmt(s.gross)}</b></td>
+    <td class="n">${fmt(s.svc)}</td>
+    <td class="n"><b>${fmt(s.net)}</b></td>
+  </tr>`).join("");
+
+  $("rr-view").hidden = false;
+  $("rr-view").innerHTML = `
+    <div class="card" style="padding:12px">
+      <h2 style="margin:0 0 8px">Monthly Payroll Breakdown — ${esc(rep.periodTitle)}</h2>
+      <div class="wrap"><table style="min-width:1380px"><thead><tr>${mHead.map((h,i)=>`<th class="${i>=1&&i<=14?"n":""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${mBodyHtml}${mTotHtml}</tbody></table></div>
+    </div>
+    <div class="card" style="padding:12px;margin-top:12px">
+      <h2 style="margin:0 0 8px">Staff Cumulative Summary (${rep.staffRows.length} staff${rep.staffRows.length>25?" — top 25 shown in preview, full list included in Excel/PDF":""})</h2>
+      <div class="wrap"><table style="min-width:920px"><thead><tr><th>Staff ID</th><th>Full Name</th><th>Designation</th><th class="n">Months</th><th class="n">Present Days</th><th class="n">Base Fees</th><th class="n">Allowances &amp; Leave</th><th class="n">Gross Payable</th><th class="n">Service Charge</th><th class="n">Net Payable</th></tr></thead><tbody>${sBodyHtml}</tbody></table></div>
+    </div>`;
+
+  $("rr-xlsx").disabled = !DL;
+  $("rr-pdf").disabled = !DL;
+}
+
+async function exportPayrollRangeReport(fmt){
+  if(!lastPayrollReport) return toast("Run the report first.");
+  if(!DL) return toast("Downloads are not available in this view.");
+  const rep = lastPayrollReport;
+  const curName = rep.curSymbol === "₦" ? "Naira" : rep.curSymbol;
+  const tag = rep.mStart === 0 && rep.mEnd === 11
+    ? `Annual_Payroll_${rep.repYear}`
+    : `Payroll_${rep.repYear}_${MN[rep.mStart].slice(0,3)}-${MN[rep.mEnd].slice(0,3)}`;
+
+  const mHead = ["Month","Staff","Days/Mo","Present Days","Absent Days","Base Fees","Benefits","Overtime","Public Holidays","Transport","Feeding","Leave Encashment","Gross Payable","Service Charge","Net Payable","Basis"];
+  const mBody = rep.monthRows.map(r=>[
+    `${r.monthName} ${rep.repYear}`, r.staffCount, r.dim, r.present, r.absent,
+    Math.round(r.bp), Math.round(r.bn), Math.round(r.ot), Math.round(r.ph), Math.round(r.tr),
+    Math.round(r.fe), Math.round(r.le), Math.round(r.gross), Math.round(r.svc), Math.round(r.net), r.status
+  ]);
+  mBody.push([
+    `TOTAL (${rep.periodTitle})`, rep.staffRows.length, "", rep.totals.present, rep.totals.absent,
+    Math.round(rep.totals.bp), Math.round(rep.totals.bn), Math.round(rep.totals.ot), Math.round(rep.totals.ph), Math.round(rep.totals.tr),
+    Math.round(rep.totals.fe), Math.round(rep.totals.le), Math.round(rep.totals.gross), Math.round(rep.totals.svc), Math.round(rep.totals.net), ""
+  ]);
+
+  const sHead = ["Staff ID","Full Name","Contractor","Designation","Months","Present Days","Absent Days","Base Fees","Benefits","Overtime","Transport","Feeding","Leave Encashment","Gross Payable","Service Charge","Net Payable"];
+  const sBody = rep.staffRows.map(s=>[
+    s.id, s.name, s.contractor, s.dept, s.months, s.present, s.absent,
+    Math.round(s.bp), Math.round(s.bn), Math.round(s.ot), Math.round(s.tr), Math.round(s.fe), Math.round(s.le),
+    Math.round(s.gross), Math.round(s.svc), Math.round(s.net)
+  ]);
+
+  const moneyCols = [5,6,7,8,9,10,11,12,13,14];
+
+  try{
+    if(fmt==="xlsx"){
+      if(!window.XLSX) return toast("The Excel library did not load. Check your connection.");
+      const wb = XLSX.utils.book_new();
+      const ws1 = XLSX.utils.aoa_to_sheet([
+        [`Ambike Financials Inc. — Payroll Report (${rep.periodTitle})`, `Amounts in ${curName}`, `Generated: ${new Date().toLocaleDateString("en-GB")}`],
+        [],
+        mHead,
+        ...mBody
+      ]);
+      ws1["!cols"] = mHead.map((h,i)=>({wch:Math.max(14, String(h).length + 4)}));
+      moneyCols.forEach(j=>{
+        for(let r=4; r<=3+mBody.length; r++){
+          const cell = ws1[XLSX.utils.encode_cell({r, c:j})];
+          if(cell && typeof cell.v === "number") cell.z = "#,##0";
+        }
+      });
+      XLSX.utils.book_append_sheet(wb, ws1, "Monthly_Summary");
+
+      const ws2 = XLSX.utils.aoa_to_sheet([sHead, ...sBody]);
+      ws2["!cols"] = sHead.map((h,i)=>({wch:Math.max(14, String(h).length + 4)}));
+      [7,8,9,10,11,12,13,14,15].forEach(j=>{
+        for(let r=1; r<=sBody.length; r++){
+          const cell = ws2[XLSX.utils.encode_cell({r, c:j})];
+          if(cell && typeof cell.v === "number") cell.z = "#,##0";
+        }
+      });
+      XLSX.utils.book_append_sheet(wb, ws2, "Staff_Breakdown");
+
+      await DL.save({filename: tag + ".xlsx", data: XLSX.write(wb, {bookType:"xlsx", type:"array"})});
+      toast("Payroll report Excel downloaded.");
+    }else{
+      if(!window.jspdf) return toast("The PDF library did not load. Check your connection.");
+      const doc = new window.jspdf.jsPDF({orientation:"landscape", unit:"pt", format:"a3"});
+      doc.setFontSize(14);
+      doc.text("Ambike Financials Inc.", 30, 34);
+      doc.setFontSize(10);
+      doc.text(`Payroll Report — ${rep.periodTitle} (amounts in ${curName}) | Prepared by ${ME?ME.name:"System"} | ${new Date().toLocaleDateString("en-GB")}`, 30, 52);
+      doc.autoTable({
+        head: [mHead],
+        body: mBody.map(row=>row.map((v,j)=>moneyCols.includes(j)&&typeof v==="number"?v.toLocaleString("en-NG"):String(v==null?"":v))),
+        startY: 66,
+        styles: {fontSize: 7, cellPadding: 2},
+        headStyles: {fillColor: [14, 107, 92]},
+        columnStyles: Object.fromEntries(moneyCols.map(j=>[j, {halign: "right"}]))
+      });
+      await DL.save({filename: tag + ".pdf", data: doc.output("arraybuffer")});
+      toast("Payroll report PDF downloaded.");
+    }
+  }catch(err){
+    if(!err || err.code !== "declined") toast("Could not export report: " + ((err && err.message) || "error"));
+  }
+}
+
+document.addEventListener("click", e=>{
+  if(e.target.closest("#open-yr-report")){
+    if(!ME) return;
+    populateYrReportControls();
+    $("rr-kps").hidden = true;
+    $("rr-view").hidden = true;
+    $("rr-err").textContent = "";
+    $("rr-xlsx").disabled = true;
+    $("rr-pdf").disabled = true;
+    lastPayrollReport = null;
+    $("rr-dlg").showModal();
+    renderPayrollRangeReport(buildPayrollRangeReport());
+  }
+});
+
+$("rr-close").addEventListener("click", ()=>{$("rr-dlg").close();});
+$("rr-run").addEventListener("click", ()=>renderPayrollRangeReport(buildPayrollRangeReport()));
+$("rr-xlsx").addEventListener("click", ()=>exportPayrollRangeReport("xlsx"));
+$("rr-pdf").addEventListener("click", ()=>exportPayrollRangeReport("pdf"));
+document.querySelectorAll(".rr-q").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const [a, b] = btn.dataset.rng.split(",");
+    $("rr-from").value = a;
+    $("rr-to").value = b;
+    renderPayrollRangeReport(buildPayrollRangeReport());
+  });
+});
+
+const prevRenderAllWithMultiYear = window.renderAll;
+window.renderAll = function(){
+  syncYearMonthSelectors();
+  if(typeof prevRenderAllWithMultiYear === "function") prevRenderAllWithMultiYear();
+};
 
 })();
 </script></body></html>
