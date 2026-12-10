@@ -533,50 +533,15 @@ function buildInitial100Data(){
   };
 }
 
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyC2TzTOuVOkDEaR3k8dnsgbqH20jH1gvqA",
-  authDomain: "ambike-financial-inc-payroll.firebaseapp.com",
-  projectId: "ambike-financial-inc-payroll",
-  storageBucket: "ambike-financial-inc-payroll.firebasestorage.app",
-  messagingSenderId: "531166737280",
-  appId: "1:531166737280:web:77b5f88d6113fe355c4765",
-  measurementId: "G-8E94VFGMQ3"
-};
-
-function hasFirebaseConfig(){
-  return !!(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.appId);
-}
-
-function loadScriptOnce(url){
-  return new Promise((resolve, reject)=>{
-    if(document.querySelector(`script[src="${url}"]`)) return resolve();
-    const sc = document.createElement("script");
-    sc.src = url;
-    sc.async = false;
-    sc.onload = ()=>resolve();
-    sc.onerror = ()=>reject(new Error("Failed to load " + url));
-    document.head.appendChild(sc);
-  });
-}
-
-async function ensureFirebaseCompat(){
-  if(window.firebase && window.firebase.firestore) return window.firebase;
-  const base = "https://www.gstatic.com/firebasejs/10.12.2";
-  await loadScriptOnce(`${base}/firebase-app-compat.js`);
-  await loadScriptOnce(`${base}/firebase-firestore-compat.js`);
-  return window.firebase;
-}
-
-function createLocalStore(seedData){
+function initLocalStore(){
   const SK="ambike_payroll_100_v1";
   let raw=null;try{raw=JSON.parse(localStorage.getItem(SK))}catch(e){}
-  const data=raw||seedData;
+  const data=raw||buildInitial100Data();
   if(!raw){try{localStorage.setItem(SK,JSON.stringify(data))}catch(e){}}
   const subs={};
   const save=()=>{try{localStorage.setItem(SK,JSON.stringify(data))}catch(e){}};
   const notify=prefix=>Object.entries(subs).forEach(([k,fns])=>{if(k===prefix||k.startsWith(prefix+"/"))fns.forEach(fn=>fn())});
   return{
-    mode:"local",
     doc(path){
       return{
         async get(){return{exists:path in data,data:()=>JSON.parse(JSON.stringify(data[path]||null))}},
@@ -603,91 +568,17 @@ function createLocalStore(seedData){
   };
 }
 
-function initLocalStore(){
-  const seed = buildInitial100Data();
-  const local = createLocalStore(seed);
-  if(!hasFirebaseConfig()){
-    window.__SYNC_MODE = "local";
-    return local;
-  }
-
-  let fs = null;
-  let readyPromise = null;
-
-  const initFs = async ()=>{
-    if(fs) return fs;
-    if(!readyPromise){
-      readyPromise = (async ()=>{
-        const fb = await ensureFirebaseCompat();
-        if(!fb.apps.length) fb.initializeApp(FIREBASE_CONFIG);
-        fs = fb.firestore();
-        try{ await fs.enablePersistence({synchronizeTabs:true}); }catch(e){}
-        window.__SYNC_MODE = "firestore";
-        // Seed initial roster/config/attendance if Firestore is empty
-        const rSnap = await fs.doc("roster/main").get();
-        if(!rSnap.exists && seed["roster/main"]) await fs.doc("roster/main").set(seed["roster/main"]);
-        const cSnap = await fs.doc("config/main").get();
-        if(!cSnap.exists && seed["config/main"]) await fs.doc("config/main").set(seed["config/main"]);
-        const mSnap = await fs.doc("months/2026-11").get();
-        if(!mSnap.exists && seed["months/2026-11"]) await fs.doc("months/2026-11").set(seed["months/2026-11"]);
-        return fs;
-      })();
-    }
-    return readyPromise;
-  };
-
-  return {
-    mode: "firestore",
-    doc(path){
-      return {
-        async get(){
-          const db = await initFs();
-          const snap = await db.doc(path).get();
-          return { exists: snap.exists, data: ()=>snap.exists ? snap.data() : null };
-        },
-        async set(val){
-          const db = await initFs();
-          await db.doc(path).set(val);
-        },
-        async update(val){
-          const db = await initFs();
-          await db.doc(path).set(val, {merge:true});
-        },
-        async delete(){
-          const db = await initFs();
-          await db.doc(path).delete();
-        },
-        onSnapshot(cb, onErr){
-          let unsub = null;
-          initFs().then(db=>{
-            unsub = db.doc(path).onSnapshot(
-              snap=>cb({ exists: snap.exists, data: ()=>snap.exists ? snap.data() : null }),
-              err=>{ if(onErr) onErr(err); }
-            );
-          }).catch(err=>{ if(onErr) onErr(err); });
-          return ()=>{ if(unsub) unsub(); };
-        }
-      };
-    },
-    collection(col){
-      return {
-        onSnapshot(cb, onErr){
-          let unsub = null;
-          initFs().then(db=>{
-            unsub = db.collection(col).onSnapshot(
-              snap=>{
-                const docs = snap.docs.map(d=>({ id: d.id, data: ()=>d.data() }));
-                cb({ docs });
-              },
-              err=>{ if(onErr) onErr(err); }
-            );
-          }).catch(err=>{ if(onErr) onErr(err); });
-          return ()=>{ if(unsub) unsub(); };
-        }
-      };
-    }
-  };
-}
+(()=>{
+  DB=initLocalStore();
+  const er=e=>{$("mt").textContent="Could not load data: "+((e&&e.message)||"error")};
+  DB.doc("roster/main").onSnapshot(s=>{R=s.exists?(s.data().list||[]):[];LD.r=1;sched()},er);
+  DB.doc("config/main").onSnapshot(s=>{if(s.exists)S={...defS,...s.data().S};sched()},er);
+  DB.collection("att").onSnapshot(sn=>{AT={};sn.docs.forEach(d=>AT[d.id]=d.data());LD.a=1;sched()},er);
+  DB.collection("months").onSnapshot(sn=>{MO={};sn.docs.forEach(d=>MO[d.id]=d.data());sched()},er);
+  DB.collection("users").onSnapshot(sn=>{USERS={};sn.docs.forEach(d=>USERS[d.id]=d.data());if($("ud").open)renderUsers()},er);
+  let saved=null;try{saved=JSON.parse(sessionStorage.getItem("pm-user"))}catch(e){}
+  if(saved&&saved.role)enter(saved);
+  else renderAll();
 })();
 </script>
 <dialog id="ad"><h2 id="adt">Attach document</h2><p class="note" id="ad-context"></p>
