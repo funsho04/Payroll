@@ -1941,4 +1941,73 @@ async function exportPayrollRangeReport(fmt){
       XLSX.utils.book_append_sheet(wb, ws1, "Monthly_Summary");
 
       const ws2 = XLSX.utils.aoa_to_sheet([sHead, ...sBody]);
-      ws2["!cols"] = sHea
+      ws2["!cols"] = sHead.map((h,i)=>({wch:Math.max(14, String(h).length + 4)}));
+      [7,8,9,10,11,12,13,14,15].forEach(j=>{
+        for(let r=1; r<=sBody.length; r++){
+          const cell = ws2[XLSX.utils.encode_cell({r, c:j})];
+          if(cell && typeof cell.v === "number") cell.z = "#,##0";
+        }
+      });
+      XLSX.utils.book_append_sheet(wb, ws2, "Staff_Breakdown");
+
+      await DL.save({filename: tag + ".xlsx", data: XLSX.write(wb, {bookType:"xlsx", type:"array"})});
+      toast("Payroll report Excel downloaded.");
+    }else{
+      if(!window.jspdf) return toast("The PDF library did not load. Check your connection.");
+      const doc = new window.jspdf.jsPDF({orientation:"landscape", unit:"pt", format:"a3"});
+      doc.setFontSize(14);
+      doc.text("Ambike Financials Inc.", 30, 34);
+      doc.setFontSize(10);
+      doc.text(`Payroll Report — ${rep.periodTitle} (amounts in ${curName}) | Prepared by ${ME?ME.name:"System"} | ${new Date().toLocaleDateString("en-GB")}`, 30, 52);
+      doc.autoTable({
+        head: [mHead],
+        body: mBody.map(row=>row.map((v,j)=>moneyCols.includes(j)&&typeof v==="number"?v.toLocaleString("en-NG"):String(v==null?"":v))),
+        startY: 66,
+        styles: {fontSize: 7, cellPadding: 2},
+        headStyles: {fillColor: [14, 107, 92]},
+        columnStyles: Object.fromEntries(moneyCols.map(j=>[j, {halign: "right"}]))
+      });
+      await DL.save({filename: tag + ".pdf", data: doc.output("arraybuffer")});
+      toast("Payroll report PDF downloaded.");
+    }
+  }catch(err){
+    if(!err || err.code !== "declined") toast("Could not export report: " + ((err && err.message) || "error"));
+  }
+}
+
+document.addEventListener("click", e=>{
+  if(e.target.closest("#open-yr-report")){
+    if(!ME) return;
+    populateYrReportControls();
+    $("rr-kps").hidden = true;
+    $("rr-view").hidden = true;
+    $("rr-err").textContent = "";
+    $("rr-xlsx").disabled = true;
+    $("rr-pdf").disabled = true;
+    lastPayrollReport = null;
+    $("rr-dlg").showModal();
+    renderPayrollRangeReport(buildPayrollRangeReport());
+  }
+});
+
+$("rr-close").addEventListener("click", ()=>{$("rr-dlg").close();});
+$("rr-run").addEventListener("click", ()=>renderPayrollRangeReport(buildPayrollRangeReport()));
+$("rr-xlsx").addEventListener("click", ()=>exportPayrollRangeReport("xlsx"));
+$("rr-pdf").addEventListener("click", ()=>exportPayrollRangeReport("pdf"));
+document.querySelectorAll(".rr-q").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const [a, b] = btn.dataset.rng.split(",");
+    $("rr-from").value = a;
+    $("rr-to").value = b;
+    renderPayrollRangeReport(buildPayrollRangeReport());
+  });
+});
+
+const prevRenderAllWithMultiYear = window.renderAll;
+window.renderAll = function(){
+  syncYearMonthSelectors();
+  if(typeof prevRenderAllWithMultiYear === "function") prevRenderAllWithMultiYear();
+};
+
+})();
+</script></body></html>
