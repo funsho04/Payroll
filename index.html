@@ -68,6 +68,8 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 #lg{min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(160deg,var(--br),#1d8a76)}
 .lgc{width:min(420px,100%);display:grid;gap:12px;padding:26px}.lgc .brand svg{width:48px;height:48px}.lgc .brand b{font-size:16px}
 @media(max-width:900px){.shell{grid-template-columns:1fr}.sb{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.adm{margin:0;display:flex;flex-wrap:wrap;border:0;padding:0}.sb nav{display:flex;flex-wrap:wrap}.r2,.r3{grid-template-columns:1fr}.sb nav button,.adm button{width:auto}}
+.att-box{margin-top:4px}.att-hdr{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}.att-list{display:grid;gap:8px}.att-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--hd)}.att-meta{min-width:0;flex:1}.att-name{font-weight:600;word-break:break-word}.att-sub{color:var(--mu);font-size:12px;margin-top:2px}.att-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.att-item button,.att-hdr button{padding:6px 11px;font-size:12px}
+@media print{.att-box{display:none!important}}
 @media print{.sb,.top,.acts,.pgr,.flt,.kps,.ban,#bp,#ts,#pvb,dialog,#ah,.hint{display:none!important}.shell{display:block}.pvh{display:block}.wrap{overflow:visible}table{min-width:0!important;font-size:7px}th,td{padding:2px 3px!important}body{background:#fff;color:#000}main{padding:6px}.card{box-shadow:none;border:0}@page{size:A3 landscape;margin:8mm}:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#bbb;--ac2:#eee;--hd:#eee;color-scheme:light}table.att th,table.att td{text-align:center!important;vertical-align:middle}table.att th:nth-child(-n+2),table.att td:nth-child(-n+2){text-align:left!important}.dn{font-size:8px}.wd{font-size:6px;color:#000}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#f5b83d"/><text x="20" y="29" text-anchor="middle" font-size="25" font-weight="700" font-family="system-ui,sans-serif" fill="#3b2a05">A</text></symbol></defs></svg>
@@ -112,6 +114,8 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <div class="kps" id="pk"></div>
 <section class="card"><div class="wrap"><table><thead><tr><th>S/N</th><th>Staff ID</th><th>Full Name</th><th>Contractor</th><th>Designations</th><th>Joining Date</th><th class="n">Days in a Month</th><th class="n">No of Days Present</th><th class="n">Base Fees</th><th class="n">Other Benefits</th><th class="n">Overtime Allowance</th><th class="n">Public Holidays</th><th class="n">Transport Allowance</th><th class="n">Feeding Allowance</th><th class="n">Leave Encashment</th><th class="n">Gross Payable</th><th class="n" id="thsc">Service Charge</th><th class="n">Net Payable</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div id="pg1"></div></section>
 <section class="card note">Calculation: days present = P + TO + SK (ABS and unmarked days are unpaid). Base Fees, Other Benefits, Overtime and Feeding = full monthly amount × days present ÷ days in the month. Leave Encashment is paid in the month a staff member completes a year of service: 50% of the full monthly base × (14 − Time Off days taken in the cycle) ÷ 14 (only TO days count, from January 2026). Gross Payable = sum of the money columns. Service Charge = a percentage of Gross Payable (set in Settings, 5% by default) and is added to Gross Payable to give Net Payable. Team lead or Admin can approve and lock a month; once locked, only an Admin can reopen or edit it.</section>
+
+<section class="card att-box" id="pdocs-box"><div class="att-hdr"><div><h2 style="margin:0">Payroll Supporting Documents</h2><span class="note" id="pdocs-sub"></span></div><div class="acts" id="pdocs-act"></div></div><div class="att-list" id="pdocs-list"></div></section>
 </main>
 
 <!-- EMPLOYEES PAGE (Add Staff button located here) -->
@@ -120,6 +124,8 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <div class="acts"><button data-x="xlsx"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Excel</button><button data-x="pdf"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>PDF</button><button data-x="print"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print view</button><button class="p" id="add" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add staff</button><span class="sp"></span><select id="edept"></select><select id="est"><option value="">Status: All</option><option value="Active">Status: Active</option><option value="On Leave">Status: On Leave</option></select></div>
 <section class="card"><div class="sts" id="est2"></div></section>
 <section class="card"><div class="wrap"><table><thead><tr><th>Employee ID</th><th>Full Names</th><th>Phone No</th><th>Email Address</th><th>Designations</th><th>Joining Date</th><th>Home Address</th><th>Mailing Address</th><th>Date of Birth</th><th>Gender</th><th>Marriage Status</th><th>Bank Name</th><th>Account Number</th><th>Status</th><th>Actions</th></tr></thead><tbody id="etb"></tbody></table></div><div id="pg2"></div></section>
+
+<section class="card att-box" id="edocs-box"><div class="att-hdr"><div><h2 style="margin:0">Employee Documents &amp; Records</h2><span class="note" id="edocs-sub"></span></div><div class="acts"><select id="edocs-emp" aria-label="Filter documents by employee" style="padding:6px 10px;font-size:12px"><option value="">All employees</option></select><span id="edocs-act"></span></div></div><div class="att-list" id="edocs-list"></div></section>
 </main>
 
 <!-- ATTENDANCE PAGE -->
@@ -129,6 +135,8 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <div class="acts"><button data-x="xlsx"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Excel</button><button data-x="pdf"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>PDF</button><button data-x="print"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print view</button><span class="sp"></span><label style="display:flex;gap:8px;align-items:center;flex-direction:row">Mark all present for day: <input id="bd" type="number" min="1" style="width:80px"></label><button id="ba">Apply (blank cells only)</button></div>
 <div class="hint"><span class="note" id="ah"></span><span class="chp ok">P Present</span><span class="chp" style="color:var(--rd)">ABS Absent</span><span class="chp" style="color:#1849a9">TO Time off</span><span class="chp wn">SK Sick</span></div>
 <section class="card"><div class="wrap"><table class="att"><thead id="ath"></thead><tbody id="atb"></tbody></table></div><div id="pg3"></div><p class="note" id="asum"></p></section>
+
+<section class="card att-box" id="adocs-box"><div class="att-hdr"><div><h2 style="margin:0">Attendance &amp; Approval Documents</h2><span class="note" id="adocs-sub"></span></div><div class="acts" id="adocs-act"></div></div><div class="att-list" id="adocs-list"></div></section>
 </main>
 </div></div></div>
 
@@ -156,7 +164,7 @@ let S={...defS},R=[],AT={},MO={},USERS={},M=CURM,V="o",ME=null,DB=null,LD={r:0,a
    - Attendance Staff (ac): Can ONLY edit attendance for the CURRENT DATE (today) when the current month is open.
    - View Only (view): Read-only access.
 */
-const ROLE=()=>ME?ME.role:"",ADMIN=()=>ROLE()==="admin",TL=()=>ROLE()==="tl";
+const ROLE=()=>ME?ME.role:"",ADMIN=()=>ROLE()==="admin",TL=()=>ROLE()==="tl",AC=()=>ROLE()==="ac";
 const $=id=>document.getElementById(id),KEY=m=>`${YR}-${String(m+1).padStart(2,"0")}`,DIM=m=>new Date(YR,m+1,0).getDate(),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const closed=m=>!!MO[KEY(m)],X=m=>{const s=(MO[KEY(m)]||{}).snap;return s?{S:s.S,R:s.R}:{S,R}},n=v=>X(M).S.cur+Math.round(v).toLocaleString("en-NG"),fd=s=>{const[a,b,c]=String(s||"").split("-").map(Number);return a?new Date(a,b-1,c).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}):"—"};
 const strOf=(m,id)=>{const s=(AT[KEY(m)]||{})[id]||"",d=DIM(m);return(s+"-".repeat(d)).slice(0,d)},attOf=(m,id)=>[...strOf(m,id)].map(c=>DEC[c]||"");
@@ -518,5 +526,403 @@ function initLocalStore(){
   let saved=null;try{saved=JSON.parse(sessionStorage.getItem("pm-user"))}catch(e){}
   if(saved&&saved.role)enter(saved);
   else renderAll();
+})();
+</script>
+<dialog id="ad"><h2 id="adt">Attach document</h2><p class="note" id="ad-context"></p>
+<div class="g" style="margin-top:8px">
+<label>Document title / description<input id="ad-title" placeholder="e.g. Management approval for salary increase"></label>
+<label>Document category<select id="ad-cat"></select></label>
+<label id="ad-scope-wrap">Period / Scope<select id="ad-scope"></select></label>
+<label id="ad-emp-wrap">Staff member (optional)<select id="ad-emp"></select></label>
+<label style="grid-column:1/-1">Select file (PDF, image, spreadsheet, CSV, text, or Word document — up to 3 MB)<input id="ad-file" type="file"></label>
+</div>
+<p class="note" id="ad-info" style="margin-top:8px"></p>
+<p class="note" id="ad-err" style="color:var(--rd);margin:4px 0 0"></p>
+<div class="row"><button type="button" id="ad-cx">Cancel</button><button class="p" type="button" id="ad-sv">Save attachment</button></div>
+</dialog>
+
+<script>
+(()=>{
+const MAX_DOC_BYTES = 3 * 1024 * 1024;
+let DOCS = [];
+let pendingDocTarget = null;
+
+const DOC_CATS = {
+  employees: [
+    "Employment Contract / Offer Letter",
+    "Management Approval (Salary Increase)",
+    "ID / Driver's License / Credentials",
+    "Bank / Tax / Guarantor Form",
+    "Other Employee Document"
+  ],
+  attendance: [
+    "Management Approval (Salary Increase)",
+    "Leave / Time-Off Approval",
+    "Sick Leave / Medical Note",
+    "Signed Daily Attendance Sheet",
+    "Other Supporting Document"
+  ],
+  payroll: [
+    "Management Approval (Salary Increase)",
+    "Payroll Sign-Off / Schedule",
+    "Allowance / Overtime Approval",
+    "Other Payroll Document"
+  ]
+};
+
+function canAttachDoc(page){
+  if(!ME) return false;
+  if(ROLE()==="view") return false;
+  if(page==="payroll") return ADMIN() || TL();
+  if(page==="employees") return ADMIN() || TL();
+  if(page==="attendance") return ADMIN() || TL() || AC();
+  return false;
+}
+
+function canDeleteDoc(docItem){
+  if(!ME) return false;
+  if(ADMIN()) return true;
+  if(docItem && docItem.uploadedByKey && ME.key && docItem.uploadedByKey === ME.key) return true;
+  if(TL() && docItem && docItem.page !== "employees") return true;
+  return false;
+}
+
+function fmtSize(bytes){
+  const b = Number(bytes||0);
+  if(!b) return "0 KB";
+  if(b < 1024) return b + " B";
+  if(b < 1024*1024) return (b/1024).toFixed(1) + " KB";
+  return (b/(1024*1024)).toFixed(2) + " MB";
+}
+
+function readFileAsDataUrl(file){
+  return new Promise((resolve, reject)=>{
+    const fr = new FileReader();
+    fr.onload = ()=>resolve(String(fr.result||""));
+    fr.onerror = ()=>reject(new Error("Could not read file."));
+    fr.readAsDataURL(file);
+  });
+}
+
+function populateEmpFilterDropdown(){
+  const sel = $("edocs-emp");
+  if(!sel) return;
+  const prev = sel.value;
+  const counts = {};
+  DOCS.filter(d=>d.page==="employees" && d.empId).forEach(d=>{ counts[d.empId] = (counts[d.empId]||0) + 1; });
+  sel.innerHTML = `<option value="">All employees (${DOCS.filter(d=>d.page==="employees").length})</option>` +
+    R.map(r=>`<option value="${esc(r.id)}">${esc(r.id)} — ${esc(r.name)}${counts[r.id]?` (${counts[r.id]})`:""}</option>`).join("");
+  if(prev && R.some(r=>r.id===prev)) sel.value = prev;
+}
+
+function openDocModal(page, empId=null){
+  if(!canAttachDoc(page)) return toast("You do not have permission to attach documents on this page.");
+  pendingDocTarget = { page, empId: empId || null };
+  $("ad-title").value = "";
+  $("ad-file").value = "";
+  $("ad-err").textContent = "";
+  $("ad-info").textContent = "Saved locally so attachments persist across sessions.";
+
+  const catSel = $("ad-cat");
+  catSel.innerHTML = (DOC_CATS[page] || DOC_CATS.attendance).map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+  const scopeWrap = $("ad-scope-wrap");
+  const scopeSel = $("ad-scope");
+  const empSel = $("ad-emp");
+
+  const empOpts = (page==="employees"
+    ? [`<option value="">General Employees Directory</option>`]
+    : [`<option value="">All Staff / General</option>`]
+  ).concat(R.map(r=>`<option value="${esc(r.id)}"${empId===r.id?" selected":""}>${esc(r.id)} — ${esc(r.name)} (${esc(r.dept)})</option>`));
+  empSel.innerHTML = empOpts.join("");
+
+  if(page==="payroll"){
+    $("adt").textContent = `Attach Payroll Document — ${MN[M]} ${YR}`;
+    $("ad-context").textContent = `Attach management approvals, salary increase memos, or schedules for ${MN[M]} ${YR}.`;
+    scopeWrap.hidden = false;
+    scopeSel.innerHTML = `<option value="month:${KEY(M)}">Month: ${MN[M]} ${YR}</option><option value="general:all">General Payroll</option>`;
+  }else if(page==="attendance"){
+    $("adt").textContent = `Attach Attendance / Approval Document — ${MN[M]} ${YR}`;
+    $("ad-context").textContent = `Attach management approval for salary increase, leave notes, or attendance records for ${MN[M]} ${YR}.`;
+    scopeWrap.hidden = false;
+    scopeSel.innerHTML = `<option value="month:${KEY(M)}">Month: ${MN[M]} ${YR}</option><option value="general:all">General Attendance</option>`;
+  }else{
+    const targetEmp = empId ? R.find(x=>x.id===empId) : null;
+    $("adt").textContent = targetEmp ? `Attach Document — ${targetEmp.name} (${targetEmp.id})` : "Attach Employee Document";
+    $("ad-context").textContent = targetEmp
+      ? `Upload a file directly under ${targetEmp.name} (${targetEmp.id} · ${targetEmp.dept}).`
+      : "Select an employee below to attach the document to their record.";
+    scopeWrap.hidden = true;
+    scopeSel.innerHTML = `<option value="general:all">Employee Record</option>`;
+  }
+  $("ad").showModal();
+}
+
+$("ad-file").addEventListener("change", ()=>{
+  const f = $("ad-file").files && $("ad-file").files[0];
+  $("ad-err").textContent = "";
+  if(!f){ $("ad-info").textContent = ""; return; }
+  if(!$("ad-title").value.trim()){
+    $("ad-title").value = f.name.replace(/\.[^.]+$/, "");
+  }
+  $("ad-info").textContent = `Selected: ${f.name} (${fmtSize(f.size)})`;
+  if(f.size > MAX_DOC_BYTES){
+    $("ad-err").textContent = `File exceeds the ${fmtSize(MAX_DOC_BYTES)} limit.`;
+  }
+});
+
+$("ad-cx").addEventListener("click", ()=>{$("ad").close();pendingDocTarget=null;});
+
+$("ad-sv").addEventListener("click", async ()=>{
+  if(!pendingDocTarget) return;
+  const f = $("ad-file").files && $("ad-file").files[0];
+  const title = $("ad-title").value.trim();
+  const category = $("ad-cat").value;
+  const scopeVal = $("ad-scope").value;
+  const empId = $("ad-emp").value || null;
+  if(!f) return ($("ad-err").textContent = "Please choose a file to attach.");
+  if(f.size > MAX_DOC_BYTES) return ($("ad-err").textContent = `File exceeds the ${fmtSize(MAX_DOC_BYTES)} limit.`);
+  try{
+    const dataUrl = await readFileAsDataUrl(f);
+    const page = pendingDocTarget.page;
+    const empObj = empId ? R.find(x=>x.id===empId) : null;
+    const newDoc = {
+      id: "doc_" + Date.now() + "_" + Math.random().toString(36).slice(2,7),
+      page,
+      category,
+      monthKey: page!=="employees" ? (scopeVal==="general:all" ? null : KEY(M)) : null,
+      empId,
+      empName: empObj ? empObj.name : null,
+      title: title || f.name,
+      fileName: f.name,
+      mimeType: f.type || "application/octet-stream",
+      size: f.size,
+      dataUrl,
+      uploadedBy: ME.name,
+      uploadedByKey: ME.key || ME.name,
+      uploadedAt: new Date().toISOString()
+    };
+    const nextList = [newDoc, ...DOCS];
+    await DB.doc("docs/main").set({ list: nextList });
+    $("ad").close();
+    pendingDocTarget = null;
+    toast(empObj ? `Document attached for ${empObj.name}.` : "Document attached.");
+    renderAll();
+  }catch(err){
+    $("ad-err").textContent = "Not saved: " + ((err && err.message) || "error");
+  }
+});
+
+function downloadDoc(docId){
+  const item = DOCS.find(d=>d.id===docId);
+  if(!item || !item.dataUrl) return toast("Document file not found.");
+  const a = document.createElement("a");
+  a.href = item.dataUrl;
+  a.download = item.fileName || (item.title + ".bin");
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function previewDoc(docId){
+  const item = DOCS.find(d=>d.id===docId);
+  if(!item || !item.dataUrl) return toast("Document file not found.");
+  const win = window.open("", "_blank", "noopener");
+  if(!win) return downloadDoc(docId);
+  const safeName = esc(item.fileName || item.title);
+  if((item.mimeType||"").startsWith("image/")){
+    win.document.write(`<!doctype html><title>${safeName}</title><body style="margin:0;background:#111;display:grid;place-items:center;min-height:100vh"><img src="${item.dataUrl}" style="max-width:100%;max-height:100vh" alt="${safeName}"></body>`);
+  }else if((item.mimeType||"")==="application/pdf"){
+    win.document.write(`<!doctype html><title>${safeName}</title><body style="margin:0"><iframe src="${item.dataUrl}" style="border:0;width:100vw;height:100vh"></iframe></body>`);
+  }else{
+    win.document.write(`<!doctype html><title>${safeName}</title><body style="font-family:system-ui,sans-serif;padding:24px"><h3>${safeName}</h3><p>Size: ${fmtSize(item.size)} · Uploaded by ${esc(item.uploadedBy||"")}</p><a href="${item.dataUrl}" download="${safeName}">Download file</a></body>`);
+  }
+  win.document.close();
+}
+
+async function deleteDoc(docId){
+  const item = DOCS.find(d=>d.id===docId);
+  if(!item) return;
+  if(!canDeleteDoc(item)) return toast("You do not have permission to remove this document.");
+  const nextList = DOCS.filter(d=>d.id!==docId);
+  try{
+    await DB.doc("docs/main").set({ list: nextList });
+    toast("Document removed.");
+    renderAll();
+  }catch(err){
+    fail(err);
+  }
+}
+
+function renderDocSection(page, listElId, subElId, actElId){
+  const listEl = $(listElId), subEl = $(subElId), actEl = $(actElId);
+  if(!listEl || !subEl || !actEl) return;
+  const q = ($("gs") && $("gs").value || "").toLowerCase().trim();
+  const filterEmpId = (page==="employees" && $("edocs-emp")) ? $("edocs-emp").value : "";
+
+  let items = DOCS.filter(d=>d.page===page);
+  if(page==="payroll" || page==="attendance"){
+    items = items.filter(d=>!d.monthKey || d.monthKey===KEY(M));
+  }
+  if(page==="employees" && filterEmpId){
+    items = items.filter(d=>d.empId===filterEmpId);
+  }
+  if(q){
+    items = items.filter(d=>
+      String(d.title||"").toLowerCase().includes(q) ||
+      String(d.category||"").toLowerCase().includes(q) ||
+      String(d.fileName||"").toLowerCase().includes(q) ||
+      String(d.empId||"").toLowerCase().includes(q) ||
+      String(d.empName||"").toLowerCase().includes(q) ||
+      String(d.uploadedBy||"").toLowerCase().includes(q)
+    );
+  }
+  const empObj = filterEmpId ? R.find(r=>r.id===filterEmpId) : null;
+  const pageLabel = page==="payroll"
+    ? `Payroll (${MN[M]} ${YR})`
+    : page==="attendance"
+      ? `Attendance (${MN[M]} ${YR})`
+      : (empObj ? `${empObj.name} (${empObj.id})` : "All Employees");
+
+  subEl.textContent = `${items.length} document(s) shown for ${pageLabel}`;
+  actEl.innerHTML = canAttachDoc(page)
+    ? `<button type="button" class="p" data-att-open="${page}"${filterEmpId?` data-att-emp="${esc(filterEmpId)}"`:""}>+ Attach document</button>`
+    : "";
+
+  if(!items.length){
+    listEl.innerHTML = `<div class="note">No documents attached for ${esc(pageLabel)} yet.</div>`;
+    return;
+  }
+  listEl.innerHTML = items.map(d=>{
+    const whoTag = d.empId ? `${esc(d.empId)} · ${esc(d.empName||"")}` : (d.monthKey ? esc(d.monthKey) : "General");
+    const catTag = d.category ? `<span class="chp ok" style="margin-left:6px">${esc(d.category)}</span>` : "";
+    const dt = d.uploadedAt ? esc(String(d.uploadedAt).slice(0,10)) : "";
+    return `<div class="att-item">
+      <div class="att-meta">
+        <div class="att-name">${esc(d.title||d.fileName)}${catTag}<span class="chp" style="margin-left:6px">${whoTag}</span></div>
+        <div class="att-sub">${esc(d.fileName)} · ${fmtSize(d.size)} · Uploaded by ${esc(d.uploadedBy||"User")}${dt?" on "+dt:""}</div>
+      </div>
+      <div class="att-acts">
+        <button type="button" data-doc-vw="${esc(d.id)}">Preview</button>
+        <button type="button" data-doc-dl="${esc(d.id)}">Download</button>
+        ${canDeleteDoc(d)?`<button type="button" class="d" data-doc-del="${esc(d.id)}">Remove</button>`:""}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+/* Enhance Employees table rows with a direct per-employee Docs button */
+const origRenderEmp = window.renderEmp;
+window.renderEmp = function(){
+  if(typeof origRenderEmp === "function") origRenderEmp();
+  const tbody = $("etb");
+  if(!tbody) return;
+  tbody.querySelectorAll("tr").forEach(tr=>{
+    const idCell = tr.firstElementChild;
+    const actDiv = tr.querySelector(".acts");
+    if(!idCell || !actDiv) return;
+    const empId = idCell.textContent.trim();
+    const count = DOCS.filter(d=>d.empId===empId).length;
+    if(!actDiv.querySelector("[data-emp-doc]")){
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.dataset.empDoc = empId;
+      btn.title = "Attach or view documents for " + empId;
+      btn.textContent = count ? `Docs (${count})` : "+ Doc";
+      actDiv.appendChild(btn);
+    }
+  });
+};
+
+const origOpenV = window.openV;
+window.openV = function(id){
+  if(typeof origOpenV === "function") origOpenV(id);
+  const r = R.find(z=>z.id===id);
+  if(!r) return;
+  const empDocs = DOCS.filter(d=>d.empId===id);
+  const docSummary = empDocs.length
+    ? empDocs.map(d=>`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--bd)"><span><b>${esc(d.title||d.fileName)}</b>${d.category?` <span class="chp ok">${esc(d.category)}</span>`:""} <span class="note">(${esc(d.fileName)}, ${fmtSize(d.size)})</span></span><span class="acts"><button type="button" data-doc-vw="${esc(d.id)}">Preview</button><button type="button" data-doc-dl="${esc(d.id)}">Download</button>${canDeleteDoc(d)?`<button type="button" class="d" data-doc-del="${esc(d.id)}">Remove</button>`:""}</span></div>`).join("")
+    : `<span class="note">No documents attached for ${esc(r.name)} yet.</span>`;
+  $("vb").innerHTML += `<div class="note">Attached docs (${empDocs.length})</div><div>${docSummary}</div>`;
+  if(canAttachDoc("employees")){
+    const vxBtn = $("vf").querySelector("#vx");
+    const attachBtn = document.createElement("button");
+    attachBtn.type = "button";
+    attachBtn.className = "p";
+    attachBtn.textContent = "+ Attach document";
+    attachBtn.onclick = ()=>openDocModal("employees", id);
+    if(vxBtn) $("vf").insertBefore(attachBtn, vxBtn);
+    else $("vf").appendChild(attachBtn);
+  }
+};
+
+const origRenderAll = window.renderAll;
+window.renderAll = function(){
+  if(typeof origRenderAll === "function") origRenderAll();
+  if(!ME || !DB || !(LD.r && LD.a)) return;
+  if(V==="p") renderDocSection("payroll", "pdocs-list", "pdocs-sub", "pdocs-act");
+  if(V==="e"){
+    populateEmpFilterDropdown();
+    renderDocSection("employees", "edocs-list", "edocs-sub", "edocs-act");
+  }
+  if(V==="a") renderDocSection("attendance", "adocs-list", "adocs-sub", "adocs-act");
+};
+
+if($("edocs-emp")){
+  $("edocs-emp").addEventListener("change", ()=>{
+    renderDocSection("employees", "edocs-list", "edocs-sub", "edocs-act");
+  });
+}
+
+document.addEventListener("click", e=>{
+  const empDocB = e.target.closest("[data-emp-doc]");
+  if(empDocB){
+    const empId = empDocB.dataset.empDoc;
+    const existing = DOCS.filter(d=>d.empId===empId);
+    if(existing.length){
+      openV(empId);
+    }else if(canAttachDoc("employees")){
+      openDocModal("employees", empId);
+    }else{
+      openV(empId);
+    }
+    return;
+  }
+  const openB = e.target.closest("[data-att-open]");
+  if(openB){ openDocModal(openB.dataset.attOpen, openB.dataset.attEmp || null); return; }
+  const vwB = e.target.closest("[data-doc-vw]");
+  if(vwB){ previewDoc(vwB.dataset.docVw); return; }
+  const dlB = e.target.closest("[data-doc-dl]");
+  if(dlB){ downloadDoc(dlB.dataset.docDl); return; }
+  const delB = e.target.closest("[data-doc-del]");
+  if(delB){
+    deleteDoc(delB.dataset.docDel).then(()=>{
+      if($("vd") && $("vd").open){
+        const titleTxt = $("vt").textContent;
+        const r = R.find(x=>x.name===titleTxt);
+        if(r) openV(r.id);
+      }
+    });
+    return;
+  }
+});
+
+const initTimer = setInterval(()=>{
+  if(typeof DB !== "undefined" && DB && typeof DB.doc === "function"){
+    clearInterval(initTimer);
+    DB.doc("docs/main").onSnapshot(s=>{
+      DOCS = (s && s.exists && s.data() && Array.isArray(s.data().list)) ? s.data().list : [];
+      if(ME && DB && LD.r && LD.a){
+        if(V==="p") renderDocSection("payroll", "pdocs-list", "pdocs-sub", "pdocs-act");
+        if(V==="e"){
+          populateEmpFilterDropdown();
+          renderEmp();
+          renderDocSection("employees", "edocs-list", "edocs-sub", "edocs-act");
+        }
+        if(V==="a") renderDocSection("attendance", "adocs-list", "adocs-sub", "adocs-act");
+      }
+    });
+  }
+}, 50);
 })();
 </script></body></html>
