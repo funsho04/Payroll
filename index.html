@@ -31,8 +31,8 @@ a.btn,.acts button{display:inline-flex;align-items:center;gap:8px}a.btn{border:1
 .ban.open{background:color-mix(in srgb,var(--wn) 11%,var(--card));border-color:color-mix(in srgb,var(--wn) 40%,var(--bd))}
 .bt{display:flex;gap:12px;align-items:center}.bt svg{width:28px;height:28px;color:var(--ok)}.ban.open .bt svg{color:var(--wn)}.bt b{font-size:16px}
 .kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.kp small{color:var(--mu);display:block}.kp b{font-size:22px}
-.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:2000px}
-th,td{padding:10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap;vertical-align:middle}th{background:var(--hd);color:var(--mu);font-size:12px;font-weight:600}
+.wrap{max-height:68vh;overflow:auto;border-radius:10px}table{border-collapse:collapse;width:100%;min-width:2000px}
+th,td{padding:10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap;vertical-align:middle}thead th{position:sticky;top:0;z-index:3;background:var(--hd);color:var(--mu);font-size:12px;font-weight:600;box-shadow:inset 0 -1px 0 var(--bd)}
 th.n,td.n{text-align:right}td.w{white-space:normal;min-width:150px;max-width:230px}td .acts{flex-wrap:nowrap;gap:6px}td .acts button{padding:6px 12px}
 .badge{background:color-mix(in srgb,var(--rd) 15%,transparent);color:var(--rd);border-radius:99px;padding:1px 8px;font-weight:600;font-size:12px}
 .av{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:11px;font-weight:700;margin-right:8px;vertical-align:middle;flex:none}.nm{display:inline-flex;align-items:center}
@@ -52,7 +52,7 @@ th.n,td.n{text-align:right}td.w{white-space:normal;min-width:150px;max-width:230
 .charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-width:980px}
 .sts{display:flex;flex-wrap:wrap}.st1{flex:1;min-width:120px;padding:4px 16px;border-right:1px solid var(--bd)}.st1:last-child{border:0}.st1 b{font-size:24px;display:block}.st1 small{color:var(--mu)}
 table.att{min-width:1500px}table.att th,table.att td{text-align:center;padding:6px 4px;font-size:12px}table.att th:nth-child(-n+2),table.att td:nth-child(-n+2){text-align:left;padding-left:10px}
-table.att th.dh{padding:5px 2px}.dn,.wd{display:block;text-align:center}.dn{font-weight:700;font-size:12px;color:var(--tx)}.wd{font-size:9px;font-weight:600;color:var(--mu)}th.wk{background:color-mix(in srgb,var(--mu) 14%,var(--hd))}th.td .dn{color:var(--ac)}
+table.att th.dh{padding:5px 2px}.dn,.wd{display:block;text-align:center}.dn{font-weight:700;font-size:12px;color:var(--tx)}.wd{font-size:9px;font-weight:600;color:var(--mu)}thead th.wk{background:color-mix(in srgb,var(--mu) 14%,var(--hd));z-index:4}th.td .dn{color:var(--ac)}
 .ac{user-select:none;min-width:34px;font-weight:600;opacity:.85}.ac.ed{cursor:pointer;opacity:1;outline:1px solid var(--ac);outline-offset:-1px}.cP{background:color-mix(in srgb,var(--ok) 18%,transparent)}.cABS{background:color-mix(in srgb,var(--rd) 22%,transparent);color:var(--rd)}.cTO{background:color-mix(in srgb,#1f6feb 20%,transparent)}.cSK{background:color-mix(in srgb,var(--wn) 28%,transparent)}.ac.wk.cP,.ac.wk.c{background:color-mix(in srgb,var(--mu) 13%,transparent)}
 .hint{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--hd);border:1px solid var(--bd);border-radius:12px;padding:10px 14px}.hint .chp{font-size:11px}
 #bell{position:relative;border-radius:99px;padding:9px 11px}#bc{position:absolute;top:-6px;right:-6px;background:var(--rd);color:#fff;border-radius:99px;font-size:11px;padding:0 6px;min-width:18px}
@@ -70,7 +70,7 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 @media(max-width:900px){.shell{grid-template-columns:1fr}.sb{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.adm{margin:0;display:flex;flex-wrap:wrap;border:0;padding:0}.sb nav{display:flex;flex-wrap:wrap}.r2,.r3{grid-template-columns:1fr}.sb nav button,.adm button{width:auto}}
 .att-box{margin-top:4px}.att-hdr{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}.att-list{display:grid;gap:8px}.att-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--hd)}.att-meta{min-width:0;flex:1}.att-name{font-weight:600;word-break:break-word}.att-sub{color:var(--mu);font-size:12px;margin-top:2px}.att-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.att-item button,.att-hdr button{padding:6px 11px;font-size:12px}
 @media print{.att-box{display:none!important}}
-@media print{.sb,.top,.acts,.pgr,.flt,.kps,.ban,#bp,#ts,#pvb,dialog,#ah,.hint{display:none!important}.shell{display:block}.pvh{display:block}.wrap{overflow:visible}table{min-width:0!important;font-size:7px}th,td{padding:2px 3px!important}body{background:#fff;color:#000}main{padding:6px}.card{box-shadow:none;border:0}@page{size:A3 landscape;margin:8mm}:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#bbb;--ac2:#eee;--hd:#eee;color-scheme:light}table.att th,table.att td{text-align:center!important;vertical-align:middle}table.att th:nth-child(-n+2),table.att td:nth-child(-n+2){text-align:left!important}.dn{font-size:8px}.wd{font-size:6px;color:#000}}
+@media print{.sb,.top,.acts,.pgr,.flt,.kps,.ban,#bp,#ts,#pvb,dialog,#ah,.hint{display:none!important}.shell{display:block}.pvh{display:block}.wrap{max-height:none!important;overflow:visible!important}thead th{position:static!important;box-shadow:none!important}table{min-width:0!important;font-size:7px}th,td{padding:2px 3px!important}body{background:#fff;color:#000}main{padding:6px}.card{box-shadow:none;border:0}@page{size:A3 landscape;margin:8mm}:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#bbb;--ac2:#eee;--hd:#eee;color-scheme:light}table.att th,table.att td{text-align:center!important;vertical-align:middle}table.att th:nth-child(-n+2),table.att td:nth-child(-n+2){text-align:left!important}.dn{font-size:8px}.wd{font-size:6px;color:#000}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#f5b83d"/><text x="20" y="29" text-anchor="middle" font-size="25" font-weight="700" font-family="system-ui,sans-serif" fill="#3b2a05">A</text></symbol></defs></svg>
 
@@ -169,16 +169,18 @@ function availableYears(){
   set.add(YR);
   return Array.from(set).sort((a,b)=>a-b);
 }
+let _lastYrKey="",_lastMoKey="";
 function syncYearMonthSelectors(){
   const ys=$("yr"),ms=$("mo");
   if(ys){
-    const yrs=availableYears();
-    ys.innerHTML=yrs.map(y=>`<option value="${y}">${y}</option>`).join("");
-    ys.value=String(YR);
+    const yrs=availableYears(),yk=yrs.join(",");
+    if(_lastYrKey!==yk){ys.innerHTML=yrs.map(y=>`<option value="${y}">${y}</option>`).join("");_lastYrKey=yk;}
+    if(ys.value!==String(YR))ys.value=String(YR);
   }
   if(ms){
-    ms.innerHTML=MN.map((m,i)=>`<option value="${i}">${m} ${YR}</option>`).join("");
-    ms.value=String(M);
+    const mk=String(YR)+":"+MN.join(",");
+    if(_lastMoKey!==mk){ms.innerHTML=MN.map((m,i)=>`<option value="${i}">${m} ${YR}</option>`).join("");_lastMoKey=mk;}
+    if(ms.value!==String(M))ms.value=String(M);
   }
 }
 
@@ -380,7 +382,7 @@ $("cx").onclick=()=>$("dlg").close();$("add").onclick=()=>openF(null);$("etb").o
 
 function openS(){if(!ADMIN())return; $("sf").innerHTML=`<label>Currency symbol<input id="s_cur" value="${esc(S.cur)}"></label><label>Feeding allowance / month<input id="s_feed" type="number" value="${S.feed}"></label><label>Public holiday rate / day<input id="s_phRate" type="number" value="${S.phRate}"></label><label>Transport mode<select id="s_trM"><option value="day"${S.trM==="day"?" selected":""}>Per day present</option><option value="fixed"${S.trM==="fixed"?" selected":""}>Fixed monthly</option></select></label><label>Service charge (% of gross)<input id="s_svc" type="number" min="0" step="0.1" value="${S.svc==null?5:S.svc}"></label><label>Notify at absent days ≥<input id="s_thr" type="number" min="1" value="${S.thr}"></label>${D.map((d,i)=>`<label>${d} base<input id="s_c${i}b" type="number" value="${S.cats[d].base}"></label><label>${d} other benefit<input id="s_c${i}n" type="number" value="${S.cats[d].ben}"></label><label>${d} fixed overtime<input id="s_c${i}o" type="number" value="${S.cats[d].ot}"></label>`).join("")}`;$("sd").showModal()}
 $("set").onclick=openS;$("sx").onclick=()=>$("sd").close();
-$("ss").onclick=async()=>{const N={cur:$("s_cur").value,feed:+$("s_feed").value||0,phRate:+$("s_phRate").value||0,trM:$("s_trM").value,thr:Math.max(1,+$("s_thr").value||1),svc:+$("s_svc").value||0,cats:Object.fromEntries(D.map((d,i)=>[d,{base:+$("s_c"+i+"b").value||0,ben:+$("s_c"+i+"n").value||0,ot:+$("s_c"+i+"o").value||0}]))};try{await DB.doc("config/main").set({S:N});$("sd").close();toast("Settings saved.")}catch(er){fail(er)}};
+$("ss").onclick=async()=>{const N={cur:($("s_cur").value||"₦").trim()||"₦",feed:+$("s_feed").value||0,phRate:+$("s_phRate").value||0,trM:$("s_trM").value,thr:Math.max(1,+$("s_thr").value||1),svc:+$("s_svc").value||0,cats:Object.fromEntries(D.map((d,i)=>[d,{base:+$("s_c"+i+"b").value||0,ben:+$("s_c"+i+"n").value||0,ot:+$("s_c"+i+"o").value||0}]))};try{await DB.doc("config/main").set({S:N});$("sd").close();toast("Settings saved.")}catch(er){fail(er)}};
 
 const b64=u=>btoa(String.fromCharCode(...u)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
 async function hash(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:120000,hash:"SHA-256"},k,256)))}
@@ -468,7 +470,7 @@ function exportData(kind){const x=X(M);
 
 async function doX(kind,fmt){if(!DL)return toast("Downloads are not available in this view.");const d=exportData(kind),fn=`${d.sheet}_${MN[M]}_${YR}`;
  try{if(fmt==="xlsx"){if(!window.XLSX)return toast("The Excel library did not load. Check your connection.");const ws=XLSX.utils.aoa_to_sheet([d.head,...(d.head2?[d.head2]:[]),...d.body]);ws["!cols"]=d.head.map((h,i)=>({wch:Math.min(40,Math.max(String(h).length,...d.body.slice(0,40).map(r=>String(r[i]==null?"":r[i]).length))+2)}));
-   d.money.forEach(j=>{for(let i=1;i<=d.body.length;i++){const c=ws[XLSX.utils.encode_cell({r:i,c:j})];if(c)c.z="#,##0"}});const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,d.sheet);await DL.save({filename:fn+".xlsx",data:XLSX.write(wb,{bookType:"xlsx",type:"array"})})}
+   const rOff=d.head2?2:1;d.money.forEach(j=>{for(let i=rOff;i<rOff+d.body.length;i++){const c=ws[XLSX.utils.encode_cell({r:i,c:j})];if(c)c.z="#,##0"}});const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,d.sheet);await DL.save({filename:fn+".xlsx",data:XLSX.write(wb,{bookType:"xlsx",type:"array"})})}
   else{if(!window.jspdf)return toast("The PDF library did not load. Check your connection.");const doc=new window.jspdf.jsPDF({orientation:"landscape",unit:"pt",format:"a3"});doc.setFontSize(14);doc.text("Ambike Financials Inc.",30,34);doc.setFontSize(10);doc.text(`${d.title}  |  Prepared by ${ME.name}  |  ${new Date().toLocaleDateString("en-GB")}`,30,52);
    doc.autoTable({head:d.head2?[d.head,d.head2]:[d.head],body:d.body.map(r=>r.map((v,j)=>d.money.includes(j)&&typeof v==="number"?v.toLocaleString("en-NG"):String(v==null?"":v))),startY:64,styles:{fontSize:d.head.length>20?5:7,cellPadding:2,halign:d.head2?"center":"left",valign:"middle"},headStyles:{fillColor:[14,107,92],halign:d.head2?"center":"left",valign:"middle"},columnStyles:d.head2?{0:{halign:"left"},1:{halign:"left"}}:Object.fromEntries(d.money.map(j=>[j,{halign:"right"}]))});await DL.save({filename:fn+".pdf",data:doc.output("arraybuffer")})}
   toast("File ready.")}catch(e){if(!e||e.code!=="declined")toast("Could not save: "+((e&&e.message)||"error"))}}
@@ -631,6 +633,10 @@ function initLocalStore(){
         if(!cSnap.exists && seed["config/main"]) await fs.doc("config/main").set(seed["config/main"]);
         const mSnap = await fs.doc("months/2026-11").get();
         if(!mSnap.exists && seed["months/2026-11"]) await fs.doc("months/2026-11").set(seed["months/2026-11"]);
+        for(const ak of ["att/2026-11", "att/2026-12"]){
+          const aSnap = await fs.doc(ak).get();
+          if(!aSnap.exists && seed[ak]) await fs.doc(ak).set(seed[ak]);
+        }
         return fs;
       })();
     }
@@ -714,7 +720,7 @@ function initLocalStore(){
 
   DB.doc("config/main").onSnapshot(snap => {
     const d = snap.exists ? snap.data() : null;
-    if(d && d.S) S = {...defS, ...d.S};
+    if(d && d.S) S = {...defS, ...d.S, cats: {...defS.cats, ...(d.S.cats || {})}};
     renderAll();
   });
 
