@@ -17,7 +17,7 @@ A zero-build, single-page **Payroll, Attendance & Workforce Management Portal** 
 | **Attendance** | Monthly day-by-day grid (`1`–`31` with weekday headers and weekend indicators), status legend (`P Present`, `ABS Absent`, `TO Time off`, `SK Sick`), bulk `Mark all present for day` control, Excel import/export, PDF export, print view, and document attachment. |
 | **Employees** | Searchable and filterable employee directory (`102 Total Employees`, `Active`, `On Leave`, and designation counts), `+ Add staff`, `Import Excel`, `+ Attach document`, and full staff records (`Employee ID`, `Full Names`, `Phone No`, `Email Address`, `Designations`, `Joining Date`, `Home Address`, `Mailing Address`, `Date of Birth`, `Gender`, bank details, and profile actions). |
 
-> **Optional Screenshot Embedding:** Once you upload your images to your repository (e.g., `Login.png`, `Overview.png`, `screenshots/Payroll.png`, `screenshots/attendance.png`, `screenshots/employees.png`), add Markdown image tags like `![Overview](screenshots/overview.png)` under this section so visitors see them immediately on GitHub. ![](Login.png)
+> **Optional Screenshot Embedding:** Once you upload your images to your repository (e.g., `Login.png`, `Overview.png`, `screenshots/Payroll.png`, `screenshots/attendance.png`, `screenshots/employees.png`), add Markdown image tags like `![Overview](screenshots/overview.png)` under this section so visitors see them immediately on GitHub. ![](Login.png) ![](Overview.png) ![](Payroll.png) ![](Attendance.png) ![](Employees.png)
 
 ---
 
