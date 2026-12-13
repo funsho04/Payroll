@@ -64,20 +64,7 @@ Passwords are randomly salted (`crypto.getRandomValues`) and hashed client-side 
 
 | Role | Username | Default Password |
 | :--- | :--- | :--- |
-| **Admin** | `admin` | `admin123` |
-| **Team Lead** | `funsho.sayyid` | `123456` |
-| **Attendance Staff** | `Attendant` | `123456` |
+
 | **View Only** | `visitor` | `123456` |
 
 ---
-
-## Architecture & Persistence
-
-```text
-index.html (Single-File Application)
- ├── UI & Styling ────────── Responsive layout, Dark/Light themes, Print stylesheet, Modal dialogs
- ├── Payroll & Analytics ──── Pro-rata calculation engine + Native SVG charts & heatmap
- ├── Reporting & Exports ──── jsPDF + AutoTable pay stubs, Excel/CSV exports, Bank schedules
- └── Data Layer ───────────── Dual-mode DB wrapper (doc / collection / onSnapshot)
-      ├── Cloud Firestore ──── Real-time multi-user sync + IndexedDB persistence
-      └── localStorage ─────── Automatic offline fallback & initial seed store
