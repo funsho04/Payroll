@@ -3,11 +3,6 @@
 Markdown
 # Ambike Financials Inc. — Payroll & Attendance Management System
 
-![Architecture](https://img.shields.io/badge/Architecture-Single--File_Web_App-0E6B5C?style=flat-square)
-![Database](https://img.shields.io/badge/Database-Firebase_Firestore_%2B_Offline_Fallback-1F6FEB?style=flat-square)
-![Security](https://img.shields.io/badge/Auth-PBKDF2_SHA--256_%2B_4--Tier_RBAC-12B76A?style=flat-square)
-![Exports](https://img.shields.io/badge/Exports-PDF_%7C_Excel_%7C_CSV-F79009?style=flat-square)
-
 A zero-build, single-page **Payroll, Attendance & Workforce Management Portal** engineered for **Ambike Financials Inc.** (supporting contractor operations such as *Nelson Wealth Limited*). Built as a self-contained HTML5/CSS3/ES6+ application (`index.html`), it combines real-time Cloud Firestore synchronization, offline `localStorage` fallback, role-based access control (RBAC), automated pro-rata payroll calculations, monthly approval locking, and one-click PDF/Excel/CSV reporting.
 
 ---
@@ -22,7 +17,7 @@ A zero-build, single-page **Payroll, Attendance & Workforce Management Portal** 
 | **Attendance** | Monthly day-by-day grid (`1`–`31` with weekday headers and weekend indicators), status legend (`P Present`, `ABS Absent`, `TO Time off`, `SK Sick`), bulk `Mark all present for day` control, Excel import/export, PDF export, print view, and document attachment. |
 | **Employees** | Searchable and filterable employee directory (`102 Total Employees`, `Active`, `On Leave`, and designation counts), `+ Add staff`, `Import Excel`, `+ Attach document`, and full staff records (`Employee ID`, `Full Names`, `Phone No`, `Email Address`, `Designations`, `Joining Date`, `Home Address`, `Mailing Address`, `Date of Birth`, `Gender`, bank details, and profile actions). |
 
-> **Optional Screenshot Embedding:** Once you upload your images to your repository (e.g., `screenshots/login.png`, `screenshots/overview.png`, `screenshots/payroll.png`, `screenshots/attendance.png`, `screenshots/employees.png`), add Markdown image tags like `![Overview Dashboard](screenshots/overview.png)` under this section so visitors see them immediately on GitHub.
+> **Optional Screenshot Embedding:** Once you upload your images to your repository (e.g., `Login.png`, `Overview.png`, `screenshots/payroll.png`, `screenshots/attendance.png`, `screenshots/employees.png`), add Markdown image tags like `![Overview Dashboard](screenshots/overview.png)` under this section so visitors see them immediately on GitHub.
 
 ---
 
