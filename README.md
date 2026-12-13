@@ -1,13 +1,5 @@
 # Ambike Financials Inc. — Payroll & Attendance Management System
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_Portal-0E6B5C?style=for-the-badge)](https://funsho04.github.io/Payroll/)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-funsho04%2FPayroll-181717?style=for-the-badge&logo=github)](https://github.com/funsho04/Payroll)
-
-![Architecture](https://img.shields.io/badge/Architecture-Single--File_Web_App-0E6B5C?style=flat-square)
-![Database](https://img.shields.io/badge/Database-Firebase_Firestore_%2B_Offline_Fallback-1F6FEB?style=flat-square)
-![Security](https://img.shields.io/badge/Auth-PBKDF2_SHA--256_%2B_4--Tier_RBAC-12B76A?style=flat-square)
-![Exports](https://img.shields.io/badge/Exports-PDF_%7C_Excel_%7C_CSV-F79009?style=flat-square)
-
 > **Live Demo:** **[Open Ambike Financials Inc. Payroll Portal](https://funsho04.github.io/Payroll/)** · **Repository:** [github.com/funsho04/Payroll](https://github.com/funsho04/Payroll)
 
 A zero-build, single-page **Payroll, Attendance & Workforce Management Portal** engineered for **Ambike Financials Inc.** (supporting contractor operations such as *Nelson Wealth Limited*). Built as a self-contained HTML5/CSS3/ES6+ application (`index.html`), it combines real-time Cloud Firestore synchronization, offline `localStorage` fallback, role-based access control (RBAC), automated pro-rata payroll calculations, monthly approval locking, and one-click PDF/Excel/CSV reporting.
@@ -75,6 +67,7 @@ Passwords are randomly salted (`crypto.getRandomValues`) and hashed client-side 
 | :--- | :--- | :--- |
 
 | **Attendance Staff** | `Attendant` | `123456` |
+
 | **View Only** | `visitor` | `123456` |
 
 ---
