@@ -63,7 +63,6 @@ Passwords are randomly salted (`crypto.getRandomValues`) and hashed client-side 
 
 | Role | Username | Default Password |
 | :--- | :--- | :--- |
-| **Attendance Staff** | `Attendant` | `123456` |
 | **View Only** | `visitor` | `123456` |
 
 ---
