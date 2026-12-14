@@ -1,6 +1,6 @@
 # Ambike Financials Inc. — Payroll & Attendance Management System
 
-> **Live Demo:** **[Open Ambike Financials Inc. Payroll Portal](https://funsho04.github.io/Payroll/)** · **Repository:** [github.com/funsho04/Payroll](https://github.com/funsho04/Payroll)
+> **Live Demo:** **[Open Ambike Financials Inc. Payroll Portal](https://funsho04.github.io/Payroll/)** · 
 
 A zero-build, single-page **Payroll, Attendance & Workforce Management Portal** engineered for **Ambike Financials Inc.** (supporting contractor operations such as *Nelson Wealth Limited*). Built as a self-contained HTML5/CSS3/ES6+ application (`index.html`), it combines real-time Cloud Firestore synchronization, offline `localStorage` fallback, role-based access control (RBAC), automated pro-rata payroll calculations, monthly approval locking, and one-click PDF/Excel/CSV reporting.
 
