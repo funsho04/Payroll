@@ -746,7 +746,96 @@ function initLocalStore(){
     }
   };
 }
-})();
+
+function attachAttListener(){
+  if(!DB) return;
+  const k = KEY(M);
+  if(attachAttListener._unsub && attachAttListener._k !== k){
+    try{ attachAttListener._unsub(); }catch(e){}
+  }
+  attachAttListener._k = k;
+  attachAttListener._unsub = DB.doc("att/"+k).onSnapshot(s=>{
+    const d = (s && s.exists && s.data()) || {};
+    AT[k] = d;
+    LD.a = 1;
+    sched();
+  }, err=>{ LD.a = 1; sched(); });
+}
+
+function startAppStore(){
+  DB = initLocalStore();
+  DB.doc("roster/main").onSnapshot(s=>{
+    const d = (s && s.exists && s.data()) || {};
+    if(Array.isArray(d.list)) R = d.list;
+    else if(!R.length){
+      const seed = buildInitial100Data();
+      R = seed["roster/main"].list;
+    }
+    LD.r = 1;
+    sched();
+  }, err=>{
+    if(!R.length){
+      const seed = buildInitial100Data();
+      R = seed["roster/main"].list;
+    }
+    LD.r = 1;
+    sched();
+  });
+
+  DB.doc("config/main").onSnapshot(s=>{
+    const d = (s && s.exists && s.data()) || {};
+    if(d.S){
+      S = {...defS, ...d.S, cats:{...defS.cats, ...(d.S.cats||{})}};
+      sched();
+    }
+  });
+
+  DB.collection("months").onSnapshot(snap=>{
+    const nextMO = {};
+    (snap.docs||[]).forEach(doc=>{
+      const data = doc.data();
+      if(data && data.approved) nextMO[doc.id] = data;
+    });
+    MO = nextMO;
+    syncYearMonthSelectors();
+    sched();
+  });
+
+  DB.collection("users").onSnapshot(snap=>{
+    const nextU = {};
+    (snap.docs||[]).forEach(doc=>{
+      nextU[doc.id] = doc.data();
+    });
+    USERS = nextU;
+    if(document.getElementById("ud") && document.getElementById("ud").open && typeof renderUsers === "function"){
+      renderUsers();
+    }
+  });
+
+  attachAttListener();
+  const origMoChange = $("mo").onchange;
+  $("mo").onchange = ()=>{
+    if(origMoChange) origMoChange();
+    attachAttListener();
+  };
+  const origYrChange = $("yr").onchange;
+  $("yr").onchange = ()=>{
+    if(origYrChange) origYrChange();
+    attachAttListener();
+  };
+
+  try{
+    const saved = sessionStorage.getItem("pm-user");
+    if(saved){
+      const parsed = JSON.parse(saved);
+      if(parsed && parsed.name && parsed.role) ME = parsed;
+    }
+  }catch(e){}
+
+  route();
+}
+
+startAppStore();
 </script>
 <dialog id="ad"><h2 id="adt">Attach document</h2><p class="note" id="ad-context"></p>
 <div class="g" style="margin-top:8px">
