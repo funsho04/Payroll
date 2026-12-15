@@ -65,25 +65,28 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 .ur{display:flex;gap:6px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}
 .pvb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 24px 0}.pvh{display:none;font-weight:700;padding:10px 24px 0}.pv .pvh{display:block}
 .pv .sb,.pv .top,.pv .acts,.pv .flt,.pv .pgr,.pv .ban .acts,.pv .kps,.pv #bp{display:none!important}.pv .shell{display:block}
-#lg{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:24px 16px 14px;position:relative;background:url("https://as1.ftcdn.net/v2/jpg/06/43/95/00/1000_F_643950071_Hjmqyogfta36rnfccA4DBKviNSiVPFSt.jpg") center/cover no-repeat}
-#lg::before{content:"";position:absolute;inset:0;background:rgba(15,23,42,.38);backdrop-filter:blur(2px)}
-.lg-top-badge{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;background:#0b4d3e;color:#fff;padding:8px 18px;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.22);margin-top:8px}
-.lg-top-badge svg{width:30px;height:30px;flex:none}
-.lg-top-badge b{display:block;font-size:13px;letter-spacing:.4px;text-transform:uppercase;line-height:1.15}
-.lg-top-badge small{display:block;font-size:10px;opacity:.88;letter-spacing:.3px;text-transform:uppercase}
-.lgc{position:relative;z-index:1;width:min(410px,100%);background:#ffffff!important;color:#1e293b!important;border:0!important;border-radius:14px;padding:34px 30px 28px;box-shadow:0 20px 50px rgba(0,0,0,.28);display:grid;gap:14px;text-align:center}
-.lg-lock{width:54px;height:54px;border-radius:50%;border:2px solid #1e293b;display:grid;place-items:center;margin:0 auto 2px;color:#1e293b}
-.lg-lock svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.lgc h2{font-size:21px;font-weight:600;color:#1e293b;margin:0 0 4px}
-.lg-inp{display:flex;align-items:center;gap:10px;border:1px solid #cbd5e1;border-radius:8px;padding:0 12px;background:#fff;transition:border-color .15s}
-.lg-inp:focus-within{border-color:#0b4d3e;box-shadow:0 0 0 3px rgba(11,77,62,.12)}
-.lg-inp svg{width:17px;height:17px;stroke:#64748b;fill:none;stroke-width:1.8;flex:none}
-.lg-inp input{border:0!important;background:transparent!important;color:#0f172a!important;padding:11px 0!important;width:100%;outline:0;font-size:14px}
-.lg-eye{border:0!important;background:transparent!important;padding:4px!important;color:#64748b;display:inline-grid;place-items:center;cursor:pointer}
-.lgc button#lb{background:#0b4d3e!important;border-color:#0b4d3e!important;color:#fff!important;padding:12px;border-radius:8px;font-weight:600;font-size:14px;margin-top:2px;width:100%}
+#lg{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:28px 20px 18px;position:relative;overflow:hidden;background:radial-gradient(circle at 18% 18%,rgba(63,191,159,.22),transparent 42%),radial-gradient(circle at 82% 78%,rgba(245,184,61,.16),transparent 45%),linear-gradient(145deg,#072821 0%,#0b4337 52%,#082d25 100%)}
+#lg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
+.lg-center-stack{position:relative;z-index:1;width:100%;max-width:470px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lg-top-badge{display:inline-flex;align-items:center;gap:12px;background:#093b30;color:#fff;padding:11px 22px;border-radius:10px;border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.lg-top-badge svg{width:36px;height:36px;flex:none}
+.lg-top-badge b{display:block;font-size:15px;letter-spacing:.45px;text-transform:uppercase;line-height:1.2}
+.lg-top-badge small{display:block;font-size:11.5px;opacity:.9;letter-spacing:.35px;text-transform:uppercase;margin-top:2px}
+.lgc{width:100%;max-width:465px;background:#ffffff!important;color:#1e293b!important;border:1px solid rgba(15,23,42,.08)!important;border-radius:16px;padding:36px 34px 30px;box-shadow:0 24px 60px rgba(0,0,0,.34);display:grid;gap:15px;text-align:center}
+.lg-lock{width:62px;height:62px;border-radius:50%;border:2px solid #0b4d3e;background:#f0faf6;display:grid;place-items:center;margin:0 auto 2px;color:#0b4d3e}
+.lg-lock svg{width:29px;height:29px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lgc h2{font-size:24px;font-weight:700;color:#0f172a;margin:0 0 2px}
+.lg-inp{display:flex;align-items:center;gap:11px;border:1.5px solid #cbd5e1;border-radius:10px;padding:0 14px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.lg-inp:focus-within{border-color:#0b4d3e;box-shadow:0 0 0 3px rgba(11,77,62,.14)}
+.lg-inp svg{width:19px;height:19px;stroke:#64748b;fill:none;stroke-width:1.8;flex:none}
+.lg-inp input{border:0!important;background:transparent!important;color:#0f172a!important;padding:13px 0!important;width:100%;outline:0;font-size:15.5px}
+.lg-eye{border:0!important;background:transparent!important;padding:5px!important;color:#64748b;display:inline-grid;place-items:center;cursor:pointer}
+.lgc button#lb{background:#0b4d3e!important;border-color:#0b4d3e!important;color:#fff!important;padding:13px 16px;border-radius:10px;font-weight:600;font-size:15.5px;margin-top:4px;width:100%}
 .lgc button#lb:hover{background:#083b2f!important}
-.lg-forgot{background:none!important;border:0!important;color:#0b4d3e!important;font-weight:600;font-size:13px;padding:4px!important;margin:0 auto;cursor:pointer}
-.lg-foot{position:relative;z-index:1;width:min(1100px,100%);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.65);padding:6px 12px}
+.lg-forgot{background:none!important;border:0!important;color:#0b4d3e!important;font-weight:600;font-size:14.5px;padding:4px 6px!important;margin:0 auto;cursor:pointer}
+.lg-forgot:hover{text-decoration:underline}
+#lg .note#le{font-size:14px!important;font-weight:600;line-height:1.35}
+.lg-foot{position:relative;z-index:1;width:min(1120px,100%);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;color:#f1f5f9;font-size:14px;font-weight:600;letter-spacing:.2px;padding:8px 14px;border-top:1px solid rgba(255,255,255,.14)}
 @media(max-width:900px){.shell{grid-template-columns:1fr}.sb{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.adm{margin:0;display:flex;flex-wrap:wrap;border:0;padding:0}.sb nav{display:flex;flex-wrap:wrap}.r2,.r3{grid-template-columns:1fr}.sb nav button,.adm button{width:auto}}
 .att-box{margin-top:4px}.att-hdr{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}.att-list{display:grid;gap:8px}.att-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--hd)}.att-meta{min-width:0;flex:1}.att-name{font-weight:600;word-break:break-word}.att-sub{color:var(--mu);font-size:12px;margin-top:2px}.att-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.att-item button,.att-hdr button{padding:6px 11px;font-size:12px}
 @media print{.att-box{display:none!important}}
@@ -93,40 +96,42 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 
 <!-- FIRST PAGE: SIGN IN -->
 <div id="lg">
-  <div class="lg-top-badge">
-    <svg><use href="#logo"/></svg>
-    <div>
-      <b>Ambike Financials Inc.</b>
-      <small>Payroll &amp; Attendance Portal</small>
-    </div>
-  </div>
-
-  <div class="card lgc">
-    <div class="lg-lock" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <rect x="5" y="11" width="14" height="10" rx="2"/>
-        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-        <circle cx="12" cy="16" r="1"/>
-      </svg>
-    </div>
-    <h2>Sign In</h2>
-
-    <div class="lg-inp">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
-      <input id="lu" autocomplete="username" autocapitalize="none" placeholder="Username" aria-label="Username">
+  <div class="lg-center-stack">
+    <div class="lg-top-badge">
+      <svg><use href="#logo"/></svg>
+      <div>
+        <b>Ambike Financials Inc.</b>
+        <small>Payroll &amp; Attendance Portal</small>
+      </div>
     </div>
 
-    <div class="lg-inp">
-      <svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3"/></svg>
-      <input id="lp" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password">
-      <button type="button" class="lg-eye" id="lp-eye" aria-label="Toggle password visibility" title="Show / hide password">
-        <svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-      </button>
-    </div>
+    <div class="card lgc">
+      <div class="lg-lock" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <rect x="5" y="11" width="14" height="10" rx="2"/>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          <circle cx="12" cy="16" r="1"/>
+        </svg>
+      </div>
+      <h2>Sign In</h2>
 
-    <p id="le" class="note" style="color:var(--rd);margin:0"></p>
-    <button class="p" id="lb">Login</button>
-    <button type="button" class="lg-forgot" id="lg-fp">Forgot your password?</button>
+      <div class="lg-inp">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+        <input id="lu" autocomplete="username" autocapitalize="none" placeholder="Username" aria-label="Username">
+      </div>
+
+      <div class="lg-inp">
+        <svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3"/></svg>
+        <input id="lp" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password">
+        <button type="button" class="lg-eye" id="lp-eye" aria-label="Toggle password visibility" title="Show / hide password">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+
+      <p id="le" class="note" style="color:var(--rd);margin:0"></p>
+      <button class="p" id="lb">Login</button>
+      <button type="button" class="lg-forgot" id="lg-fp">Forgot your password?</button>
+    </div>
   </div>
 
   <footer class="lg-foot">
@@ -503,7 +508,7 @@ $("lb").onclick=async()=>{const rawU=$("lu").value.trim(),u=rawU.toLowerCase(),p
  }catch(x){er.textContent="Sign-in failed. Try again."}};
 $("lp").onkeydown=e=>{if(e.key==="Enter")$("lb").click()};
 $("lp-eye").onclick=()=>{const inp=$("lp");inp.type=inp.type==="password"?"text":"password"};
-$("lg-fp").onclick=()=>{$("le").style.color="#0b4d3e";$("le").textContent="Contact your System Admin to reset your password."};
+$("lg-fp").onclick=()=>{$("le").style.color="#0b4d3e";$("le").textContent="Please contact the Admin to reset your password."};
 $("out").onclick=()=>{ME=null;try{sessionStorage.removeItem("pm-user")}catch(e){}$("bp").hidden=true;renderAll()};
 
 const DO='<option value="">All designations</option>'+D.map(d=>`<option>${d}</option>`).join("");$("dept").innerHTML=DO;$("edept").innerHTML=DO;
