@@ -31,8 +31,8 @@ a.btn,.acts button{display:inline-flex;align-items:center;gap:8px}a.btn{border:1
 .ban.open{background:color-mix(in srgb,var(--wn) 11%,var(--card));border-color:color-mix(in srgb,var(--wn) 40%,var(--bd))}
 .bt{display:flex;gap:12px;align-items:center}.bt svg{width:28px;height:28px;color:var(--ok)}.ban.open .bt svg{color:var(--wn)}.bt b{font-size:16px}
 .kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.kp small{color:var(--mu);display:block}.kp b{font-size:22px}
-.wrap{max-height:68vh;overflow:auto;border-radius:10px}table{border-collapse:collapse;width:100%;min-width:2000px}
-th,td{padding:10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap;vertical-align:middle}thead th{position:sticky;top:0;z-index:3;background:var(--hd);color:var(--mu);font-size:12px;font-weight:600;box-shadow:inset 0 -1px 0 var(--bd)}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:2000px}
+th,td{padding:10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap;vertical-align:middle}th{background:var(--hd);color:var(--mu);font-size:12px;font-weight:600}
 th.n,td.n{text-align:right}td.w{white-space:normal;min-width:150px;max-width:230px}td .acts{flex-wrap:nowrap;gap:6px}td .acts button{padding:6px 12px}
 .badge{background:color-mix(in srgb,var(--rd) 15%,transparent);color:var(--rd);border-radius:99px;padding:1px 8px;font-weight:600;font-size:12px}
 .av{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:11px;font-weight:700;margin-right:8px;vertical-align:middle;flex:none}.nm{display:inline-flex;align-items:center}
@@ -52,7 +52,7 @@ th.n,td.n{text-align:right}td.w{white-space:normal;min-width:150px;max-width:230
 .charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-width:980px}
 .sts{display:flex;flex-wrap:wrap}.st1{flex:1;min-width:120px;padding:4px 16px;border-right:1px solid var(--bd)}.st1:last-child{border:0}.st1 b{font-size:24px;display:block}.st1 small{color:var(--mu)}
 table.att{min-width:1500px}table.att th,table.att td{text-align:center;padding:6px 4px;font-size:12px}table.att th:nth-child(-n+2),table.att td:nth-child(-n+2){text-align:left;padding-left:10px}
-table.att th.dh{padding:5px 2px}.dn,.wd{display:block;text-align:center}.dn{font-weight:700;font-size:12px;color:var(--tx)}.wd{font-size:9px;font-weight:600;color:var(--mu)}thead th.wk{background:color-mix(in srgb,var(--mu) 14%,var(--hd));z-index:4}th.td .dn{color:var(--ac)}
+table.att th.dh{padding:5px 2px}.dn,.wd{display:block;text-align:center}.dn{font-weight:700;font-size:12px;color:var(--tx)}.wd{font-size:9px;font-weight:600;color:var(--mu)}th.wk{background:color-mix(in srgb,var(--mu) 14%,var(--hd))}th.td .dn{color:var(--ac)}
 .ac{user-select:none;min-width:34px;font-weight:600;opacity:.85}.ac.ed{cursor:pointer;opacity:1;outline:1px solid var(--ac);outline-offset:-1px}.cP{background:color-mix(in srgb,var(--ok) 18%,transparent)}.cABS{background:color-mix(in srgb,var(--rd) 22%,transparent);color:var(--rd)}.cTO{background:color-mix(in srgb,#1f6feb 20%,transparent)}.cSK{background:color-mix(in srgb,var(--wn) 28%,transparent)}.ac.wk.cP,.ac.wk.c{background:color-mix(in srgb,var(--mu) 13%,transparent)}
 .hint{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--hd);border:1px solid var(--bd);border-radius:12px;padding:10px 14px}.hint .chp{font-size:11px}
 #bell{position:relative;border-radius:99px;padding:9px 11px}#bc{position:absolute;top:-6px;right:-6px;background:var(--rd);color:#fff;border-radius:99px;font-size:11px;padding:0 6px;min-width:18px}
@@ -65,20 +65,75 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 .ur{display:flex;gap:6px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}
 .pvb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 24px 0}.pvh{display:none;font-weight:700;padding:10px 24px 0}.pv .pvh{display:block}
 .pv .sb,.pv .top,.pv .acts,.pv .flt,.pv .pgr,.pv .ban .acts,.pv .kps,.pv #bp{display:none!important}.pv .shell{display:block}
-#lg{min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(160deg,var(--br),#1d8a76)}
-.lgc{width:min(420px,100%);display:grid;gap:12px;padding:26px}.lgc .brand svg{width:48px;height:48px}.lgc .brand b{font-size:16px}
+#lg{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:24px 16px 14px;position:relative;background:url("https://as1.ftcdn.net/v2/jpg/06/43/95/00/1000_F_643950071_Hjmqyogfta36rnfccA4DBKviNSiVPFSt.jpg") center/cover no-repeat}
+#lg::before{content:"";position:absolute;inset:0;background:rgba(15,23,42,.38);backdrop-filter:blur(2px)}
+.lg-top-badge{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;background:#0b4d3e;color:#fff;padding:8px 18px;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.22);margin-top:8px}
+.lg-top-badge svg{width:30px;height:30px;flex:none}
+.lg-top-badge b{display:block;font-size:13px;letter-spacing:.4px;text-transform:uppercase;line-height:1.15}
+.lg-top-badge small{display:block;font-size:10px;opacity:.88;letter-spacing:.3px;text-transform:uppercase}
+.lgc{position:relative;z-index:1;width:min(410px,100%);background:#ffffff!important;color:#1e293b!important;border:0!important;border-radius:14px;padding:34px 30px 28px;box-shadow:0 20px 50px rgba(0,0,0,.28);display:grid;gap:14px;text-align:center}
+.lg-lock{width:54px;height:54px;border-radius:50%;border:2px solid #1e293b;display:grid;place-items:center;margin:0 auto 2px;color:#1e293b}
+.lg-lock svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lgc h2{font-size:21px;font-weight:600;color:#1e293b;margin:0 0 4px}
+.lg-inp{display:flex;align-items:center;gap:10px;border:1px solid #cbd5e1;border-radius:8px;padding:0 12px;background:#fff;transition:border-color .15s}
+.lg-inp:focus-within{border-color:#0b4d3e;box-shadow:0 0 0 3px rgba(11,77,62,.12)}
+.lg-inp svg{width:17px;height:17px;stroke:#64748b;fill:none;stroke-width:1.8;flex:none}
+.lg-inp input{border:0!important;background:transparent!important;color:#0f172a!important;padding:11px 0!important;width:100%;outline:0;font-size:14px}
+.lg-eye{border:0!important;background:transparent!important;padding:4px!important;color:#64748b;display:inline-grid;place-items:center;cursor:pointer}
+.lgc button#lb{background:#0b4d3e!important;border-color:#0b4d3e!important;color:#fff!important;padding:12px;border-radius:8px;font-weight:600;font-size:14px;margin-top:2px;width:100%}
+.lgc button#lb:hover{background:#083b2f!important}
+.lg-forgot{background:none!important;border:0!important;color:#0b4d3e!important;font-weight:600;font-size:13px;padding:4px!important;margin:0 auto;cursor:pointer}
+.lg-foot{position:relative;z-index:1;width:min(1100px,100%);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.65);padding:6px 12px}
 @media(max-width:900px){.shell{grid-template-columns:1fr}.sb{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.adm{margin:0;display:flex;flex-wrap:wrap;border:0;padding:0}.sb nav{display:flex;flex-wrap:wrap}.r2,.r3{grid-template-columns:1fr}.sb nav button,.adm button{width:auto}}
 .att-box{margin-top:4px}.att-hdr{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}.att-list{display:grid;gap:8px}.att-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--hd)}.att-meta{min-width:0;flex:1}.att-name{font-weight:600;word-break:break-word}.att-sub{color:var(--mu);font-size:12px;margin-top:2px}.att-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.att-item button,.att-hdr button{padding:6px 11px;font-size:12px}
 @media print{.att-box{display:none!important}}
-@media print{.sb,.top,.acts,.pgr,.flt,.kps,.ban,#bp,#ts,#pvb,dialog,#ah,.hint{display:none!important}.shell{display:block}.pvh{display:block}.wrap{max-height:none!important;overflow:visible!important}thead th{position:static!important;box-shadow:none!important}table{min-width:0!important;font-size:7px}th,td{padding:2px 3px!important}body{background:#fff;color:#000}main{padding:6px}.card{box-shadow:none;border:0}@page{size:A3 landscape;margin:8mm}:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#bbb;--ac2:#eee;--hd:#eee;color-scheme:light}table.att th,table.att td{text-align:center!important;vertical-align:middle}table.att th:nth-child(-n+2),table.att td:nth-child(-n+2){text-align:left!important}.dn{font-size:8px}.wd{font-size:6px;color:#000}}
+@media print{.sb,.top,.acts,.pgr,.flt,.kps,.ban,#bp,#ts,#pvb,dialog,#ah,.hint{display:none!important}.shell{display:block}.pvh{display:block}.wrap{overflow:visible}table{min-width:0!important;font-size:7px}th,td{padding:2px 3px!important}body{background:#fff;color:#000}main{padding:6px}.card{box-shadow:none;border:0}@page{size:A3 landscape;margin:8mm}:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#bbb;--ac2:#eee;--hd:#eee;color-scheme:light}table.att th,table.att td{text-align:center!important;vertical-align:middle}table.att th:nth-child(-n+2),table.att td:nth-child(-n+2){text-align:left!important}.dn{font-size:8px}.wd{font-size:6px;color:#000}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#f5b83d"/><text x="20" y="29" text-anchor="middle" font-size="25" font-weight="700" font-family="system-ui,sans-serif" fill="#3b2a05">A</text></symbol></defs></svg>
 
 <!-- FIRST PAGE: SIGN IN -->
-<div id="lg"><div class="card lgc"><div class="brand"><svg><use href="#logo"/></svg><div><b>Ambike Financials Inc.</b><small>Payroll &amp; Attendance</small></div></div><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:6px 0 0">Sign in</h2><button class="tm" aria-label="Switch between light and dark mode" title="Light / dark mode"></button></div>
-<label>Username<input id="lu" autocomplete="username" autocapitalize="none" placeholder="Enter username"></label><label>Password<input id="lp" type="password" autocomplete="current-password" placeholder="Enter password"></label><p id="le" class="note" style="color:var(--rd);margin:0"></p>
-<button class="p" id="lb">Sign in</button>
-<p class="note" style="margin:0">Enter your assigned username and password to access the portal.</p></div></div>
+<div id="lg">
+  <div class="lg-top-badge">
+    <svg><use href="#logo"/></svg>
+    <div>
+      <b>Ambike Financials Inc.</b>
+      <small>Payroll &amp; Attendance Portal</small>
+    </div>
+  </div>
+
+  <div class="card lgc">
+    <div class="lg-lock" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <rect x="5" y="11" width="14" height="10" rx="2"/>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+        <circle cx="12" cy="16" r="1"/>
+      </svg>
+    </div>
+    <h2>Sign In</h2>
+
+    <div class="lg-inp">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+      <input id="lu" autocomplete="username" autocapitalize="none" placeholder="Username" aria-label="Username">
+    </div>
+
+    <div class="lg-inp">
+      <svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3"/></svg>
+      <input id="lp" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password">
+      <button type="button" class="lg-eye" id="lp-eye" aria-label="Toggle password visibility" title="Show / hide password">
+        <svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+
+    <p id="le" class="note" style="color:var(--rd);margin:0"></p>
+    <button class="p" id="lb">Login</button>
+    <button type="button" class="lg-forgot" id="lg-fp">Forgot your password?</button>
+  </div>
+
+  <footer class="lg-foot">
+    <span>&copy; 2026 - AMBIKE FINANCIALS INC.</span>
+    <span>Created by - Ambali Saheed</span>
+  </footer>
+</div>
 
 <!-- MAIN APPLICATION -->
 <div id="app" hidden><div class="shell">
@@ -113,8 +168,8 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <div class="acts"><button data-x="xlsx"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Excel</button><button data-x="pdf"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>PDF</button><button data-x="print"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print view</button><button data-x="bank">Export Bank Schedule</button><button data-x="stubs" id="bst"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>All pay stubs (PDF)</button><span id="top-pdocs-act"></span></div>
 <div class="flt"><div><select id="dept"></select><small>Junior, Semi-Senior, Senior Driver</small></div><div><select id="abs"><option value="">All attendance</option><option value="1">Absent only</option></select><small>Filter by absent, full attendance</small></div></div>
 <div class="kps" id="pk"></div>
-<section class="card"><div class="wrap"><table><thead><tr><th>S/N</th><th>Staff ID</th><th>Full Name</th><th>Contractor</th><th>Designations</th><th>Joining Date</th><th class="n">Days in a Month</th><th class="n">No of Days Present</th><th class="n">Base Fees</th><th class="n">Other Benefits</th><th class="n">Overtime Allowance</th><th class="n">Public Holidays</th><th class="n">Transport Allowance</th><th class="n">Feeding Allowance</th><th class="n">Leave Encashment</th><th class="n">Gross Payable</th><th class="n" id="thsc">Service Charge</th><th class="n">Net Payable</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div id="pg1"></div></section>
-<section class="card note">Calculation: days present = P + TO + SK (ABS and unmarked days are unpaid). Base Fees, Other Benefits, Overtime and Feeding = full monthly amount × days present ÷ days in the month. Leave Encashment is paid in the month a staff member completes a year of service: 50% of the full monthly base × (14 − Time Off days taken in the cycle) ÷ 14 (only TO days count, from January 2026). Gross Payable = sum of the money columns. Service Charge = a percentage of Gross Payable (set in Settings, 5% by default) and is added to Gross Payable to give Net Payable. Team lead or Admin can approve and lock a month; once locked, only an Admin can reopen or edit it.</section>
+<section class="card"><div class="wrap"><table><thead><tr><th>S/N</th><th>Staff ID</th><th>Full Name</th><th>Contractor</th><th>Designations</th><th>Joining Date</th><th class="n">Days in a Month</th><th class="n">No of Days Present</th><th class="n">Base Fees</th><th class="n">Other Benefits</th><th class="n">Overtime Allowance</th><th class="n">Public Holidays</th><th class="n">Transport Allowance</th><th class="n">Feeding Allowance</th><th class="n">Leave Encashment</th><th class="n">13th Month Salary</th><th class="n">Other Allowances</th><th class="n">Deductions</th><th class="n">Gross Payable</th><th class="n" id="thsc">Service Charge</th><th class="n">Net Payable</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div id="pg1"></div></section>
+<section class="card note">Calculation: days present = P + TO + SK (ABS and unmarked days are unpaid). Base Fees, Other Benefits, Overtime and Feeding = full monthly amount × days present ÷ days in the month. Leave Encashment is paid in the month a staff member completes a year of service: 50% of the full monthly base × (14 − Time Off days taken in the cycle) ÷ 14 (only TO days count, from January 2026). Gross Payable = sum of earnings (including 13th Month Salary and Other Allowances) minus Deductions, calculated before factoring Service Charge. Service Charge = a percentage of Gross Payable (set in Settings, 5% by default) and is added to Gross Payable to give Net Payable. Team lead or Admin can approve and lock a month; once locked, only an Admin can reopen or edit it.</section>
 
 <section class="card att-box" id="pdocs-box"><div class="att-hdr"><div><h2 style="margin:0">Payroll Supporting Documents</h2><span class="note" id="pdocs-sub"></span></div><div class="acts" id="pdocs-act"></div></div><div class="att-list" id="pdocs-list"></div></section>
 </main>
@@ -169,18 +224,16 @@ function availableYears(){
   set.add(YR);
   return Array.from(set).sort((a,b)=>a-b);
 }
-let _lastYrKey="",_lastMoKey="";
 function syncYearMonthSelectors(){
   const ys=$("yr"),ms=$("mo");
   if(ys){
-    const yrs=availableYears(),yk=yrs.join(",");
-    if(_lastYrKey!==yk){ys.innerHTML=yrs.map(y=>`<option value="${y}">${y}</option>`).join("");_lastYrKey=yk;}
-    if(ys.value!==String(YR))ys.value=String(YR);
+    const yrs=availableYears();
+    ys.innerHTML=yrs.map(y=>`<option value="${y}">${y}</option>`).join("");
+    ys.value=String(YR);
   }
   if(ms){
-    const mk=String(YR)+":"+MN.join(",");
-    if(_lastMoKey!==mk){ms.innerHTML=MN.map((m,i)=>`<option value="${i}">${m} ${YR}</option>`).join("");_lastMoKey=mk;}
-    if(ms.value!==String(M))ms.value=String(M);
+    ms.innerHTML=MN.map((m,i)=>`<option value="${i}">${m} ${YR}</option>`).join("");
+    ms.value=String(M);
   }
 }
 
@@ -227,8 +280,9 @@ function yrCalc(r,y,m,projFull=false){
   const ph=(((AT[yrKey(y,m)]||{})["ph_"+r.id])||0)*x.S.phRate;
   const tr=x.S.trM==="day"?(r.tr||0)*pr:(r.tr||0);
   const L=yrLeave(r,y,m,x,projFull),le=L.le;
-  const gross=bp+bn+ot+ph+tr+fe+le,svc=gross*(x.S.svc==null?5:x.S.svc)/100;
-  return{dim,ab,pr,to:a.filter(c=>c==="TO").length,sk:a.filter(c=>c==="SK").length,bp,bn,ot,fe,ph,tr,le,lb:L.lb,lu:L.lu,gross,svc,ded:(ct.base+ct.ben+ct.ot+x.S.feed)*ab/dim,net:gross+svc,projected:projFull&&!hasAnyMark};
+  const m13=Number(r.m13)||0,oa=Number(r.oa)||0,dedAmt=Number(r.ded)||0;
+  const gross=Math.max(0,(bp+bn+ot+ph+tr+fe+le+m13+oa)-dedAmt),svc=gross*(x.S.svc==null?5:x.S.svc)/100;
+  return{dim,ab,pr,to:a.filter(c=>c==="TO").length,sk:a.filter(c=>c==="SK").length,bp,bn,ot,fe,ph,tr,le,m13,oa,dedAmt,lb:L.lb,lu:L.lu,gross,svc,ded:(ct.base+ct.ben+ct.ot+x.S.feed)*ab/dim,net:gross+svc,projected:projFull&&!hasAnyMark};
 }
 const calc=(r,m=M)=>yrCalc(r,YR,m,false);
 
@@ -283,7 +337,7 @@ const av=nm=>{const w=String(nm).split(/\s+/),i=((w[0]||"")[0]||"")+((w[1]||"")[
 function renderOv(){const x=X(M),rows=x.R,all=rows.map(r=>({r,c:calc(r)})),sum=f=>all.reduce((a,y)=>a+f(y.c),0),tot=sum(c=>c.net),cu=x.S.cur,lk=MO[KEY(M)],can=ADMIN()||TL();
  const bd=D.map(d=>[d,all.filter(y=>y.r.dept===d).reduce((a,y)=>a+y.c.net,0)]),mx=Math.max(1,...bd.map(b=>b[1]));
  $("c1").innerHTML=`<svg viewBox="0 0 320 210" width="100%" role="img" aria-label="Salary by designation">${bd.map((b,i)=>{const h=b[1]/mx*140,xx=26+i*95;return`<rect x="${xx}" y="${170-h}" width="52" height="${h}" rx="4" fill="${COL[i]}"><title>${b[0]}: ${n(b[1])}</title></rect><text x="${xx+26}" y="${164-h}" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">${cu}${(b[1]/1e6).toFixed(2)}m</text><text x="${xx+26}" y="188" font-size="10" text-anchor="middle" fill="currentColor">${b[0].replace(" Driver","")}</text>`}).join("")}</svg>`;
- const parts=[["Base fees",sum(c=>c.bp)],["Other benefits",sum(c=>c.bn)],["Overtime",sum(c=>c.ot)],["Public holidays",sum(c=>c.ph)],["Transport",sum(c=>c.tr)],["Feeding",sum(c=>c.fe)],["Leave encashment",sum(c=>c.le)],["Service charge",sum(c=>c.svc)]],pt=parts.reduce((a,p)=>a+p[1],0);
+ const parts=[["Base fees",sum(c=>c.bp)],["Other benefits",sum(c=>c.bn)],["Overtime",sum(c=>c.ot)],["Public holidays",sum(c=>c.ph)],["Transport",sum(c=>c.tr)],["Feeding",sum(c=>c.fe)],["Leave encashment",sum(c=>c.le)],["13th month",sum(c=>c.m13)],["Other allowances",sum(c=>c.oa)],["Service charge",sum(c=>c.svc)]],pt=parts.reduce((a,p)=>a+p[1],0);
  $("c2").innerHTML=pt>0?donut(parts,pt):`<p class="note">No salary recorded for ${MN[M]} yet.</p>`;
  const mt=MN.map((_,m)=>yrX(YR,m).R.reduce((a,r)=>a+yrCalc(r,YR,m,false).net,0)),mm=Math.max(1,...mt);
  $("c3").innerHTML=`<svg viewBox="0 0 360 210" width="100%" role="img" aria-label="Salary by month"><text x="4" y="12" font-size="9" fill="currentColor" opacity=".7">${cu} millions</text>${mt.map((v,m)=>{const h=v/mm*140,xx=10+m*29;return`<rect x="${xx}" y="${172-h}" width="22" height="${h}" rx="3" fill="${COL[0]}" opacity="${m===M?1:.4}"><title>${MN[m]}: ${n(v)}</title></rect><text x="${xx+11}" y="${167-h}" font-size="8" font-weight="600" text-anchor="middle" fill="currentColor">${(v/1e6).toFixed(1)}</text><text x="${xx+11}" y="188" font-size="8" text-anchor="middle" fill="currentColor">${MN[m].slice(0,3)}</text>`}).join("")}</svg>`;
@@ -299,7 +353,7 @@ function renderOv(){const x=X(M),rows=x.R,all=rows.map(r=>({r,c:calc(r)})),sum=f
  for(let d=0;d<dim;d++){let pd=0,mk=0;st.forEach(a=>{if(a[d]){mk++;if(a[d]!=="ABS")pd++}});pa+=pd;mk2+=mk;const rate=mk?pd/mk:null,p=rate==null?null:Math.round(Math.min(1,Math.max(0,(rate-.8)/.2))*100);
   h+=`<span class="${M===CURM()&&d+1===TD()?"today":""}" style="${p==null?"":`background:color-mix(in srgb,var(--ac) ${p}%,var(--ac2));`}${p!=null&&p>55?"color:#fff":""}" title="${p==null?"Not marked":Math.round(rate*100)+"% present"}">${d+1}</span>`}
  $("calt").textContent=`${MN[M]} ${YR} Attendance Heatmap`;$("cal").innerHTML=h;
- $("tdl").innerHTML=ISNOW()?`<b>Today: ${WD[NOW.getDay()]}, ${NOW.getDate()} ${MS(NOW.getMonth())} ${YR}</b>`:"";$("avg").innerHTML=mk2?`${(pa/mk2*100).toFixed(1)}% Avg. Attendance<br>${mk2-pa} total absent days`:"No attendance marked yet";
+ $("tdl").innerHTML=ISNOW?`<b>Today: ${WD[NOW.getDay()]}, ${NOW.getDate()} ${MS(NOW.getMonth())} ${YR}</b>`:"";$("avg").innerHTML=mk2?`${(pa/mk2*100).toFixed(1)}% Avg. Attendance<br>${mk2-pa} total absent days`:"No attendance marked yet";
  const di=M===CURM()&&TD()?TD()-1:-1,tg={ABS:"Absent · Unpaid",TO:"Time off · Paid",SK:"Sick leave · Paid"},out=[];if(di>=0)rows.forEach(r=>{const cd=attOf(M,r.id)[di];if(tg[cd])out.push({r,cd})});
  $("outt").textContent=di>=0?`Who is out today (${WD[new Date(YR,M,TD()).getDay()]}, ${TD()} ${MS(M)})`:"Who is out today";
  $("out2").innerHTML=di<0?`<p class="note">Select the current month to see who is out today.</p>`:out.length?out.slice(0,6).map(o=>`<div class="pp">${av(o.r.name)}<div><b>${esc(o.r.id)} · ${esc(o.r.name)} — ${esc(o.r.dept)}</b><div class="note">${tg[o.cd]}</div></div></div>`).join("")+`<a class="lnk" data-go="a">View all ${out.length} out today →</a>`:`<p class="note">Nobody is marked out today, or today’s attendance is not marked yet.</p>`;
@@ -313,7 +367,7 @@ function renderPay(){const x=X(M),rows=x.R,all=rows.map(r=>({r,c:calc(r)})),sum=
  $("pt").textContent=`Staff payroll — ${MN[M]} ${YR}`;ban($("pbn"));$("thsc").textContent=`Service Charge (${SC(x)}%)`;$("bst").hidden=!stb||!DL;
  $("pk").innerHTML=[["Total Net Payable",n(sum(c=>c.net))],["Total Gross Payable",n(sum(c=>c.gross))],[`Service Charge (${SC(x)}%)`,n(sum(c=>c.svc))],["Total Staff",rows.length],["Total Absent Days",sum(c=>c.ab)+" days"]].map(k=>`<div class="card kp"><small>${k[0]}</small><b>${k[1]}</b></div>`).join("");
  const q=$("gs").value.toLowerCase(),d=$("dept").value,a=$("abs").value,fl=all.filter(({r,c})=>(!q||r.name.toLowerCase().includes(q)||r.id.toLowerCase().includes(q)||r.dept.toLowerCase().includes(q))&&(!d||r.dept===d)&&(!a||c.ab>0)),pg=paged("p",fl);
- $("tb").innerHTML=pg.map(({r,c},i)=>`<tr><td>${(PG.p.n-1)*PG.p.s+i+1}</td><td>${esc(r.id)}</td><td>${esc(r.name)}</td><td class="w">${esc(r.contractor||CN)}</td><td class="w">${esc(r.dept)}</td><td>${fd(r.join)}</td><td class="n">${c.dim}</td><td class="n">${c.pr}${c.ab?` <span class="badge">${c.ab} abs</span>`:""}</td><td class="n">${n(c.bp)}</td><td class="n">${n(c.bn)}</td><td class="n">${n(c.ot)}</td><td class="n">${n(c.ph)}</td><td class="n">${n(c.tr)}</td><td class="n">${n(c.fe)}</td><td class="n">${n(c.le)}${c.le?`<br><span class="note">${c.lb}/14 days balance</span>`:""}</td><td class="n"><b>${n(c.gross)}</b></td><td class="n">${n(c.svc)}</td><td class="n"><b>${n(c.net)}</b></td><td><span class="chp ${lk?"ok":"wn"}">${lk?"Approved":"Pending"}</span></td><td>${stb&&DL?`<button data-st="${esc(r.id)}" title="Download pay stub">${ic("doc")}Stub</button>`:""}</td></tr>`).join("");
+ $("tb").innerHTML=pg.map(({r,c},i)=>`<tr><td>${(PG.p.n-1)*PG.p.s+i+1}</td><td>${esc(r.id)}</td><td>${esc(r.name)}</td><td class="w">${esc(r.contractor||CN)}</td><td class="w">${esc(r.dept)}</td><td>${fd(r.join)}</td><td class="n">${c.dim}</td><td class="n">${c.pr}${c.ab?` <span class="badge">${c.ab} abs</span>`:""}</td><td class="n">${n(c.bp)}</td><td class="n">${n(c.bn)}</td><td class="n">${n(c.ot)}</td><td class="n">${n(c.ph)}</td><td class="n">${n(c.tr)}</td><td class="n">${n(c.fe)}</td><td class="n">${n(c.le)}${c.le?`<br><span class="note">${c.lb}/14 days balance</span>`:""}</td><td class="n">${n(c.m13)}</td><td class="n">${n(c.oa)}</td><td class="n">${n(c.dedAmt)}</td><td class="n"><b>${n(c.gross)}</b></td><td class="n">${n(c.svc)}</td><td class="n"><b>${n(c.net)}</b></td><td><span class="chp ${lk?"ok":"wn"}">${lk?"Approved":"Pending"}</span></td><td>${stb&&DL?`<button data-st="${esc(r.id)}" title="Download pay stub">${ic("doc")}Stub</button>`:""}</td></tr>`).join("");
  $("pg1").innerHTML=pager("p",fl.length)}
 
 const stOf=r=>TD()&&["TO","SK"].includes(attOf(CURM(),r.id)[TD()-1])?"On Leave":"Active";
@@ -331,7 +385,7 @@ function stubPage(doc,r,c,x,first){if(!first)doc.addPage();const W=doc.internal.
  doc.setFillColor(14,107,92);doc.rect(0,0,W,70,"F");doc.setTextColor(255);doc.setFontSize(18);doc.text("Ambike Financials Inc.",36,34);doc.setFontSize(10);doc.text("PAY STUB",W-36,28,{align:"right"});doc.text(`Pay period: ${MN[M]} ${YR}`,W-36,46,{align:"right"});doc.setTextColor(20,35,43);
  doc.autoTable({startY:90,body:[["Employee name",r.name],["Employee ID",r.id],["Designation",r.dept],["Contractor",r.contractor||CN],["Joining date",fd(r.join)],["Bank",r.bank||"-"],["Account number",ac],["Status",lk?"Approved":"Draft (month not yet approved)"]],theme:"plain",styles:{fontSize:10,cellPadding:3},columnStyles:{0:{fontStyle:"bold",cellWidth:120}},margin:{left:36,right:36}});
  const bo={fontStyle:"bold"},bf={fontStyle:"bold",fillColor:[231,245,239]};
- doc.autoTable({startY:doc.lastAutoTable.finalY+14,head:[["Earnings","Amount"]],body:[["Base fees",f(c.bp)],["Other benefits",f(c.bn)],["Overtime allowance",f(c.ot)],["Public holidays",f(c.ph)],["Transport allowance",f(c.tr)],["Feeding allowance",f(c.fe)],["Leave encashment",f(c.le)],[{content:"Gross payable",styles:bo},{content:f(c.gross),styles:bo}],[`Service charge (${SC(x)}% of gross)`,f(c.svc)],[{content:"Net payable",styles:bf},{content:f(c.net),styles:bf}]],headStyles:{fillColor:[14,107,92]},styles:{fontSize:10},columnStyles:{1:{halign:"right"}},margin:{left:36,right:36}});
+ doc.autoTable({startY:doc.lastAutoTable.finalY+14,head:[["Earnings","Amount"]],body:[["Base fees",f(c.bp)],["Other benefits",f(c.bn)],["Overtime allowance",f(c.ot)],["Public holidays",f(c.ph)],["Transport allowance",f(c.tr)],["Feeding allowance",f(c.fe)],["13th month salary",f(c.m13)],["Other allowances",f(c.oa)],["Less: Deductions",c.dedAmt?"- "+f(c.dedAmt):f(0)],["Leave encashment",f(c.le)],[{content:"Gross payable (after deductions)",styles:bo},{content:f(c.gross),styles:bo}],[`Service charge (${SC(x)}% of gross)`,f(c.svc)],[{content:"Net payable",styles:bf},{content:f(c.net),styles:bf}]],headStyles:{fillColor:[14,107,92]},styles:{fontSize:10},columnStyles:{1:{halign:"right"}},margin:{left:36,right:36}});
  doc.autoTable({startY:doc.lastAutoTable.finalY+14,head:[["Attendance summary","Days"]],body:[["Days in month",c.dim],["Days present (P + TO + SK)",c.pr],["Absent (ABS, unpaid)",c.ab],["Time off (TO)",c.to],["Sick (SK)",c.sk]],headStyles:{fillColor:[100,116,113]},styles:{fontSize:10},columnStyles:{1:{halign:"right"}},margin:{left:36,right:36}});
  doc.setFontSize(8);doc.setTextColor(100);doc.text(`Generated on ${new Date().toLocaleDateString("en-GB")} by ${ME.name}. This is a computer-generated document.`,36,doc.internal.pageSize.getHeight()-30)}
 
@@ -366,23 +420,23 @@ $("yr").onchange=()=>{YR=+$("yr").value;if(YR===REAL_YR)M=REAL_M;arm=null;resetP
 $("mo").onchange=()=>{M=+$("mo").value;arm=null;resetPg();renderAll()};document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{V=b.dataset.v;arm=null;resetPg();renderAll()});$("bell").onclick=()=>{$("bp").hidden=!$("bp").hidden};
 ["gs","dept","abs","edept","est"].forEach(i=>$(i).oninput=()=>{resetPg();renderAll()});
 
-const F=[["id","Staff ID","text"],["name","Full name","text"],["contractor","Contractor","text"],["dept","Designations","dept"],["join","Joining date","date"],["phone","Phone no","text"],["email","Email address","text"],["home","Home address","text"],["mail","Mailing address","text"],["dob","Date of birth","date"],["gender","Gender","gender"],["mar","Marriage status","mar"],["bank","Bank name","text"],["acct","Account number","text"],["phD","Public holiday days this month (optional)","number"],["tr","Transport allowance (optional)","number"]];
+const F=[["id","Staff ID","text"],["name","Full name","text"],["contractor","Contractor","text"],["dept","Designations","dept"],["join","Joining date","date"],["phone","Phone no","text"],["email","Email address","text"],["home","Home address","text"],["mail","Mailing address","text"],["dob","Date of birth","date"],["gender","Gender","gender"],["mar","Marriage status","mar"],["bank","Bank name","text"],["acct","Account number","text"],["phD","Public holiday days this month (optional)","number"],["tr","Transport allowance (optional)","number"],["m13","13th Month salary (optional)","number"],["oa","Other allowances (optional)","number"],["ded","Deductions (before service charge)","number"]];
 const OPT={dept:D,gender:["Male","Female"],mar:["Single","Married","Divorced","Widowed"]};
 let cur=null,delArm=false;
 
-function openF(id){if(!ADMIN())return toast("Only Admin can add or edit staff.");cur=id;delArm=false;const r=id?R.find(x=>x.id===id):{id:"S"+String(R.length+1).padStart(3,"0"),name:"",contractor:CN,dept:D[0],join:"",tr:0},v={...r,phD:((AT[KEY(M)]||{})["ph_"+r.id])||0};
+function openF(id){if(!ADMIN())return toast("Only Admin can add or edit staff.");cur=id;delArm=false;const r=id?R.find(x=>x.id===id):{id:"S"+String(R.length+1).padStart(3,"0"),name:"",contractor:CN,dept:D[0],join:"",tr:0,m13:0,oa:0,ded:0},v={...r,phD:((AT[KEY(M)]||{})["ph_"+r.id])||0};
  $("dt").textContent=id?"Edit staff":"Add staff";$("del").style.display=id?"":"none";$("del").textContent="Delete";$("err").textContent="";
  $("fields").innerHTML=F.map(([k,l,t])=>`<label>${l}${OPT[t]?`<select id="f_${k}">${OPT[t].map(d=>`<option${d===v[k]?" selected":""}>${d}</option>`).join("")}</select>`:`<input id="f_${k}" type="${t}" ${t==="number"?'min="0"':""} value="${esc(v[k]||"")}">`}</label>`).join("");$("dlg").showModal()}
 
 $("sv").onclick=async()=>{const v=k=>$("f_"+k).value,id=v("id").trim(),name=v("name").trim();if(!id||!name)return $("err").textContent="ID and name are required.";if(!/^[A-Za-z0-9_-]+$/.test(id))return $("err").textContent="ID may use letters, numbers, - and _ only.";if(R.some(x=>x.id===id&&x.id!==cur))return $("err").textContent="That ID already exists.";
- const o={id,name,contractor:v("contractor").trim()||CN,dept:v("dept"),join:v("join"),phone:v("phone").trim(),email:v("email").trim(),home:v("home").trim(),mail:v("mail").trim(),dob:v("dob"),gender:v("gender"),mar:v("mar"),bank:v("bank").trim(),acct:v("acct").trim(),tr:+v("tr")||0},L=cur?R.map(x=>x.id===cur?o:x):[o,...R];try{await DB.doc("roster/main").set({list:L});if(+v("phD")||(AT[KEY(M)]||{})["ph_"+id])await DB.doc("att/"+KEY(M)).update({["ph_"+id]:+v("phD")||0});$("dlg").close();toast("Staff record saved.")}catch(er){$("err").textContent="Not saved: "+((er&&er.message)||"error")}};
+ const o={id,name,contractor:v("contractor").trim()||CN,dept:v("dept"),join:v("join"),phone:v("phone").trim(),email:v("email").trim(),home:v("home").trim(),mail:v("mail").trim(),dob:v("dob"),gender:v("gender"),mar:v("mar"),bank:v("bank").trim(),acct:v("acct").trim(),tr:+v("tr")||0,m13:+v("m13")||0,oa:+v("oa")||0,ded:+v("ded")||0},L=cur?R.map(x=>x.id===cur?o:x):[o,...R];try{await DB.doc("roster/main").set({list:L});if(+v("phD")||(AT[KEY(M)]||{})["ph_"+id])await DB.doc("att/"+KEY(M)).update({["ph_"+id]:+v("phD")||0});$("dlg").close();toast("Staff record saved.")}catch(er){$("err").textContent="Not saved: "+((er&&er.message)||"error")}};
 
 $("del").onclick=async()=>{if(!delArm){delArm=true;$("del").textContent="Click again to confirm";return}try{await DB.doc("roster/main").set({list:R.filter(x=>x.id!==cur)});$("dlg").close();toast("Staff deleted.")}catch(er){fail(er)}};
 $("cx").onclick=()=>$("dlg").close();$("add").onclick=()=>openF(null);$("etb").onclick=e=>{const b=e.target.closest("[data-e]"),v=e.target.closest("[data-vw]");if(b)openF(b.dataset.e);if(v)openV(v.dataset.vw)};$("vf").onclick=e=>{if(e.target.closest("#vx"))$("vd").close()};
 
 function openS(){if(!ADMIN())return; $("sf").innerHTML=`<label>Currency symbol<input id="s_cur" value="${esc(S.cur)}"></label><label>Feeding allowance / month<input id="s_feed" type="number" value="${S.feed}"></label><label>Public holiday rate / day<input id="s_phRate" type="number" value="${S.phRate}"></label><label>Transport mode<select id="s_trM"><option value="day"${S.trM==="day"?" selected":""}>Per day present</option><option value="fixed"${S.trM==="fixed"?" selected":""}>Fixed monthly</option></select></label><label>Service charge (% of gross)<input id="s_svc" type="number" min="0" step="0.1" value="${S.svc==null?5:S.svc}"></label><label>Notify at absent days ≥<input id="s_thr" type="number" min="1" value="${S.thr}"></label>${D.map((d,i)=>`<label>${d} base<input id="s_c${i}b" type="number" value="${S.cats[d].base}"></label><label>${d} other benefit<input id="s_c${i}n" type="number" value="${S.cats[d].ben}"></label><label>${d} fixed overtime<input id="s_c${i}o" type="number" value="${S.cats[d].ot}"></label>`).join("")}`;$("sd").showModal()}
 $("set").onclick=openS;$("sx").onclick=()=>$("sd").close();
-$("ss").onclick=async()=>{const N={cur:($("s_cur").value||"₦").trim()||"₦",feed:+$("s_feed").value||0,phRate:+$("s_phRate").value||0,trM:$("s_trM").value,thr:Math.max(1,+$("s_thr").value||1),svc:+$("s_svc").value||0,cats:Object.fromEntries(D.map((d,i)=>[d,{base:+$("s_c"+i+"b").value||0,ben:+$("s_c"+i+"n").value||0,ot:+$("s_c"+i+"o").value||0}]))};try{await DB.doc("config/main").set({S:N});$("sd").close();toast("Settings saved.")}catch(er){fail(er)}};
+$("ss").onclick=async()=>{const N={cur:$("s_cur").value,feed:+$("s_feed").value||0,phRate:+$("s_phRate").value||0,trM:$("s_trM").value,thr:Math.max(1,+$("s_thr").value||1),svc:+$("s_svc").value||0,cats:Object.fromEntries(D.map((d,i)=>[d,{base:+$("s_c"+i+"b").value||0,ben:+$("s_c"+i+"n").value||0,ot:+$("s_c"+i+"o").value||0}]))};try{await DB.doc("config/main").set({S:N});$("sd").close();toast("Settings saved.")}catch(er){fail(er)}};
 
 const b64=u=>btoa(String.fromCharCode(...u)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
 async function hash(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:120000,hash:"SHA-256"},k,256)))}
@@ -448,6 +502,8 @@ $("lb").onclick=async()=>{const rawU=$("lu").value.trim(),u=rawU.toLowerCase(),p
   return er.textContent="Incorrect username or password.";
  }catch(x){er.textContent="Sign-in failed. Try again."}};
 $("lp").onkeydown=e=>{if(e.key==="Enter")$("lb").click()};
+$("lp-eye").onclick=()=>{const inp=$("lp");inp.type=inp.type==="password"?"text":"password"};
+$("lg-fp").onclick=()=>{$("le").style.color="#0b4d3e";$("le").textContent="Contact your System Admin to reset your password."};
 $("out").onclick=()=>{ME=null;try{sessionStorage.removeItem("pm-user")}catch(e){}$("bp").hidden=true;renderAll()};
 
 const DO='<option value="">All designations</option>'+D.map(d=>`<option>${d}</option>`).join("");$("dept").innerHTML=DO;$("edept").innerHTML=DO;
@@ -465,12 +521,12 @@ function exportData(kind){const x=X(M);
  if(kind==="employees")return{title:"Employees",sheet:"Employees",head:["Employee ID","Full Names","Phone No","Email Address","Designations","Joining Date","Home Address","Mailing Address","Date of Birth","Gender","Marriage Status","Bank Name","Account Number","Status"],money:[],body:R.map(r=>[r.id,r.name,r.phone||"",r.email||"",r.dept,r.join||"",r.home||"",r.mail||"",r.dob||"",r.gender||"",r.mar||"",r.bank||"",r.acct||"",stOf(r)])};
  const rows=x.R.map((r,i)=>[i+1,r,calc(r)]);
  if(kind==="bank"){const b=rows.map(([i,r,c])=>[i,r.id,r.name,r.bank||"",r.acct||"",Math.round(c.net)]);return{title:`Bank schedule - ${MN[M]} ${YR} (amounts in ${x.S.cur==="₦"?"Naira":x.S.cur})`,sheet:"Bank_Schedule",head:["S/N","Staff ID","Full Name","Bank Name","Account Number","Net Payable"],money:[5],body:[...b,["","","TOTAL","","",b.reduce((a,r)=>a+r[5],0)]]}}
- const body=rows.map(([i,r,c])=>[i,r.id,r.name,r.contractor||CN,r.dept,r.join||"",c.dim,c.pr,c.bp,c.bn,c.ot,c.ph,c.tr,c.fe,c.le,c.gross,c.svc,c.net].map((v,j)=>j>=8?Math.round(v):v)),tot=["","","TOTAL","","","","","",...[8,9,10,11,12,13,14,15,16,17].map(j=>body.reduce((a,r)=>a+r[j],0))];
- return{title:`Payroll - ${MN[M]} ${YR} (amounts in ${x.S.cur==="₦"?"Naira":x.S.cur})`,sheet:"Payroll",head:["S/N","Staff ID","Full Name","Contractor","Designations","Joining Date","Days in a Month","No of Days Present","Base Fees","Other Benefits","Overtime Allowance","Public Holidays","Transport Allowance","Feeding Allowance","Leave Encashment","Gross Payable",`Service Charge (${SC(x)}%)`,"Net Payable"],money:[8,9,10,11,12,13,14,15,16,17],body:[...body,tot]}}
+ const body=rows.map(([i,r,c])=>[i,r.id,r.name,r.contractor||CN,r.dept,r.join||"",c.dim,c.pr,c.bp,c.bn,c.ot,c.ph,c.tr,c.fe,c.le,c.m13,c.oa,c.dedAmt,c.gross,c.svc,c.net].map((v,j)=>j>=8?Math.round(v):v)),tot=["","","TOTAL","","","","","",...[8,9,10,11,12,13,14,15,16,17,18,19,20].map(j=>body.reduce((a,r)=>a+r[j],0))];
+ return{title:`Payroll - ${MN[M]} ${YR} (amounts in ${x.S.cur==="₦"?"Naira":x.S.cur})`,sheet:"Payroll",head:["S/N","Staff ID","Full Name","Contractor","Designations","Joining Date","Days in a Month","No of Days Present","Base Fees","Other Benefits","Overtime Allowance","Public Holidays","Transport Allowance","Feeding Allowance","Leave Encashment","13th Month Salary","Other Allowances","Deductions","Gross Payable",`Service Charge (${SC(x)}%)`,"Net Payable"],money:[8,9,10,11,12,13,14,15,16,17,18,19,20],body:[...body,tot]}}
 
 async function doX(kind,fmt){if(!DL)return toast("Downloads are not available in this view.");const d=exportData(kind),fn=`${d.sheet}_${MN[M]}_${YR}`;
  try{if(fmt==="xlsx"){if(!window.XLSX)return toast("The Excel library did not load. Check your connection.");const ws=XLSX.utils.aoa_to_sheet([d.head,...(d.head2?[d.head2]:[]),...d.body]);ws["!cols"]=d.head.map((h,i)=>({wch:Math.min(40,Math.max(String(h).length,...d.body.slice(0,40).map(r=>String(r[i]==null?"":r[i]).length))+2)}));
-   const rOff=d.head2?2:1;d.money.forEach(j=>{for(let i=rOff;i<rOff+d.body.length;i++){const c=ws[XLSX.utils.encode_cell({r:i,c:j})];if(c)c.z="#,##0"}});const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,d.sheet);await DL.save({filename:fn+".xlsx",data:XLSX.write(wb,{bookType:"xlsx",type:"array"})})}
+   d.money.forEach(j=>{for(let i=1;i<=d.body.length;i++){const c=ws[XLSX.utils.encode_cell({r:i,c:j})];if(c)c.z="#,##0"}});const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,d.sheet);await DL.save({filename:fn+".xlsx",data:XLSX.write(wb,{bookType:"xlsx",type:"array"})})}
   else{if(!window.jspdf)return toast("The PDF library did not load. Check your connection.");const doc=new window.jspdf.jsPDF({orientation:"landscape",unit:"pt",format:"a3"});doc.setFontSize(14);doc.text("Ambike Financials Inc.",30,34);doc.setFontSize(10);doc.text(`${d.title}  |  Prepared by ${ME.name}  |  ${new Date().toLocaleDateString("en-GB")}`,30,52);
    doc.autoTable({head:d.head2?[d.head,d.head2]:[d.head],body:d.body.map(r=>r.map((v,j)=>d.money.includes(j)&&typeof v==="number"?v.toLocaleString("en-NG"):String(v==null?"":v))),startY:64,styles:{fontSize:d.head.length>20?5:7,cellPadding:2,halign:d.head2?"center":"left",valign:"middle"},headStyles:{fillColor:[14,107,92],halign:d.head2?"center":"left",valign:"middle"},columnStyles:d.head2?{0:{halign:"left"},1:{halign:"left"}}:Object.fromEntries(d.money.map(j=>[j,{halign:"right"}]))});await DL.save({filename:fn+".pdf",data:doc.output("arraybuffer")})}
   toast("File ready.")}catch(e){if(!e||e.code!=="declined")toast("Could not save: "+((e&&e.message)||"error"))}}
@@ -517,13 +573,12 @@ function buildInitial100Data(){
     attNov[id]=nov.join("");
 
     // December 2026 (Days 1..9 marked, days 10..31 blank '-' so Attendance staff can mark today)
-    const td=TD();
     const dec=Array(31).fill("-");
-    for(let d=0;d<Math.min(td,31);d++){
+    for(let d=0;d<Math.min(TD,31);d++){
       dec[d]="P";
-      if(d===td-1 && (i===3||i===18)) dec[d]="T";
-      if(d===td-1 && (i===12||i===29)) dec[d]="K";
-      if(d===td-1 && (i===45||i===62)) dec[d]="B";
+      if(d===TD-1 && (i===3||i===18)) dec[d]="T";
+      if(d===TD-1 && (i===12||i===29)) dec[d]="K";
+      if(d===TD-1 && (i===45||i===62)) dec[d]="B";
     }
     attDec[id]=dec.join("");
   }
@@ -633,10 +688,6 @@ function initLocalStore(){
         if(!cSnap.exists && seed["config/main"]) await fs.doc("config/main").set(seed["config/main"]);
         const mSnap = await fs.doc("months/2026-11").get();
         if(!mSnap.exists && seed["months/2026-11"]) await fs.doc("months/2026-11").set(seed["months/2026-11"]);
-        for(const ak of ["att/2026-11", "att/2026-12"]){
-          const aSnap = await fs.doc(ak).get();
-          if(!aSnap.exists && seed[ak]) await fs.doc(ak).set(seed[ak]);
-        }
         return fs;
       })();
     }
@@ -695,65 +746,6 @@ function initLocalStore(){
     }
   };
 }
-
-(function bootstrapApp(){
-  DB = initLocalStore();
-
-  try{
-    const saved = sessionStorage.getItem("pm-user");
-    if(saved) ME = JSON.parse(saved);
-  }catch(e){}
-
-  DB.doc("roster/main").onSnapshot(
-    snap => {
-      const d = snap.exists ? snap.data() : null;
-      R = Array.isArray(d && d.list) ? d.list : [];
-      LD.r = 1;
-      renderAll();
-    },
-    err => {
-      console.error("Roster sync error:", err);
-      LD.r = 1;
-      renderAll();
-    }
-  );
-
-  DB.doc("config/main").onSnapshot(snap => {
-    const d = snap.exists ? snap.data() : null;
-    if(d && d.S) S = {...defS, ...d.S, cats: {...defS.cats, ...(d.S.cats || {})}};
-    renderAll();
-  });
-
-  DB.collection("att").onSnapshot(
-    snap => {
-      const nextAT = {};
-      snap.docs.forEach(doc => { nextAT[doc.id] = doc.data() || {}; });
-      AT = nextAT;
-      LD.a = 1;
-      renderAll();
-    },
-    err => {
-      console.error("Attendance sync error:", err);
-      LD.a = 1;
-      renderAll();
-    }
-  );
-
-  DB.collection("months").onSnapshot(snap => {
-    const nextMO = {};
-    snap.docs.forEach(doc => { nextMO[doc.id] = doc.data() || {}; });
-    MO = nextMO;
-    renderAll();
-  });
-
-  DB.collection("users").onSnapshot(snap => {
-    const nextUsers = {};
-    snap.docs.forEach(doc => { nextUsers[doc.id] = doc.data() || {}; });
-    USERS = nextUsers;
-    if(typeof renderUsers === "function") renderUsers();
-  });
-
-  route();
 })();
 </script>
 <dialog id="ad"><h2 id="adt">Attach document</h2><p class="note" id="ad-context"></p>
@@ -1793,7 +1785,7 @@ function buildPayrollRangeReport(){
     const staffList = x.R || [];
 
     let hasAnyMark = false;
-    let mPresent = 0, mAbsent = 0, mBp = 0, mBn = 0, mOt = 0, mPh = 0, mTr = 0, mFe = 0, mLe = 0, mGross = 0, mSvc = 0, mNet = 0;
+    let mPresent = 0, mAbsent = 0, mBp = 0, mBn = 0, mOt = 0, mPh = 0, mTr = 0, mFe = 0, mLe = 0, mM13 = 0, mOa = 0, mDed = 0, mGross = 0, mSvc = 0, mNet = 0;
 
     staffList.forEach(r=>{
       const rawAtt = yrAttOf(repYear, m, r.id);
@@ -1808,13 +1800,16 @@ function buildPayrollRangeReport(){
       mTr += c.tr;
       mFe += c.fe;
       mLe += c.le;
+      mM13 += c.m13;
+      mOa += c.oa;
+      mDed += c.dedAmt;
       mGross += c.gross;
       mSvc += c.svc;
       mNet += c.net;
 
       const prev = staffTotals.get(r.id) || {
         id: r.id, name: r.name, dept: r.dept, contractor: r.contractor || CN,
-        months: 0, present: 0, absent: 0, bp: 0, bn: 0, ot: 0, ph: 0, tr: 0, fe: 0, le: 0, gross: 0, svc: 0, net: 0
+        months: 0, present: 0, absent: 0, bp: 0, bn: 0, ot: 0, ph: 0, tr: 0, fe: 0, le: 0, m13: 0, oa: 0, ded: 0, gross: 0, svc: 0, net: 0
       };
       prev.months += 1;
       prev.present += c.pr;
@@ -1826,6 +1821,9 @@ function buildPayrollRangeReport(){
       prev.tr += c.tr;
       prev.fe += c.fe;
       prev.le += c.le;
+      prev.m13 += c.m13;
+      prev.oa += c.oa;
+      prev.ded += c.dedAmt;
       prev.gross += c.gross;
       prev.svc += c.svc;
       prev.net += c.net;
@@ -1844,7 +1842,7 @@ function buildPayrollRangeReport(){
       dim,
       present: mPresent,
       absent: mAbsent,
-      bp: mBp, bn: mBn, ot: mOt, ph: mPh, tr: mTr, fe: mFe, le: mLe,
+      bp: mBp, bn: mBn, ot: mOt, ph: mPh, tr: mTr, fe: mFe, le: mLe, m13: mM13, oa: mOa, ded: mDed,
       gross: mGross, svc: mSvc, net: mNet,
       status: basisLabel
     });
@@ -1860,11 +1858,14 @@ function buildPayrollRangeReport(){
     acc.tr += row.tr;
     acc.fe += row.fe;
     acc.le += row.le;
+    acc.m13 += row.m13;
+    acc.oa += row.oa;
+    acc.ded += row.ded;
     acc.gross += row.gross;
     acc.svc += row.svc;
     acc.net += row.net;
     return acc;
-  }, {present:0,absent:0,bp:0,bn:0,ot:0,ph:0,tr:0,fe:0,le:0,gross:0,svc:0,net:0});
+  }, {present:0,absent:0,bp:0,bn:0,ot:0,ph:0,tr:0,fe:0,le:0,m13:0,oa:0,ded:0,gross:0,svc:0,net:0});
 
   const periodTitle = mStart === mEnd
     ? `${MN[mStart]} ${repYear}`
