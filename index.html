@@ -269,14 +269,46 @@ function ban(el){const c=MO[KEY(M)],can=ADMIN()||TL();el.className="ban"+(c?"":"
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){V=g.dataset.go;arm=null;renderAll();return}const s=e.target.closest("[data-st]");if(s){doStubs([s.dataset.st]);return}const p=e.target.closest("[data-pn]");if(p&&!p.disabled){PG[p.dataset.pk].n=+p.dataset.pn;renderAll()}});
 document.addEventListener("change",e=>{const s=e.target.closest("[data-pks]");if(!s)return;PG[s.dataset.pks].s=+s.value;PG[s.dataset.pks].n=1;renderAll()});
 
-function donut(parts,pt){const cx=260,cy=135,R1=60,R0=34,P=(a,r)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];let a0=-Math.PI/2;const sl=[];
- parts.forEach((p,i)=>{const f=p[1]/pt;if(f<=0)return;const a1=a0+Math.min(f,.9999)*2*Math.PI;sl.push({p,i,f,a0,a1,am:(a0+a1)/2});a0=a1});
- let g=sl.map(s=>{const o0=P(s.a0,R1),o1=P(s.a1,R1),i1=P(s.a1,R0),i0=P(s.a0,R0),lg=s.f>.5?1:0;return`<path d="M${o0}A${R1} ${R1} 0 ${lg} 1 ${o1}L${i1}A${R0} ${R0} 0 ${lg} 0 ${i0}Z" fill="${COL[s.i]}"/>`}).join("");
- [1,-1].forEach(sd=>{const L=sl.filter(s=>(Math.cos(s.am)>=0?1:-1)===sd).sort((a,b)=>Math.sin(a.am)-Math.sin(b.am));L.forEach(s=>s.y=cy+(R1+14)*Math.sin(s.am));
-  L.forEach((s,i)=>{if(i)s.y=Math.max(s.y,L[i-1].y+28);s.y=Math.max(s.y,18)});for(let i=L.length-1;i>=0;i--){const mx=i===L.length-1?250:L[i+1].y-28;L[i].y=Math.min(L[i].y,mx)}
-  L.forEach(s=>{const st=P(s.am,R1+1),e1=[cx+sd*(R1+26),s.y],e2=[cx+sd*(R1+68),s.y],an=sd>0?"start":"end",tx=e2[0]+sd*5;
-   g+=`<polyline points="${st} ${e1} ${e2}" fill="none" stroke="currentColor" stroke-width="1" opacity=".7" marker-end="url(#ar)"/><text x="${tx}" y="${s.y-2}" font-size="11" font-weight="600" text-anchor="${an}" fill="currentColor">${s.p[0]} ${(s.f*100).toFixed(0)}%</text><text x="${tx}" y="${s.y+11}" font-size="10" text-anchor="${an}" fill="currentColor" opacity=".7">${X(M).S.cur}${(s.p[1]/1e6).toFixed(2)}m</text>`})});
- return`<svg viewBox="0 0 520 270" width="100%" role="img" aria-label="Salary components"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>${g}</svg>`}
+function donut(parts,pt){
+  const cx=235,cy=138,R0=50,R1Base=74,R1Top=90;
+  const PAL=["#2f7d6a","#e6aa48","#fb7d70","#1f4a3f","#4b9c86","#d98a36","#8a63d2","#5c7cfa"];
+  const P=(a,r)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+  const active=parts.filter(p=>p[1]>0);
+  if(!active.length)return`<p class="note">No salary recorded.</p>`;
+  const maxVal=Math.max(...active.map(p=>p[1]));
+  const cu=X(M).S.cur;
+  let a0=-Math.PI/2;
+  const sl=[];
+  active.forEach((p,i)=>{
+    const f=p[1]/pt;
+    const a1=a0+Math.min(f,.9999)*2*Math.PI;
+    const isTop=p[1]===maxVal;
+    const rOut=isTop?R1Top:R1Base;
+    sl.push({p,i,f,a0,a1,am:(a0+a1)/2,rOut,isTop,col:PAL[i%PAL.length]});
+    a0=a1;
+  });
+  let g=sl.map(s=>{
+    const o0=P(s.a0,s.rOut),o1=P(s.a1,s.rOut),i1=P(s.a1,R0),i0=P(s.a0,R0),lg=s.f>.5?1:0;
+    return`<path d="M${o0[0].toFixed(2)} ${o0[1].toFixed(2)}A${s.rOut} ${s.rOut} 0 ${lg} 1 ${o1[0].toFixed(2)} ${o1[1].toFixed(2)}L${i1[0].toFixed(2)} ${i1[1].toFixed(2)}A${R0} ${R0} 0 ${lg} 0 ${i0[0].toFixed(2)} ${i0[1].toFixed(2)}Z" fill="${s.col}" stroke="var(--card)" stroke-width="2" stroke-linejoin="round"><title>${esc(s.p[0])}: ${cu}${Math.round(s.p[1]).toLocaleString("en-NG")} (${(s.f*100).toFixed(1)}%)</title></path>`;
+  }).join("");
+  g+=`<text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="11" fill="var(--mu)" font-weight="500">Total Payroll</text>`;
+  g+=`<text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="22" fill="var(--tx)" font-weight="800" letter-spacing="-0.5">${cu}${(pt/1e6).toFixed(1)}m</text>`;
+  [1,-1].forEach(sd=>{
+    const L=sl.filter(s=>(Math.cos(s.am)>=0?1:-1)===sd).sort((a,b)=>Math.sin(a.am)-Math.sin(b.am));
+    L.forEach(s=>s.y=cy+(s.rOut+18)*Math.sin(s.am));
+    L.forEach((s,i)=>{if(i)s.y=Math.max(s.y,L[i-1].y+30);s.y=Math.max(s.y,22);});
+    for(let i=L.length-1;i>=0;i--){const mx=i===L.length-1?210:L[i+1].y-30;L[i].y=Math.min(L[i].y,mx);}
+    L.forEach(s=>{
+      const st=P(s.am,s.rOut+2),e1=[cx+sd*(s.rOut+18),s.y],e2=[cx+sd*(s.rOut+44),s.y];
+      const an=sd>0?"start":"end",tx=e2[0]+sd*5;
+      g+=`<polyline points="${st[0].toFixed(1)},${st[1].toFixed(1)} ${e1[0].toFixed(1)},${e1[1].toFixed(1)} ${e2[0].toFixed(1)},${e2[1].toFixed(1)}" fill="none" stroke="${s.col}" stroke-width="1.2" opacity=".75"/>`;
+      g+=`<text x="${tx}" y="${s.y-2}" font-size="10.5" font-weight="700" text-anchor="${an}" fill="var(--tx)">${esc(s.p[0])}</text>`;
+      g+=`<text x="${tx}" y="${s.y+11}" font-size="9.5" text-anchor="${an}" fill="var(--mu)">${cu}${(s.p[1]/1e6).toFixed(2)}m</text>`;
+    });
+  });
+  const leg=sl.map(s=>`<div style="display:flex;align-items:center;gap:6px;font-size:11px;line-height:1.3"><span style="width:8px;height:8px;border-radius:50%;background:${s.col};flex:none"></span><b style="min-width:28px">${(s.f*100).toFixed(0)}%</b><span style="color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.p[0])}</span></div>`).join("");
+  return`<div style="display:grid;gap:10px"><svg viewBox="0 0 470 265" width="100%" role="img" aria-label="Salary components">${g}</svg><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding-top:4px;border-top:1px solid var(--bd)">${leg}</div></div>`;
+}
 
 const av=nm=>{const w=String(nm).split(/\s+/),i=((w[0]||"")[0]||"")+((w[1]||"")[0]||""),h=[...String(nm)].reduce((a,c)=>a+c.charCodeAt(0),0)*7%360;return`<span class="av" style="background:hsl(${h} 50% 85%);color:hsl(${h} 45% 25%)">${esc(i.toUpperCase())}</span>`};
 
