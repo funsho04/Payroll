@@ -65,8 +65,36 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 .ur{display:flex;gap:6px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}
 .pvb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 24px 0}.pvh{display:none;font-weight:700;padding:10px 24px 0}.pv .pvh{display:block}
 .pv .sb,.pv .top,.pv .acts,.pv .flt,.pv .pgr,.pv .ban .acts,.pv .kps,.pv #bp{display:none!important}.pv .shell{display:block}
-#lg{min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(160deg,var(--br),#1d8a76)}
-.lgc{width:min(420px,100%);display:grid;gap:12px;padding:26px}.lgc .brand svg{width:48px;height:48px}.lgc .brand b{font-size:16px}
+/* UPDATED SIGN-IN PAGE (matches Updated_Sigin_Page.jpg, supports light & dark) */
+#lg{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg);color:var(--tx);padding:18px 24px 16px;gap:18px}
+.lg-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lg-brand{display:inline-flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;box-shadow:0 4px 16px #0002}
+.lg-brand svg{width:34px;height:34px;flex:none}
+.lg-brand b{display:block;font-size:13px;letter-spacing:.4px;line-height:1.15}
+.lg-brand small{display:block;font-size:10px;color:var(--mu);letter-spacing:.6px;text-transform:uppercase}
+.lg-theme{width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--bd);display:grid;place-items:center}
+.lg-main{width:min(1160px,100%);margin:auto;display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1.35fr);gap:28px;align-items:stretch}
+.lgc{width:100%;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:34px 32px;border-radius:18px;background:var(--card);border:1px solid var(--bd);box-shadow:0 18px 40px #0003}
+.lg-ico{width:54px;height:54px;border-radius:50%;margin:0 auto;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--ac) 55%,var(--bd));background:var(--ac2);color:var(--ac)}
+.lg-ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+.lg-title{margin:0;text-align:center;font-size:24px;font-weight:700;letter-spacing:-.2px}
+.lg-field{position:relative;display:flex;align-items:center;border:1px solid var(--bd);border-radius:10px;background:color-mix(in srgb,var(--card) 85%,var(--hd));padding:0 12px}
+.lg-field:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+.lg-field .fi{width:18px;height:18px;color:var(--mu);flex:none;margin-right:10px;stroke:currentColor;fill:none;stroke-width:1.8}
+.lg-field input{border:0;background:transparent;padding:12px 0;outline:0;width:100%;min-width:0;color:var(--tx)}
+.lg-eye{border:0;background:transparent;padding:4px;color:var(--mu);display:grid;place-items:center}
+.lg-eye:hover{color:var(--tx)}
+.lg-sub{padding:12px 16px;border-radius:10px;font-size:15px;font-weight:700;width:100%}
+.lg-forgot{background:transparent;border:0;color:var(--ac);font-size:13px;padding:2px 0;margin:0 auto;text-decoration:none}
+.lg-forgot:hover{text-decoration:underline}
+.lg-hero{position:relative;border-radius:18px;overflow:hidden;min-height:430px;border:1px solid var(--bd);background:linear-gradient(135deg,#0f5a4b,#092922);display:flex;align-items:flex-end;padding:24px;box-shadow:0 18px 40px #0003}
+.lg-hero-bg{position:absolute;inset:0;background:radial-gradient(circle at 75% 25%,rgba(63,191,159,.28),transparent 55%),linear-gradient(120deg,rgba(7,26,21,.72),rgba(15,90,75,.35));pointer-events:none}
+.lg-hero-box{position:relative;z-index:1;max-width:520px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--bd) 80%,transparent);border-radius:14px;padding:18px 20px;color:var(--tx)}
+.lg-hero-box h2{margin:0 0 6px;font-size:18px;font-weight:700}
+.lg-hero-box p{margin:0;color:var(--mu);font-size:13.5px;line-height:1.5}
+.lg-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--mu);border-top:1px solid var(--bd);padding-top:12px}
+.lg-foot b{color:var(--tx);font-weight:600}
+@media(max-width:900px){.lg-main{grid-template-columns:1fr;gap:18px}.lg-hero{min-height:240px}.lgc{padding:24px 20px}}
 @media(max-width:900px){.shell{grid-template-columns:1fr}.sb{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.adm{margin:0;display:flex;flex-wrap:wrap;border:0;padding:0}.sb nav{display:flex;flex-wrap:wrap}.r2,.r3{grid-template-columns:1fr}.sb nav button,.adm button{width:auto}}
 .att-box{margin-top:4px}.att-hdr{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}.att-list{display:grid;gap:8px}.att-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--hd)}.att-meta{min-width:0;flex:1}.att-name{font-weight:600;word-break:break-word}.att-sub{color:var(--mu);font-size:12px;margin-top:2px}.att-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.att-item button,.att-hdr button{padding:6px 11px;font-size:12px}
 @media print{.att-box{display:none!important}}
@@ -75,10 +103,51 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#f5b83d"/><text x="20" y="29" text-anchor="middle" font-size="25" font-weight="700" font-family="system-ui,sans-serif" fill="#3b2a05">A</text></symbol></defs></svg>
 
 <!-- FIRST PAGE: SIGN IN -->
-<div id="lg"><div class="card lgc"><div class="brand"><svg><use href="#logo"/></svg><div><b>Ambike Financials Inc.</b><small>Payroll &amp; Attendance</small></div></div><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:6px 0 0">Sign in</h2><button class="tm" aria-label="Switch between light and dark mode" title="Light / dark mode"></button></div>
-<label>Username<input id="lu" autocomplete="username" autocapitalize="none" placeholder="Enter username"></label><label>Password<input id="lp" type="password" autocomplete="current-password" placeholder="Enter password"></label><p id="le" class="note" style="color:var(--rd);margin:0"></p>
-<button class="p" id="lb">Sign in</button>
-<p class="note" style="margin:0">Enter your assigned username and password to access the portal.</p></div></div>
+<div id="lg">
+  <header class="lg-top">
+    <div class="lg-brand">
+      <svg><use href="#logo"/></svg>
+      <div><b>AMBIKE FINANCIALS INC.</b><small>PAYROLL &amp; ATTENDANCE PORTAL</small></div>
+    </div>
+    <button class="tm lg-theme" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode"></button>
+  </header>
+
+  <main class="lg-main" style="padding:0;max-width:1160px">
+    <section class="lgc" aria-label="Sign in form">
+      <div class="lg-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </div>
+      <h1 class="lg-title">Sign In</h1>
+      <div class="lg-field">
+        <svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+        <input id="lu" autocomplete="username" autocapitalize="none" placeholder="Username" aria-label="Username">
+      </div>
+      <div class="lg-field">
+        <svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        <input id="lp" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password">
+        <button id="lp-toggle" class="lg-eye" type="button" aria-label="Show password" title="Show / hide password">
+          <svg class="i" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <p id="le" class="note" style="color:var(--rd);margin:0;min-height:18px"></p>
+      <button class="p lg-sub" id="lb" type="button">Login</button>
+      <button class="lg-forgot" id="lg-forgot" type="button">Forgot your password?</button>
+    </section>
+
+    <aside class="lg-hero" aria-label="Portal overview">
+      <div class="lg-hero-bg"></div>
+      <div class="lg-hero-box">
+        <h2>Structured Attendance &amp; Payroll Governance</h2>
+        <p>Daily attendance tracking, automated allowance and leave encashment rules, lockable monthly approval cycles, and audit-ready bank &amp; pay stub exports.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="lg-foot">
+    <span>&copy; 2026 - AMBIKE FINANCIALS INC.</span>
+    <span>Created by - <b>Ambali Saheed</b></span>
+  </footer>
+</div>
 
 <!-- MAIN APPLICATION -->
 <div id="app" hidden><div class="shell">
@@ -146,6 +215,7 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 <dialog id="ud"><h2>Users (Admin)</h2><p class="note">Create a login for each person and give them the password. Admin has full rights; Team lead can edit and approve attendance and payroll; Attendance staff can only edit attendance for the current date.</p>
 <div class="g"><label>Full name<input id="un"></label><label>Username<input id="uu" autocapitalize="none"></label><label>Password<input id="up"></label><label>Role<select id="ur"><option value="ac">Attendance staff</option><option value="tl">Team lead</option><option value="admin">Admin</option><option value="view">View only</option></select></label></div>
 <div class="row" style="margin-top:8px"><button type="button" id="ug">Generate password</button><button class="p" type="button" id="uc">Create user</button></div><p class="note" id="um"></p><h2 style="margin-top:12px">Users</h2><div id="ul"></div><div class="row"><button type="button" id="ux">Close</button></div></dialog>
+<dialog id="fp-dlg"><h2>Password Assistance</h2><p class="note">Contact your System Administrator to reset your portal password or generate a new temporary credential in <b>Users (Admin)</b>.</p><div class="row"><button type="button" id="fp-close" class="p">OK</button></div></dialog>
 <dialog id="vd"><h2 id="vt"></h2><div class="pf" id="vb"></div><div class="row" id="vf"></div></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -469,7 +539,7 @@ $("ul").onclick=async e=>{const rp=e.target.closest("[data-rp]"),rm=e.target.clo
 function enter(u){ME=u;try{sessionStorage.setItem("pm-user",JSON.stringify(u))}catch(e){}$("lp").value="";$("le").textContent="";route()}
 $("lb").onclick=async()=>{const rawU=$("lu").value.trim(),u=rawU.toLowerCase(),pw=$("lp").value,er=$("le");er.textContent="";if(!u||!pw)return er.textContent="Enter your username and password.";
  try{
-  const s=await DB.doc("users/"+u).get(),d=s.exists&&s.data();
+  const s=DB?await DB.doc("users/"+u).get():{exists:false},d=s&&s.exists&&s.data();
   if(d){
     if(d.disabled)return er.textContent="This user account has been removed.";
     if(d.hash&&await hash(pw,d.salt)===d.hash)return enter({key:u,name:d.name,role:d.role});
@@ -480,6 +550,21 @@ $("lb").onclick=async()=>{const rawU=$("lu").value.trim(),u=rawU.toLowerCase(),p
   return er.textContent="Incorrect username or password.";
  }catch(x){er.textContent="Sign-in failed. Try again."}};
 $("lp").onkeydown=e=>{if(e.key==="Enter")$("lb").click()};
+
+(function initLoginExtras(){
+  const tgl = $("lp-toggle"), inp = $("lp");
+  if(tgl && inp){
+    tgl.onclick = ()=>{
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      tgl.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    };
+  }
+  const fp = $("lg-forgot"), fpd = $("fp-dlg"), fpc = $("fp-close");
+  if(fp && fpd) fp.onclick = ()=>fpd.showModal();
+  if(fpc && fpd) fpc.onclick = ()=>fpd.close();
+})();
+
 $("out").onclick=()=>{ME=null;try{sessionStorage.removeItem("pm-user")}catch(e){}$("bp").hidden=true;renderAll()};
 
 const DO='<option value="">All designations</option>'+D.map(d=>`<option>${d}</option>`).join("");$("dept").innerHTML=DO;$("edept").innerHTML=DO;
@@ -548,7 +633,7 @@ function buildInitial100Data(){
     if(i%9===0) nov[19]="K";
     attNov[id]=nov.join("");
 
-    // December 2026 (Days 1..9 marked, days 10..31 blank '-' so Attendance staff can mark today)
+    // December 2026 (Days 1..TD() marked, remaining days blank '-' so Attendance staff can mark today)
     const td=TD();
     const dec=Array(31).fill("-");
     for(let d=0;d<Math.min(td,31);d++){
@@ -1131,8 +1216,11 @@ window.openV = function(id){
 
 const origRenderAll = window.renderAll;
 window.renderAll = function(){
+  if(typeof syncYearMonthSelectors === "function") syncYearMonthSelectors();
   if(typeof origRenderAll === "function") origRenderAll();
   if(!ME || !DB || !(LD.r && LD.a)) return;
+  const impAtt = $("imp-att-btn"); if(impAtt) impAtt.hidden = !canBulkImportAtt();
+  const impEmp = $("imp-emp-btn"); if(impEmp) impEmp.hidden = !ADMIN();
   if(V==="p") renderDocSection("payroll", "pdocs-list", "pdocs-sub", "pdocs-act");
   if(V==="e"){
     populateEmpFilterDropdown();
@@ -1437,12 +1525,7 @@ $("ia-sv").addEventListener("click", async ()=>{
   }
 });
 
-const prevRenderAllWithDocs = window.renderAll;
-window.renderAll = function(){
-  if(typeof prevRenderAllWithDocs === "function") prevRenderAllWithDocs();
-  const impBtn = $("imp-att-btn");
-  if(impBtn) impBtn.hidden = !canBulkImportAtt();
-};
+
 
 if($("imp-att-btn")){
   $("imp-att-btn").addEventListener("click", openImportAttModal);
@@ -1730,12 +1813,7 @@ $("ie-sv").addEventListener("click", async ()=>{
   }
 });
 
-const prevRenderAllWithEmpImp = window.renderAll;
-window.renderAll = function(){
-  if(typeof prevRenderAllWithEmpImp === "function") prevRenderAllWithEmpImp();
-  const impEmpBtn = $("imp-emp-btn");
-  if(impEmpBtn) impEmpBtn.hidden = !ADMIN();
-};
+
 
 if($("imp-emp-btn")){
   $("imp-emp-btn").addEventListener("click", openImportEmpModal);
@@ -2108,11 +2186,7 @@ document.querySelectorAll(".rr-q").forEach(btn=>{
   });
 });
 
-const prevRenderAllWithMultiYear = window.renderAll;
-window.renderAll = function(){
-  syncYearMonthSelectors();
-  if(typeof prevRenderAllWithMultiYear === "function") prevRenderAllWithMultiYear();
-};
+
 
 })();
 </script></body></html>
