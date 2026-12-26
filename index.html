@@ -100,7 +100,6 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 .att-box{margin-top:4px}.att-hdr{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}.att-list{display:grid;gap:8px}.att-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--hd)}.att-meta{min-width:0;flex:1}.att-name{font-weight:600;word-break:break-word}.att-sub{color:var(--mu);font-size:12px;margin-top:2px}.att-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.att-item button,.att-hdr button{padding:6px 11px;font-size:12px}
 @media print{.att-box{display:none!important}}
 @media print{.sb,.top,.acts,.pgr,.flt,.kps,.ban,#bp,#ts,#pvb,dialog,#ah,.hint{display:none!important}.shell{display:block}.pvh{display:block}.wrap{max-height:none!important;overflow:visible!important}thead th{position:static!important;box-shadow:none!important}table{min-width:0!important;font-size:7px}th,td{padding:2px 3px!important}body{background:#fff;color:#000}main{padding:6px}.card{box-shadow:none;border:0}@page{size:A3 landscape;margin:8mm}:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#bbb;--ac2:#eee;--hd:#eee;color-scheme:light}table.att th,table.att td{text-align:center!important;vertical-align:middle}table.att th:nth-child(-n+2),table.att td:nth-child(-n+2){text-align:left!important}.dn{font-size:8px}.wd{font-size:6px;color:#000}}
-.holiday,.cPH{background:#fef0c7!important;color:#854d0e!important}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#f5b83d"/><text x="20" y="29" text-anchor="middle" font-size="25" font-weight="700" font-family="system-ui,sans-serif" fill="#3b2a05">A</text></symbol></defs></svg>
 
@@ -269,44 +268,7 @@ const KEY=m=>yrKey(YR,m),DIM=m=>yrDim(YR,m),esc=s=>String(s).replace(/[&<>"']/g,
 const yrClosed=(y,m)=>!!MO[yrKey(y,m)],closed=m=>yrClosed(YR,m);
 const yrX=(y,m)=>{const snap=(MO[yrKey(y,m)]||{}).snap;return snap?{S:{...defS,...snap.S,cats:{...defS.cats,...(snap.S&&snap.S.cats||{})}},R:snap.R||R}:{S:{...defS,...S,cats:{...defS.cats,...(S.cats||{})}},R}};
 const X=m=>yrX(YR,m),n=(v,m=M)=>yrX(YR,m).S.cur+Math.round(v).toLocaleString("en-NG"),fd=s=>{const[a,b,c]=String(s||"").split("-").map(Number);return a?new Date(a,b-1,c).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}):"—"};
-const holidayCache=new Map();
-const iso=(y,m,d)=>`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-function holidayCalendar(y,settings={}){
- const key=y+":"+JSON.stringify(settings.holidayOverrides||{});if(holidayCache.has(key))return holidayCache.get(key);
- const h={},add=(m,d,n)=>h[iso(y,m,d)]=n;
- add(0,1,"New Year's Day");add(4,1,"Workers' Day");add(5,12,"Democracy Day");add(9,1,"Independence Day");add(11,25,"Christmas Day");add(11,26,"Boxing Day");
- const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),hh=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-hh-k)%7,m=Math.floor((a+11*hh+22*l)/451),em=Math.floor((hh+l-7*m+114)/31),ed=(hh+l-7*m+114)%31+1;
- for(const [off,n] of [[-2,"Good Friday"],[1,"Easter Monday"]]){const t=new Date(y,em-1,ed+off,12);add(t.getMonth(),t.getDate(),n)}
- try{const fmt=new Intl.DateTimeFormat("en-u-ca-islamic-civil",{month:"numeric",day:"numeric"});
- for(let t=new Date(y,0,1,12);t.getFullYear()===y;t.setDate(t.getDate()+1)){
- const p=Object.fromEntries(fmt.formatToParts(t).map(v=>[v.type,v.value])),m=+p.month,d=+p.day;
- if(m===10&&(d===1||d===2))add(t.getMonth(),t.getDate(),"Eid al-Fitr (estimated)");
- if(m===12&&(d===10||d===11))add(t.getMonth(),t.getDate(),"Eid al-Adha (estimated)");
- if(m===3&&d===12)add(t.getMonth(),t.getDate(),"Mawlid an-Nabi (estimated)");
- }}catch(e){console.warn("Enter official Islamic holiday dates in settings",e)}
- for(const [date,name] of Object.entries(h).sort(([a],[b])=>a.localeCompare(b))){
- const [yy,mm,dd]=date.split("-").map(Number),t=new Date(yy,mm-1,dd,12);
- if([0,6].includes(t.getDay())){t.setDate(t.getDate()+(t.getDay()===6?2:1));while(h[iso(t.getFullYear(),t.getMonth(),t.getDate())]||[0,6].includes(t.getDay()))t.setDate(t.getDate()+1);h[iso(t.getFullYear(),t.getMonth(),t.getDate())]=name+" (observed)"}
- }
- for(const [date,name] of Object.entries(settings.holidayOverrides||{})){if(name)h[date]=name;else delete h[date]}
- for(const [date,name] of Object.entries(settings.holidayOverrides||{})){
- if(!name||!date.startsWith(y+"-")||name.includes("(observed)")||Object.values(h).includes(name+" (observed)"))continue;
- const [yy,mm,dd]=date.split("-").map(Number),t=new Date(yy,mm-1,dd,12);
- if([0,6].includes(t.getDay())){
- t.setDate(t.getDate()+(t.getDay()===6?2:1));
- while(h[iso(t.getFullYear(),t.getMonth(),t.getDate())]||[0,6].includes(t.getDay()))t.setDate(t.getDate()+1);
- const observed=iso(t.getFullYear(),t.getMonth(),t.getDate());
- if(!(observed in (settings.holidayOverrides||{})))h[observed]=name+" (observed)";
- }
- }
- holidayCache.set(key,h);return h;
-}
-function holidayAt(y,m,d){return holidayCalendar(y,yrX(y,m).S)[iso(y,m,d)]||""}
-const yrStrOf=(y,m,id)=>{const s=(AT[yrKey(y,m)]||{})[id]||"",d=yrDim(y,m);return(s+"-".repeat(d)).slice(0,d)},yrAttOf=(y,m,id)=>{
- const raw=[...yrStrOf(y,m,id)].map(c=>DEC[c]||""),x=yrX(y,m),h=holidayCalendar(y,x.S),r=x.R.find(r=>r.id===id),today=iso(REAL_YR,REAL_M,REAL_D);
- return raw.map((c,i)=>{const date=iso(y,m,i+1);if(!h[date]||(r&&r.join&&date<r.join))return c;
- return c==="ABS"||(!c&&date<=today)?"PH":c;});
-};
+const yrStrOf=(y,m,id)=>{const s=(AT[yrKey(y,m)]||{})[id]||"",d=yrDim(y,m);return(s+"-".repeat(d)).slice(0,d)},yrAttOf=(y,m,id)=>[...yrStrOf(y,m,id)].map(c=>DEC[c]||"");
 const strOf=(m,id)=>yrStrOf(YR,m,id),attOf=(m,id)=>yrAttOf(YR,m,id);
 
 function yrLeave(r,y,m,x,projFull=false){
@@ -326,7 +288,7 @@ const leave=(r,m,x)=>yrLeave(r,YR,m,x,false);
 
 function yrCalc(r,y,m,projFull=false){
   const x=yrX(y,m),dim=yrDim(y,m),a=yrAttOf(y,m,r.id);
-  let ab=a.filter(c=>c==="ABS").length,pr=a.filter(c=>c==="P"||c==="TO"||c==="SK"||c==="PH").length;
+  let ab=a.filter(c=>c==="ABS").length,pr=a.filter(c=>c==="P"||c==="TO"||c==="SK").length;
   const hasAnyMark=a.some(Boolean);
   if(projFull && !hasAnyMark){
     pr=dim;
@@ -334,13 +296,11 @@ function yrCalc(r,y,m,projFull=false){
   }
   const f=pr/dim,ct=x.S.cats[r.dept]||{base:0,ben:0,ot:0};
   const bp=ct.base*f,bn=ct.ben*f,ot=ct.ot*f,fe=x.S.feed*f;
-  // Base already includes one day for P; add one daily base to make 2x.
- const worked=a.filter((c,i)=>c==="P"&&!!holidayAt(y,m,i+1)&&(!r.join||iso(y,m,i+1)>=r.join)).length;
- const ph=worked*ct.base/dim;
+  const ph=(((AT[yrKey(y,m)]||{})["ph_"+r.id])||0)*x.S.phRate;
   const tr=x.S.trM==="day"?(r.tr||0)*pr:(r.tr||0);
   const L=yrLeave(r,y,m,x,projFull),le=L.le;
   const gross=bp+bn+ot+ph+tr+fe+le,svc=gross*(x.S.svc==null?5:x.S.svc)/100;
-  return{dim,ab,pr,phDays:a.filter(c=>c==="PH").length,to:a.filter(c=>c==="TO").length,sk:a.filter(c=>c==="SK").length,bp,bn,ot,fe,ph,tr,le,lb:L.lb,lu:L.lu,gross,svc,ded:(ct.base+ct.ben+ct.ot+x.S.feed)*ab/dim,net:gross+svc,projected:projFull&&!hasAnyMark};
+  return{dim,ab,pr,to:a.filter(c=>c==="TO").length,sk:a.filter(c=>c==="SK").length,bp,bn,ot,fe,ph,tr,le,lb:L.lb,lu:L.lu,gross,svc,ded:(ct.base+ct.ben+ct.ot+x.S.feed)*ab/dim,net:gross+svc,projected:projFull&&!hasAnyMark};
 }
 const calc=(r,m=M)=>yrCalc(r,YR,m,false);
 
@@ -486,10 +446,10 @@ async function doStubs(ids){if(!DL)return toast("Downloads are not available in 
 function renderAtt(){const x=X(M),q=$("gs").value.toLowerCase(),fl=x.R.filter(r=>!q||r.name.toLowerCase().includes(q)||r.id.toLowerCase().includes(q)||r.dept.toLowerCase().includes(q)),dim=DIM(M),pg=paged("a",fl);ban($("abn"));$("bd").max=dim;if(!$("bd").value&&M===CURM()&&TD())$("bd").value=TD();
  $("at").textContent=`Attendance sheet — ${MN[M]} ${YR}${M===CURM()?" (current month)":""}`;
  $("ah").textContent=(ADMIN()?"As Admin you can edit any day (even in locked months).":TL()?"As Team lead you can edit any day in open months and approve the month.":ROLE()==="ac"?"As Attendance staff you can ONLY edit today’s column"+(closed(M)?", and this month is locked.":M===CURM()?` (Day ${TD()}, highlighted).`:"; switch to the current month to edit today."):"You have view-only access.")+" Click an outlined cell to cycle blank → P → ABS → TO → SK.";
- $("ath").innerHTML=`<tr><th>ID</th><th>Name</th>${Array.from({length:dim},(_,i)=>{const w=new Date(YR,M,i+1).getDay();return`<th title="${esc(holidayAt(YR,M,i+1))}" class="dh${holidayAt(YR,M,i+1)?" holiday":""}${w%6===0?" wk":""}${M===CURM()&&i+1===TD()?" td":""}"><span class="dn">${i+1}</span><span class="wd">${WD[w]}</span></th>`}).join("")}<th>P</th><th>ABS</th><th>TO</th><th>SK</th><th>PH</th><th>Paid</th></tr>`;
- $("atb").innerHTML=pg.map(r=>{const a=attOf(M,r.id),k=c=>a.filter(y=>y===c).length;return`<tr><td>${esc(r.id)}</td><td>${esc(r.name)}</td>${a.map((c,i)=>{const w=new Date(YR,M,i+1).getDay();return`<td class="ac c${c}${w%6===0?" wk":""}${canCell(M,i)?" ed":""}" data-s="${esc(r.id)}" data-d="${i}" title="${esc(holidayAt(YR,M,i+1))}">${c||"·"}</td>`}).join("")}<td>${k("P")}</td><td>${k("ABS")}</td><td>${k("TO")}</td><td>${k("SK")}</td><td>${k("PH")}</td><td><b>${k("P")+k("TO")+k("SK")+k("PH")}</b></td></tr>`}).join("");
+ $("ath").innerHTML=`<tr><th>ID</th><th>Name</th>${Array.from({length:dim},(_,i)=>{const w=new Date(YR,M,i+1).getDay();return`<th class="dh${w%6===0?" wk":""}${M===CURM()&&i+1===TD()?" td":""}"><span class="dn">${i+1}</span><span class="wd">${WD[w]}</span></th>`}).join("")}<th>P</th><th>ABS</th><th>TO</th><th>SK</th><th>Paid</th></tr>`;
+ $("atb").innerHTML=pg.map(r=>{const a=attOf(M,r.id),k=c=>a.filter(y=>y===c).length;return`<tr><td>${esc(r.id)}</td><td>${esc(r.name)}</td>${a.map((c,i)=>{const w=new Date(YR,M,i+1).getDay();return`<td class="ac c${c}${w%6===0?" wk":""}${canCell(M,i)?" ed":""}" data-s="${esc(r.id)}" data-d="${i}">${c||"·"}</td>`}).join("")}<td>${k("P")}</td><td>${k("ABS")}</td><td>${k("TO")}</td><td>${k("SK")}</td><td><b>${k("P")+k("TO")+k("SK")}</b></td></tr>`}).join("");
  $("pg3").innerHTML=pager("a",fl.length);
- const t=c=>x.R.reduce((s,r)=>s+attOf(M,r.id).filter(y=>y===c).length,0);$("asum").textContent=`All staff, ${MN[M]}: P ${t("P")} · ABS ${t("ABS")} · TO ${t("TO")} · SK ${t("SK")} · PH ${t("PH")}. Blank non-holiday days are unpaid until marked. PH = paid public holiday; P on a holiday earns double base.`}
+ const t=c=>x.R.reduce((s,r)=>s+attOf(M,r.id).filter(y=>y===c).length,0);$("asum").textContent=`All staff, ${MN[M]}: P ${t("P")} · ABS ${t("ABS")} · TO ${t("TO")} · SK ${t("SK")}. Blank days are unpaid until marked.`}
 
 function renderAll(){const logged=!!ME;$("lg").hidden=logged;$("app").hidden=!logged;if(!logged)return;const ready=DB&&LD.r&&LD.a,emp=ADMIN()||TL();if(V==="e"&&!emp)V="o";
  $("ms").hidden=!!ready;["o","p","a","e"].forEach(k=>$("v"+k).hidden=!ready||V!==k);document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===V));$("nve").hidden=!emp;
@@ -503,14 +463,14 @@ $("atb").onclick=async e=>{const c=e.target.closest("[data-s]");if(!c)return;con
  const cur=DEC[strOf(M,id)[d]]||"",i=CODES.indexOf(cur),nx=i===3?"":CODES[i+1],s=strOf(M,id).split("");s[d]=ENC[nx];const ns=s.join(""),k=KEY(M);AT[k]=AT[k]||{};AT[k][id]=ns;renderAll();try{await DB.doc("att/"+k).update({[id]:ns})}catch(er){fail(er)}};
 
 $("ba").onclick=async()=>{const d=+$("bd").value;if(d<1||d>DIM(M))return;if(!canCell(M,d-1))return toast(ROLE()==="ac"?`Attendance staff can only mark today's date (${TD()} ${MS(CURM())}).`:"You do not have permission to edit attendance.");
- const k=KEY(M),u={};X(M).R.forEach(r=>{const s=strOf(M,r.id).split("");if(s[d-1]==="-"&&!holidayAt(YR,M,d)){s[d-1]="P";u[r.id]=s.join("")}});if(!Object.keys(u).length)return toast("No blank cells for that day.");AT[k]={...(AT[k]||{}),...u};renderAll();try{await DB.doc("att/"+k).update(u)}catch(er){fail(er)}};
+ const k=KEY(M),u={};X(M).R.forEach(r=>{const s=strOf(M,r.id).split("");if(s[d-1]==="-"){s[d-1]="P";u[r.id]=s.join("")}});if(!Object.keys(u).length)return toast("No blank cells for that day.");AT[k]={...(AT[k]||{}),...u};renderAll();try{await DB.doc("att/"+k).update(u)}catch(er){fail(er)}};
 
 syncYearMonthSelectors();
 $("yr").onchange=()=>{YR=+$("yr").value;if(YR===REAL_YR)M=REAL_M;arm=null;resetPg();renderAll()};
 $("mo").onchange=()=>{M=+$("mo").value;arm=null;resetPg();renderAll()};document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{V=b.dataset.v;arm=null;resetPg();renderAll()});$("bell").onclick=()=>{$("bp").hidden=!$("bp").hidden};
 ["gs","dept","abs","edept","est"].forEach(i=>$(i).oninput=()=>{resetPg();renderAll()});
 
-const F=[["id","Staff ID","text"],["name","Full name","text"],["contractor","Contractor","text"],["dept","Designations","dept"],["join","Joining date","date"],["phone","Phone no","text"],["email","Email address","text"],["home","Home address","text"],["mail","Mailing address","text"],["dob","Date of birth","date"],["gender","Gender","gender"],["mar","Marriage status","mar"],["bank","Bank name","text"],["acct","Account number","text"],["tr","Transport allowance (optional)","number"]];
+const F=[["id","Staff ID","text"],["name","Full name","text"],["contractor","Contractor","text"],["dept","Designations","dept"],["join","Joining date","date"],["phone","Phone no","text"],["email","Email address","text"],["home","Home address","text"],["mail","Mailing address","text"],["dob","Date of birth","date"],["gender","Gender","gender"],["mar","Marriage status","mar"],["bank","Bank name","text"],["acct","Account number","text"],["phD","Public holiday days this month (optional)","number"],["tr","Transport allowance (optional)","number"]];
 const OPT={dept:D,gender:["Male","Female"],mar:["Single","Married","Divorced","Widowed"]};
 let cur=null,delArm=false;
 
@@ -519,32 +479,14 @@ function openF(id){if(!ADMIN())return toast("Only Admin can add or edit staff.")
  $("fields").innerHTML=F.map(([k,l,t])=>`<label>${l}${OPT[t]?`<select id="f_${k}">${OPT[t].map(d=>`<option${d===v[k]?" selected":""}>${d}</option>`).join("")}</select>`:`<input id="f_${k}" type="${t}" ${t==="number"?'min="0"':""} value="${esc(v[k]||"")}">`}</label>`).join("");$("dlg").showModal()}
 
 $("sv").onclick=async()=>{const v=k=>$("f_"+k).value,id=v("id").trim(),name=v("name").trim();if(!id||!name)return $("err").textContent="ID and name are required.";if(!/^[A-Za-z0-9_-]+$/.test(id))return $("err").textContent="ID may use letters, numbers, - and _ only.";if(R.some(x=>x.id===id&&x.id!==cur))return $("err").textContent="That ID already exists.";
- const o={id,name,contractor:v("contractor").trim()||CN,dept:v("dept"),join:v("join"),phone:v("phone").trim(),email:v("email").trim(),home:v("home").trim(),mail:v("mail").trim(),dob:v("dob"),gender:v("gender"),mar:v("mar"),bank:v("bank").trim(),acct:v("acct").trim(),tr:+v("tr")||0},L=cur?R.map(x=>x.id===cur?o:x):[o,...R];try{await DB.doc("roster/main").set({list:L});$("dlg").close();toast("Staff record saved.")}catch(er){$("err").textContent="Not saved: "+((er&&er.message)||"error")}};
+ const o={id,name,contractor:v("contractor").trim()||CN,dept:v("dept"),join:v("join"),phone:v("phone").trim(),email:v("email").trim(),home:v("home").trim(),mail:v("mail").trim(),dob:v("dob"),gender:v("gender"),mar:v("mar"),bank:v("bank").trim(),acct:v("acct").trim(),tr:+v("tr")||0},L=cur?R.map(x=>x.id===cur?o:x):[o,...R];try{await DB.doc("roster/main").set({list:L});if(+v("phD")||(AT[KEY(M)]||{})["ph_"+id])await DB.doc("att/"+KEY(M)).update({["ph_"+id]:+v("phD")||0});$("dlg").close();toast("Staff record saved.")}catch(er){$("err").textContent="Not saved: "+((er&&er.message)||"error")}};
 
 $("del").onclick=async()=>{if(!delArm){delArm=true;$("del").textContent="Click again to confirm";return}try{await DB.doc("roster/main").set({list:R.filter(x=>x.id!==cur)});$("dlg").close();toast("Staff deleted.")}catch(er){fail(er)}};
 $("cx").onclick=()=>$("dlg").close();$("add").onclick=()=>openF(null);$("etb").onclick=e=>{const b=e.target.closest("[data-e]"),v=e.target.closest("[data-vw]");if(b)openF(b.dataset.e);if(v)openV(v.dataset.vw)};$("vf").onclick=e=>{if(e.target.closest("#vx"))$("vd").close()};
 
-function openS(){if(!ADMIN())return; $("sf").innerHTML=`<label>Currency symbol<input id="s_cur" value="${esc(S.cur)}"></label><label>Feeding allowance / month<input id="s_feed" type="number" value="${S.feed}"></label><label>Transport mode<select id="s_trM"><option value="day"${S.trM==="day"?" selected":""}>Per day present</option><option value="fixed"${S.trM==="fixed"?" selected":""}>Fixed monthly</option></select></label><label>Service charge (% of gross)<input id="s_svc" type="number" min="0" step="0.1" value="${S.svc==null?5:S.svc}"></label><label>Notify at absent days ≥<input id="s_thr" type="number" min="1" value="${S.thr}"></label>${D.map((d,i)=>`<label>${d} base<input id="s_c${i}b" type="number" value="${S.cats[d].base}"></label><label>${d} other benefit<input id="s_c${i}n" type="number" value="${S.cats[d].ben}"></label><label>${d} fixed overtime<input id="s_c${i}o" type="number" value="${S.cats[d].ot}"></label>`).join("")}`;$("sf").insertAdjacentHTML("beforeend",'<button type="button" id="edit-holidays">Manage official holiday calendar</button>');$("edit-holidays").onclick=()=>{$("sd").close();editHolidays()};$("sd").showModal()}
-async function editHolidays(){
- if(!ADMIN())return;
- const h=holidayCalendar(YR,S),initial=Object.entries(h).filter(([date])=>date.startsWith(YR+"-")).sort().map(([date,name])=>date+" | "+name).join("\\n");
- const dlg=document.createElement("dialog");
- dlg.innerHTML='<h2>Official holiday calendar</h2><p>One date per line: YYYY-MM-DD | Holiday name. Edit estimated Islamic dates and add government-announced holidays. Remove a line to exclude a date.</p><textarea style="width:100%;height:320px"></textarea><div class="row"><button type="button" data-cancel>Cancel</button><button type="button" data-save class="p">Save</button></div>';
- document.body.appendChild(dlg);const area=dlg.querySelector("textarea");area.value=initial;
- const text=await new Promise(resolve=>{dlg.querySelector("[data-cancel]").onclick=()=>dlg.close();dlg.querySelector("[data-save]").onclick=()=>{resolve(area.value);dlg.close()};dlg.addEventListener("close",()=>{resolve(null);dlg.remove()},{once:true});dlg.showModal()});
- if(text===null)return;
- const entries={};for(const line of text.split(/\\n/)){if(!line.trim())continue;
- const [date,...rest]=line.split("|"),name=rest.join("|").trim(),v=date.trim();
- if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(v)||!v.startsWith(YR+"-")||!name||Number.isNaN(Date.parse(v))||new Date(v+"T00:00:00Z").toISOString().slice(0,10)!==v)return toast("Invalid holiday entry: "+line);
- entries[v]=name;
- }
- const overrides={...(S.holidayOverrides||{})};
- for(const date of Object.keys(h))if(date.startsWith(YR+"-"))overrides[date]="";
- Object.assign(overrides,entries);
- try{await DB.doc("config/main").set({S:{...S,holidayOverrides:overrides}});toast("Holiday calendar saved.");}catch(e){fail(e)}
-}
+function openS(){if(!ADMIN())return; $("sf").innerHTML=`<label>Currency symbol<input id="s_cur" value="${esc(S.cur)}"></label><label>Feeding allowance / month<input id="s_feed" type="number" value="${S.feed}"></label><label>Public holiday rate / day<input id="s_phRate" type="number" value="${S.phRate}"></label><label>Transport mode<select id="s_trM"><option value="day"${S.trM==="day"?" selected":""}>Per day present</option><option value="fixed"${S.trM==="fixed"?" selected":""}>Fixed monthly</option></select></label><label>Service charge (% of gross)<input id="s_svc" type="number" min="0" step="0.1" value="${S.svc==null?5:S.svc}"></label><label>Notify at absent days ≥<input id="s_thr" type="number" min="1" value="${S.thr}"></label>${D.map((d,i)=>`<label>${d} base<input id="s_c${i}b" type="number" value="${S.cats[d].base}"></label><label>${d} other benefit<input id="s_c${i}n" type="number" value="${S.cats[d].ben}"></label><label>${d} fixed overtime<input id="s_c${i}o" type="number" value="${S.cats[d].ot}"></label>`).join("")}`;$("sd").showModal()}
 $("set").onclick=openS;$("sx").onclick=()=>$("sd").close();
-$("ss").onclick=async()=>{const N={cur:($("s_cur").value||"₦").trim()||"₦",feed:+$("s_feed").value||0,holidayOverrides:S.holidayOverrides||{},trM:$("s_trM").value,thr:Math.max(1,+$("s_thr").value||1),svc:+$("s_svc").value||0,cats:Object.fromEntries(D.map((d,i)=>[d,{base:+$("s_c"+i+"b").value||0,ben:+$("s_c"+i+"n").value||0,ot:+$("s_c"+i+"o").value||0}]))};try{await DB.doc("config/main").set({S:N});$("sd").close();toast("Settings saved.")}catch(er){fail(er)}};
+$("ss").onclick=async()=>{const N={cur:($("s_cur").value||"₦").trim()||"₦",feed:+$("s_feed").value||0,phRate:+$("s_phRate").value||0,trM:$("s_trM").value,thr:Math.max(1,+$("s_thr").value||1),svc:+$("s_svc").value||0,cats:Object.fromEntries(D.map((d,i)=>[d,{base:+$("s_c"+i+"b").value||0,ben:+$("s_c"+i+"n").value||0,ot:+$("s_c"+i+"o").value||0}]))};try{await DB.doc("config/main").set({S:N});$("sd").close();toast("Settings saved.")}catch(er){fail(er)}};
 
 const b64=u=>btoa(String.fromCharCode(...u)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
 async function hash(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:120000,hash:"SHA-256"},k,256)))}
@@ -638,7 +580,7 @@ const DL={save({filename,data}){const blob=new Blob([data],{type:filename.endsWi
 const ARTIFACT=()=>window.location.href.split("#")[0],KIND=()=>V==="a"?"attendance":V==="e"?"employees":"payroll";
 
 function exportData(kind){const x=X(M);
- if(kind==="attendance"){const dim=DIM(M);return{title:`Attendance - ${MN[M]} ${YR}`,sheet:"Attendance",head:["Staff ID","Full Name",...Array.from({length:dim},(_,i)=>String(i+1)),"P","ABS","TO","SK","PH","Paid days"],head2:["","",...Array.from({length:dim},(_,i)=>WD[new Date(YR,M,i+1).getDay()]),"","","","","",""],money:[],body:x.R.map(r=>{const a=attOf(M,r.id),k=c=>a.filter(y=>y===c).length;return[r.id,r.name,...a,k("P"),k("ABS"),k("TO"),k("SK"),k("PH"),k("P")+k("TO")+k("SK")+k("PH")]})}}
+ if(kind==="attendance"){const dim=DIM(M);return{title:`Attendance - ${MN[M]} ${YR}`,sheet:"Attendance",head:["Staff ID","Full Name",...Array.from({length:dim},(_,i)=>String(i+1)),"P","ABS","TO","SK","Paid days"],head2:["","",...Array.from({length:dim},(_,i)=>WD[new Date(YR,M,i+1).getDay()]),"","","","",""],money:[],body:x.R.map(r=>{const a=attOf(M,r.id),k=c=>a.filter(y=>y===c).length;return[r.id,r.name,...a,k("P"),k("ABS"),k("TO"),k("SK"),k("P")+k("TO")+k("SK")]})}}
  if(kind==="employees")return{title:"Employees",sheet:"Employees",head:["Employee ID","Full Names","Phone No","Email Address","Designations","Joining Date","Home Address","Mailing Address","Date of Birth","Gender","Marriage Status","Bank Name","Account Number","Status"],money:[],body:R.map(r=>[r.id,r.name,r.phone||"",r.email||"",r.dept,r.join||"",r.home||"",r.mail||"",r.dob||"",r.gender||"",r.mar||"",r.bank||"",r.acct||"",stOf(r)])};
  const rows=x.R.map((r,i)=>[i+1,r,calc(r)]);
  if(kind==="bank"){const b=rows.map(([i,r,c])=>[i,r.id,r.name,r.bank||"",r.acct||"",Math.round(c.net)]);return{title:`Bank schedule - ${MN[M]} ${YR} (amounts in ${x.S.cur==="₦"?"Naira":x.S.cur})`,sheet:"Bank_Schedule",head:["S/N","Staff ID","Full Name","Bank Name","Account Number","Net Payable"],money:[5],body:[...b,["","","TOTAL","","",b.reduce((a,r)=>a+r[5],0)]]}}
