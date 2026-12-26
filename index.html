@@ -100,6 +100,49 @@ dialog{max-height:90vh;overflow:auto;border:1px solid var(--bd);border-radius:16
 .att-box{margin-top:4px}.att-hdr{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}.att-list{display:grid;gap:8px}.att-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--hd)}.att-meta{min-width:0;flex:1}.att-name{font-weight:600;word-break:break-word}.att-sub{color:var(--mu);font-size:12px;margin-top:2px}.att-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.att-item button,.att-hdr button{padding:6px 11px;font-size:12px}
 @media print{.att-box{display:none!important}}
 @media print{.sb,.top,.acts,.pgr,.flt,.kps,.ban,#bp,#ts,#pvb,dialog,#ah,.hint{display:none!important}.shell{display:block}.pvh{display:block}.wrap{max-height:none!important;overflow:visible!important}thead th{position:static!important;box-shadow:none!important}table{min-width:0!important;font-size:7px}th,td{padding:2px 3px!important}body{background:#fff;color:#000}main{padding:6px}.card{box-shadow:none;border:0}@page{size:A3 landscape;margin:8mm}:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#bbb;--ac2:#eee;--hd:#eee;color-scheme:light}table.att th,table.att td{text-align:center!important;vertical-align:middle}table.att th:nth-child(-n+2),table.att td:nth-child(-n+2){text-align:left!important}.dn{font-size:8px}.wd{font-size:6px;color:#000}}
+
+/* AMBIKE LOGIN — isolated neumorphic refresh (login screen only) */
+#lg{
+  --lg-bg:#e9f0ed;--lg-surface:#e9f0ed;--lg-text:#18352f;--lg-muted:#71847d;
+  --lg-green:#14745e;--lg-shadow-light:#ffffff;--lg-shadow-dark:#c7d2cc;
+  min-height:100svh;padding:26px clamp(16px,4vw,56px) 18px;gap:24px;
+  background:radial-gradient(ellipse at 12% 12%,#f8fcfa 0,transparent 38%),radial-gradient(ellipse at 90% 88%,#dce9e2 0,transparent 42%),var(--lg-bg);
+  color:var(--lg-text)
+}
+:root[data-theme="dark"] #lg{--lg-bg:#111d19;--lg-surface:#172620;--lg-text:#e4f0ea;--lg-muted:#9bb0a5;--lg-green:#66c9a9;--lg-shadow-light:#20332b;--lg-shadow-dark:#0b1410;background:radial-gradient(ellipse at 12% 12%,#1b3027 0,transparent 40%),radial-gradient(ellipse at 90% 88%,#102019 0,transparent 42%),var(--lg-bg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #lg{--lg-bg:#111d19;--lg-surface:#172620;--lg-text:#e4f0ea;--lg-muted:#9bb0a5;--lg-green:#66c9a9;--lg-shadow-light:#20332b;--lg-shadow-dark:#0b1410;background:radial-gradient(ellipse at 12% 12%,#1b3027 0,transparent 40%),radial-gradient(ellipse at 90% 88%,#102019 0,transparent 42%),var(--lg-bg)}}
+#lg .lg-brand{background:var(--lg-surface);border:0;border-radius:18px;padding:10px 16px;box-shadow:7px 7px 16px var(--lg-shadow-dark),-7px -7px 16px var(--lg-shadow-light)}
+#lg .lg-brand b{color:var(--lg-text);letter-spacing:.65px}
+#lg .lg-brand small{color:var(--lg-muted)}
+#lg .lg-theme{background:var(--lg-surface);border:0;box-shadow:5px 5px 11px var(--lg-shadow-dark),-5px -5px 11px var(--lg-shadow-light);color:var(--lg-green)}
+#lg .lg-main{width:min(1120px,100%);grid-template-columns:minmax(320px,440px) minmax(0,1fr);gap:clamp(22px,4vw,54px);align-items:center}
+#lg .lgc{position:relative;gap:19px;padding:clamp(28px,4vw,44px);border:0;border-radius:30px;background:var(--lg-surface);box-shadow:14px 14px 30px var(--lg-shadow-dark),-14px -14px 30px var(--lg-shadow-light)}
+#lg .lg-ico{width:64px;height:64px;margin-bottom:2px;border:0;background:var(--lg-surface);color:var(--lg-green);box-shadow:inset 5px 5px 10px var(--lg-shadow-dark),inset -5px -5px 10px var(--lg-shadow-light)}
+#lg .lg-title{font-size:29px;letter-spacing:-.7px;color:var(--lg-text)}
+#lg .lgc:before{content:"SECURE EMPLOYEE ACCESS";display:block;text-align:center;margin-top:-7px;color:var(--lg-muted);font-size:10px;font-weight:800;letter-spacing:2px}
+#lg .lg-field{min-height:52px;padding:0 15px;border:0;border-radius:15px;background:var(--lg-surface);box-shadow:inset 5px 5px 10px var(--lg-shadow-dark),inset -5px -5px 10px var(--lg-shadow-light)}
+#lg .lg-field:focus-within{outline:2px solid color-mix(in srgb,var(--lg-green) 55%,transparent);outline-offset:3px;box-shadow:inset 3px 3px 7px var(--lg-shadow-dark),inset -3px -3px 7px var(--lg-shadow-light)}
+#lg .lg-field .fi{color:var(--lg-muted)}
+#lg .lg-field input{color:var(--lg-text);font-size:14px}
+#lg .lg-field input::placeholder{color:var(--lg-muted);opacity:.9}
+#lg .lg-eye{color:var(--lg-muted);border:0;background:transparent}
+#lg .lg-sub{min-height:52px;margin-top:2px;border:0!important;border-radius:15px!important;background:var(--lg-green)!important;color:#fff!important;letter-spacing:.3px;box-shadow:6px 6px 13px color-mix(in srgb,var(--lg-shadow-dark) 90%,#000),-4px -4px 10px var(--lg-shadow-light);transition:transform .18s ease,box-shadow .18s ease}
+#lg .lg-sub:hover{transform:translateY(-1px);box-shadow:8px 8px 16px var(--lg-shadow-dark),-5px -5px 12px var(--lg-shadow-light)}
+#lg .lg-sub:active{transform:translateY(1px);box-shadow:inset 4px 4px 8px #0003,inset -3px -3px 7px #ffffff24}
+#lg .lg-forgot{color:var(--lg-green);font-weight:650}
+#lg #le{color:#c0392b!important}
+#lg .lg-hero{min-height:460px;border:0;border-radius:30px;box-shadow:12px 12px 28px var(--lg-shadow-dark),-8px -8px 22px var(--lg-shadow-light);background:#123e32}
+#lg .lg-hero-img{opacity:.78}
+#lg .lg-hero-bg{background:linear-gradient(130deg,rgba(4,35,27,.30),rgba(5,28,22,.72)),radial-gradient(circle at 80% 18%,rgba(97,218,179,.35),transparent 46%)}
+#lg .lg-hero-box{max-width:480px;padding:22px 24px;border:1px solid #ffffff40;border-radius:20px;background:rgba(7,37,29,.72);backdrop-filter:blur(14px);color:#fff;box-shadow:0 12px 28px #001b1480}
+#lg .lg-hero-box h2{font-size:21px;color:#fff}
+#lg .lg-hero-box p{color:#e0eee8}
+#lg .lg-foot{border-color:color-mix(in srgb,var(--lg-muted) 25%,transparent);color:var(--lg-muted)}
+#lg .lg-foot b{color:var(--lg-text)}
+@media(max-width:900px){#lg{padding:16px;gap:18px}#lg .lg-main{grid-template-columns:1fr;max-width:500px}#lg .lg-hero{min-height:230px}#lg .lgc{padding:28px 24px}}
+@media(max-width:480px){#lg .lgc{border-radius:24px;padding:25px 20px}#lg .lg-title{font-size:26px}#lg .lg-hero{min-height:210px;padding:16px}#lg .lg-hero-box{padding:16px}#lg .lg-foot{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#lg .lg-sub{transition:none}}
+
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#f5b83d"/><text x="20" y="29" text-anchor="middle" font-size="25" font-weight="700" font-family="system-ui,sans-serif" fill="#3b2a05">A</text></symbol></defs></svg>
 
@@ -1776,419 +1819,3 @@ $("ie-sv").addEventListener("click", async ()=>{
     const upId = clean.id.toUpperCase();
     if(byUpId.has(upId)){
       if(mode === "upsert"){
-        const prev = byUpId.get(upId);
-        byUpId.set(upId, {
-          ...prev,
-          ...clean,
-          join: clean.join || prev.join,
-          phone: clean.phone || prev.phone,
-          email: clean.email || prev.email,
-          home: clean.home || prev.home,
-          mail: clean.mail || prev.mail,
-          dob: clean.dob || prev.dob,
-          bank: clean.bank || prev.bank,
-          acct: clean.acct || prev.acct
-        });
-        updated++;
-      }
-    }else{
-      byUpId.set(upId, clean);
-      added++;
-    }
-  });
-
-  if(!added && !updated){
-    toast("No new employees to import (all IDs already exist).");
-    $("ie").close();
-    return;
-  }
-
-  const nextList = Array.from(byUpId.values());
-  try{
-    await DB.doc("roster/main").set({ list: nextList });
-    $("ie").close();
-    parsedEmpImport = null;
-    toast(`Employees imported: ${added} added${updated?`, ${updated} updated`:""}.`);
-    renderAll();
-  }catch(err){
-    fail(err);
-  }
-});
-
-
-
-if($("imp-emp-btn")){
-  $("imp-emp-btn").addEventListener("click", openImportEmpModal);
-}
-
-
-/* --- ANNUAL & PERIOD RANGE PAYROLL REPORT (MULTI-YEAR) --- */
-const yrRepDlg = document.createElement("dialog");
-yrRepDlg.id = "rr-dlg";
-yrRepDlg.style.width = "min(980px, 96vw)";
-yrRepDlg.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-  <div>
-    <h2 style="margin:0">Payroll Report — Annual &amp; Period Range</h2>
-    <p class="note" style="margin:2px 0 0">Run, view, and download total payroll across any year (2026, 2027, 2028+) and custom month range.</p>
-  </div>
-  <div class="acts">
-    <button type="button" id="rr-xlsx" disabled>${ic("dl")}Download Excel</button>
-    <button type="button" id="rr-pdf" disabled>${ic("dl")}Download PDF</button>
-    <button type="button" id="rr-close">Close</button>
-  </div>
-</div>
-
-<div class="card" style="margin-top:12px;padding:12px;background:var(--hd)">
-  <div class="g">
-    <label>Year
-      <select id="rr-yr"></select>
-    </label>
-    <label>From Month
-      <select id="rr-from"></select>
-    </label>
-    <label>To Month
-      <select id="rr-to"></select>
-    </label>
-    <label>Unmarked Months Calculation
-      <select id="rr-proj">
-        <option value="project">Project full month (for upcoming/unmarked months)</option>
-        <option value="actual">Recorded attendance only (unmarked = unpaid)</option>
-      </select>
-    </label>
-  </div>
-  <div class="bar" style="margin-top:10px">
-    <span class="note">Quick ranges:</span>
-    <button type="button" class="rr-q" data-rng="0,11" style="padding:5px 10px;font-size:12px">Full Year (Jan–Dec)</button>
-    <button type="button" class="rr-q" data-rng="0,2" style="padding:5px 10px;font-size:12px">Q1 (Jan–Mar)</button>
-    <button type="button" class="rr-q" data-rng="3,5" style="padding:5px 10px;font-size:12px">Q2 (Apr–Jun)</button>
-    <button type="button" class="rr-q" data-rng="6,8" style="padding:5px 10px;font-size:12px">Q3 (Jul–Sep)</button>
-    <button type="button" class="rr-q" data-rng="9,11" style="padding:5px 10px;font-size:12px">Q4 (Oct–Dec)</button>
-    <button type="button" class="rr-q" data-rng="0,5" style="padding:5px 10px;font-size:12px">H1 (Jan–Jun)</button>
-    <button type="button" class="rr-q" data-rng="6,11" style="padding:5px 10px;font-size:12px">H2 (Jul–Dec)</button>
-    <span class="sp"></span>
-    <button type="button" class="p" id="rr-run">Run Report</button>
-  </div>
-</div>
-
-<p class="note" id="rr-err" style="color:var(--rd);margin:8px 0 0"></p>
-<div id="rr-kps" class="kps" style="margin-top:12px" hidden></div>
-<div id="rr-view" style="margin-top:12px" hidden></div>`;
-document.body.appendChild(yrRepDlg);
-
-let lastPayrollReport = null;
-
-function populateYrReportControls(){
-  const yrs = availableYears();
-  $("rr-yr").innerHTML = yrs.map(y=>`<option value="${y}">${y}</option>`).join("");
-  $("rr-yr").value = String(YR);
-
-  const mOpts = MN.map((m,i)=>`<option value="${i}">${String(i+1).padStart(2,"0")} — ${m}</option>`).join("");
-  $("rr-from").innerHTML = mOpts;
-  $("rr-to").innerHTML = mOpts;
-  $("rr-from").value = "0";
-  $("rr-to").value = "11";
-}
-
-function buildPayrollRangeReport(){
-  const repYear = +$("rr-yr").value || YR;
-  let mStart = +$("rr-from").value;
-  let mEnd = +$("rr-to").value;
-  if(mStart > mEnd){
-    const tmp = mStart; mStart = mEnd; mEnd = tmp;
-    $("rr-from").value = String(mStart);
-    $("rr-to").value = String(mEnd);
-  }
-  const projFull = $("rr-proj").value === "project";
-  const curSymbol = (yrX(repYear, mStart).S && yrX(repYear, mStart).S.cur) || S.cur || "₦";
-
-  const monthRows = [];
-  const staffTotals = new Map();
-
-  for(let m = mStart; m <= mEnd; m++){
-    const x = yrX(repYear, m);
-    const dim = yrDim(repYear, m);
-    const isLocked = yrClosed(repYear, m);
-    const staffList = x.R || [];
-
-    let hasAnyMark = false;
-    let mPresent = 0, mAbsent = 0, mBp = 0, mBn = 0, mOt = 0, mPh = 0, mTr = 0, mFe = 0, mLe = 0, mGross = 0, mSvc = 0, mNet = 0;
-
-    staffList.forEach(r=>{
-      const rawAtt = yrAttOf(repYear, m, r.id);
-      if(rawAtt.some(Boolean)) hasAnyMark = true;
-      const c = yrCalc(r, repYear, m, projFull);
-      mPresent += c.pr;
-      mAbsent += c.ab;
-      mBp += c.bp;
-      mBn += c.bn;
-      mOt += c.ot;
-      mPh += c.ph;
-      mTr += c.tr;
-      mFe += c.fe;
-      mLe += c.le;
-      mGross += c.gross;
-      mSvc += c.svc;
-      mNet += c.net;
-
-      const prev = staffTotals.get(r.id) || {
-        id: r.id, name: r.name, dept: r.dept, contractor: r.contractor || CN,
-        months: 0, present: 0, absent: 0, bp: 0, bn: 0, ot: 0, ph: 0, tr: 0, fe: 0, le: 0, gross: 0, svc: 0, net: 0
-      };
-      prev.months += 1;
-      prev.present += c.pr;
-      prev.absent += c.ab;
-      prev.bp += c.bp;
-      prev.bn += c.bn;
-      prev.ot += c.ot;
-      prev.ph += c.ph;
-      prev.tr += c.tr;
-      prev.fe += c.fe;
-      prev.le += c.le;
-      prev.gross += c.gross;
-      prev.svc += c.svc;
-      prev.net += c.net;
-      staffTotals.set(r.id, prev);
-    });
-
-    const basisLabel = isLocked
-      ? "Locked"
-      : (hasAnyMark ? "Recorded" : (projFull ? "Projected (Full Month)" : "Unmarked (0 days)"));
-
-    monthRows.push({
-      m,
-      monthName: MN[m],
-      periodLabel: `${MN[m].slice(0,3)} ${repYear}`,
-      staffCount: staffList.length,
-      dim,
-      present: mPresent,
-      absent: mAbsent,
-      bp: mBp, bn: mBn, ot: mOt, ph: mPh, tr: mTr, fe: mFe, le: mLe,
-      gross: mGross, svc: mSvc, net: mNet,
-      status: basisLabel
-    });
-  }
-
-  const tot = monthRows.reduce((acc, row)=>{
-    acc.present += row.present;
-    acc.absent += row.absent;
-    acc.bp += row.bp;
-    acc.bn += row.bn;
-    acc.ot += row.ot;
-    acc.ph += row.ph;
-    acc.tr += row.tr;
-    acc.fe += row.fe;
-    acc.le += row.le;
-    acc.gross += row.gross;
-    acc.svc += row.svc;
-    acc.net += row.net;
-    return acc;
-  }, {present:0,absent:0,bp:0,bn:0,ot:0,ph:0,tr:0,fe:0,le:0,gross:0,svc:0,net:0});
-
-  const periodTitle = mStart === mEnd
-    ? `${MN[mStart]} ${repYear}`
-    : `${MN[mStart]} – ${MN[mEnd]} ${repYear}`;
-
-  return {
-    repYear, mStart, mEnd, periodTitle, projFull, curSymbol,
-    monthRows, staffRows: Array.from(staffTotals.values()), totals: tot
-  };
-}
-
-function renderPayrollRangeReport(rep){
-  lastPayrollReport = rep;
-  const cu = rep.curSymbol;
-  const fmt = v => cu + Math.round(v).toLocaleString("en-NG");
-
-  $("rr-err").textContent = "";
-  $("rr-kps").hidden = false;
-  $("rr-kps").innerHTML = [
-    ["Period Range", rep.periodTitle],
-    ["Total Net Payable", fmt(rep.totals.net)],
-    ["Total Gross Payable", fmt(rep.totals.gross)],
-    ["Total Service Charge", fmt(rep.totals.svc)],
-    ["Months Included", `${rep.monthRows.length} month(s)`]
-  ].map(k=>`<div class="card kp"><small>${esc(k[0])}</small><b>${esc(k[1])}</b></div>`).join("");
-
-  const mHead = ["Month","Staff","Days/Mo","Present Days","Absent Days","Base Fees","Benefits","Overtime","Public Hol.","Transport","Feeding","Leave Enc.","Gross Payable","Service Charge","Net Payable","Basis"];
-  const mBodyHtml = rep.monthRows.map(r=>`<tr>
-    <td><b>${esc(r.monthName)} ${rep.repYear}</b></td>
-    <td class="n">${r.staffCount}</td>
-    <td class="n">${r.dim}</td>
-    <td class="n">${r.present}</td>
-    <td class="n">${r.absent}</td>
-    <td class="n">${fmt(r.bp)}</td>
-    <td class="n">${fmt(r.bn)}</td>
-    <td class="n">${fmt(r.ot)}</td>
-    <td class="n">${fmt(r.ph)}</td>
-    <td class="n">${fmt(r.tr)}</td>
-    <td class="n">${fmt(r.fe)}</td>
-    <td class="n">${fmt(r.le)}</td>
-    <td class="n"><b>${fmt(r.gross)}</b></td>
-    <td class="n">${fmt(r.svc)}</td>
-    <td class="n"><b>${fmt(r.net)}</b></td>
-    <td><span class="chp ${r.status==="Locked"?"ok":(r.status.startsWith("Project")?"wn":"")}">${esc(r.status)}</span></td>
-  </tr>`).join("");
-
-  const mTotHtml = `<tr style="background:var(--hd);font-weight:700">
-    <td>TOTAL (${rep.periodTitle})</td>
-    <td class="n">${rep.staffRows.length}</td>
-    <td class="n">—</td>
-    <td class="n">${rep.totals.present}</td>
-    <td class="n">${rep.totals.absent}</td>
-    <td class="n">${fmt(rep.totals.bp)}</td>
-    <td class="n">${fmt(rep.totals.bn)}</td>
-    <td class="n">${fmt(rep.totals.ot)}</td>
-    <td class="n">${fmt(rep.totals.ph)}</td>
-    <td class="n">${fmt(rep.totals.tr)}</td>
-    <td class="n">${fmt(rep.totals.fe)}</td>
-    <td class="n">${fmt(rep.totals.le)}</td>
-    <td class="n">${fmt(rep.totals.gross)}</td>
-    <td class="n">${fmt(rep.totals.svc)}</td>
-    <td class="n">${fmt(rep.totals.net)}</td>
-    <td>—</td>
-  </tr>`;
-
-  const sBodyHtml = rep.staffRows.slice(0, 25).map(s=>`<tr>
-    <td>${esc(s.id)}</td>
-    <td><b>${esc(s.name)}</b></td>
-    <td>${esc(s.dept)}</td>
-    <td class="n">${s.months}</td>
-    <td class="n">${s.present}</td>
-    <td class="n">${fmt(s.bp)}</td>
-    <td class="n">${fmt(s.bn + s.ot + s.ph + s.tr + s.fe + s.le)}</td>
-    <td class="n"><b>${fmt(s.gross)}</b></td>
-    <td class="n">${fmt(s.svc)}</td>
-    <td class="n"><b>${fmt(s.net)}</b></td>
-  </tr>`).join("");
-
-  $("rr-view").hidden = false;
-  $("rr-view").innerHTML = `
-    <div class="card" style="padding:12px">
-      <h2 style="margin:0 0 8px">Monthly Payroll Breakdown — ${esc(rep.periodTitle)}</h2>
-      <div class="wrap"><table style="min-width:1380px"><thead><tr>${mHead.map((h,i)=>`<th class="${i>=1&&i<=14?"n":""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${mBodyHtml}${mTotHtml}</tbody></table></div>
-    </div>
-    <div class="card" style="padding:12px;margin-top:12px">
-      <h2 style="margin:0 0 8px">Staff Cumulative Summary (${rep.staffRows.length} staff${rep.staffRows.length>25?" — top 25 shown in preview, full list included in Excel/PDF":""})</h2>
-      <div class="wrap"><table style="min-width:920px"><thead><tr><th>Staff ID</th><th>Full Name</th><th>Designation</th><th class="n">Months</th><th class="n">Present Days</th><th class="n">Base Fees</th><th class="n">Allowances &amp; Leave</th><th class="n">Gross Payable</th><th class="n">Service Charge</th><th class="n">Net Payable</th></tr></thead><tbody>${sBodyHtml}</tbody></table></div>
-    </div>`;
-
-  $("rr-xlsx").disabled = !DL;
-  $("rr-pdf").disabled = !DL;
-}
-
-async function exportPayrollRangeReport(fmt){
-  if(!lastPayrollReport) return toast("Run the report first.");
-  if(!DL) return toast("Downloads are not available in this view.");
-  const rep = lastPayrollReport;
-  const curName = rep.curSymbol === "₦" ? "Naira" : rep.curSymbol;
-  const tag = rep.mStart === 0 && rep.mEnd === 11
-    ? `Annual_Payroll_${rep.repYear}`
-    : `Payroll_${rep.repYear}_${MN[rep.mStart].slice(0,3)}-${MN[rep.mEnd].slice(0,3)}`;
-
-  const mHead = ["Month","Staff","Days/Mo","Present Days","Absent Days","Base Fees","Benefits","Overtime","Public Holidays","Transport","Feeding","Leave Encashment","Gross Payable","Service Charge","Net Payable","Basis"];
-  const mBody = rep.monthRows.map(r=>[
-    `${r.monthName} ${rep.repYear}`, r.staffCount, r.dim, r.present, r.absent,
-    Math.round(r.bp), Math.round(r.bn), Math.round(r.ot), Math.round(r.ph), Math.round(r.tr),
-    Math.round(r.fe), Math.round(r.le), Math.round(r.gross), Math.round(r.svc), Math.round(r.net), r.status
-  ]);
-  mBody.push([
-    `TOTAL (${rep.periodTitle})`, rep.staffRows.length, "", rep.totals.present, rep.totals.absent,
-    Math.round(rep.totals.bp), Math.round(rep.totals.bn), Math.round(rep.totals.ot), Math.round(rep.totals.ph), Math.round(rep.totals.tr),
-    Math.round(rep.totals.fe), Math.round(rep.totals.le), Math.round(rep.totals.gross), Math.round(rep.totals.svc), Math.round(rep.totals.net), ""
-  ]);
-
-  const sHead = ["Staff ID","Full Name","Contractor","Designation","Months","Present Days","Absent Days","Base Fees","Benefits","Overtime","Transport","Feeding","Leave Encashment","Gross Payable","Service Charge","Net Payable"];
-  const sBody = rep.staffRows.map(s=>[
-    s.id, s.name, s.contractor, s.dept, s.months, s.present, s.absent,
-    Math.round(s.bp), Math.round(s.bn), Math.round(s.ot), Math.round(s.tr), Math.round(s.fe), Math.round(s.le),
-    Math.round(s.gross), Math.round(s.svc), Math.round(s.net)
-  ]);
-
-  const moneyCols = [5,6,7,8,9,10,11,12,13,14];
-
-  try{
-    if(fmt==="xlsx"){
-      if(!window.XLSX) return toast("The Excel library did not load. Check your connection.");
-      const wb = XLSX.utils.book_new();
-      const ws1 = XLSX.utils.aoa_to_sheet([
-        [`Ambike Financials Inc. — Payroll Report (${rep.periodTitle})`, `Amounts in ${curName}`, `Generated: ${new Date().toLocaleDateString("en-GB")}`],
-        [],
-        mHead,
-        ...mBody
-      ]);
-      ws1["!cols"] = mHead.map((h,i)=>({wch:Math.max(14, String(h).length + 4)}));
-      moneyCols.forEach(j=>{
-        for(let r=4; r<=3+mBody.length; r++){
-          const cell = ws1[XLSX.utils.encode_cell({r, c:j})];
-          if(cell && typeof cell.v === "number") cell.z = "#,##0";
-        }
-      });
-      XLSX.utils.book_append_sheet(wb, ws1, "Monthly_Summary");
-
-      const ws2 = XLSX.utils.aoa_to_sheet([sHead, ...sBody]);
-      ws2["!cols"] = sHead.map((h,i)=>({wch:Math.max(14, String(h).length + 4)}));
-      [7,8,9,10,11,12,13,14,15].forEach(j=>{
-        for(let r=1; r<=sBody.length; r++){
-          const cell = ws2[XLSX.utils.encode_cell({r, c:j})];
-          if(cell && typeof cell.v === "number") cell.z = "#,##0";
-        }
-      });
-      XLSX.utils.book_append_sheet(wb, ws2, "Staff_Breakdown");
-
-      await DL.save({filename: tag + ".xlsx", data: XLSX.write(wb, {bookType:"xlsx", type:"array"})});
-      toast("Payroll report Excel downloaded.");
-    }else{
-      if(!window.jspdf) return toast("The PDF library did not load. Check your connection.");
-      const doc = new window.jspdf.jsPDF({orientation:"landscape", unit:"pt", format:"a3"});
-      doc.setFontSize(14);
-      doc.text("Ambike Financials Inc.", 30, 34);
-      doc.setFontSize(10);
-      doc.text(`Payroll Report — ${rep.periodTitle} (amounts in ${curName}) | Prepared by ${ME?ME.name:"System"} | ${new Date().toLocaleDateString("en-GB")}`, 30, 52);
-      doc.autoTable({
-        head: [mHead],
-        body: mBody.map(row=>row.map((v,j)=>moneyCols.includes(j)&&typeof v==="number"?v.toLocaleString("en-NG"):String(v==null?"":v))),
-        startY: 66,
-        styles: {fontSize: 7, cellPadding: 2},
-        headStyles: {fillColor: [14, 107, 92]},
-        columnStyles: Object.fromEntries(moneyCols.map(j=>[j, {halign: "right"}]))
-      });
-      await DL.save({filename: tag + ".pdf", data: doc.output("arraybuffer")});
-      toast("Payroll report PDF downloaded.");
-    }
-  }catch(err){
-    if(!err || err.code !== "declined") toast("Could not export report: " + ((err && err.message) || "error"));
-  }
-}
-
-document.addEventListener("click", e=>{
-  if(e.target.closest("#open-yr-report")){
-    if(!ME) return;
-    populateYrReportControls();
-    $("rr-kps").hidden = true;
-    $("rr-view").hidden = true;
-    $("rr-err").textContent = "";
-    $("rr-xlsx").disabled = true;
-    $("rr-pdf").disabled = true;
-    lastPayrollReport = null;
-    $("rr-dlg").showModal();
-    renderPayrollRangeReport(buildPayrollRangeReport());
-  }
-});
-
-$("rr-close").addEventListener("click", ()=>{$("rr-dlg").close();});
-$("rr-run").addEventListener("click", ()=>renderPayrollRangeReport(buildPayrollRangeReport()));
-$("rr-xlsx").addEventListener("click", ()=>exportPayrollRangeReport("xlsx"));
-$("rr-pdf").addEventListener("click", ()=>exportPayrollRangeReport("pdf"));
-document.querySelectorAll(".rr-q").forEach(btn=>{
-  btn.addEventListener("click", ()=>{
-    const [a, b] = btn.dataset.rng.split(",");
-    $("rr-from").value = a;
-    $("rr-to").value = b;
-    renderPayrollRangeReport(buildPayrollRangeReport());
-  });
-});
-
-
-
-})();
-</script></body></html>
